@@ -8,3 +8,4 @@
 <!-- - YYYY-MM-DD — (owner) What was decided, because why. → 0001 when it has a record. -->
 
 - 2026-12-21 — (owner) Adopt the workspace seed at 2224bfa, scoped to what fits a web; dependencies updated in a separate pull request. → [0001](./0001-adopt-workspace-seed.md)
+- 2026-12-21 — (owner: "update everything possible") Toolchain on pnpm 12 and Node 24; jsdom 31, Vitest 5 with its coverage plugin, jest-dom 8, `@types/node` 26 and the stylistic plugin 6 taken. Held, in `update.ignoreDeps` and `.github/dependabot.yml`: **eslint 10 and `@eslint/js` 10** because `eslint-plugin-react` 7.37.5 (latest) declares eslint `^9.7` at most (lifted when it declares 10; the eslint pin in `up:latest` is gone, replaced by this hold); **TypeScript 7** because typescript-eslint 8.76.0 (latest) declares typescript `<6.1.0` (lifted when its range includes 7). → [0001](./0001-adopt-workspace-seed.md)

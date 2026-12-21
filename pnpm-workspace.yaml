@@ -2,3 +2,24 @@ packages:
   - 'apps/*'
   - 'configurations/*'
   - 'packages/*'
+
+overrides:
+  'ajv@6': ^6.14.0
+
+# Two moderate minimatch 9 advisories under the lint tooling have no patched release inside that major.
+audit:
+  ignore:
+    - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4
+
+# pnpm 12 refuses an install with an undecided build script. esbuild's only checks its platform binary.
+allowBuilds:
+  esbuild: true
+
+# Held majors (reasons and lifting events: docs/decisions/LOG.md, 2026-12-21).
+# `pnpm update --latest` leaves these alone; name one explicitly to move it.
+update:
+  ignoreDeps:
+    - eslint
+    - '@eslint/js'
+    - typescript

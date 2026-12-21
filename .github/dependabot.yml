@@ -41,6 +41,20 @@ updates:
       security:
         applies-to: security-updates
         patterns: ['*']
+    # Held majors, each with the reason and the event that lifts it (docs/decisions/LOG.md,
+    # 2026-12-21). Minors and patches of these still arrive.
+    ignore:
+      # eslint-plugin-react 7.37.5 (latest) declares eslint ^9.7 at most; @eslint/js 10 needs
+      # eslint 10 and moves with it. Lifted when eslint-plugin-react declares eslint 10.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
+      # typescript-eslint 8.76.0 (latest) declares typescript >=4.8.4 <6.1.0, and TypeScript 7
+      # has no classic compiler API for it to call. Lifted when typescript-eslint's peer range
+      # includes 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: deps
 

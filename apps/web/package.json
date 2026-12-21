@@ -23,10 +23,12 @@
     "ui": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^25.9.13",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
     "eslint-configuration": "workspace:*",
+    "prettier": "^3.10.3",
     "typescript-configuration": "workspace:*"
   }
 }

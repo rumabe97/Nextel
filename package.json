@@ -15,7 +15,7 @@
     "test:coverage": "turbo run test:coverage",
     "test:watch": "turbo run test:watch",
     "ts:check": "turbo run ts:check",
-    "up:latest": "pnpm up --latest --recursive && pnpm add -D eslint@9.39.2 --filter=eslint-configuration",
+    "up:latest": "pnpm deps:latest",
     "check:english": "node scripts/check-english.mjs",
     "check:leaks": "sh scripts/check-leaks.sh",
     "check:workspace": "node scripts/check-workspace.mjs",
@@ -34,19 +34,8 @@
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
-  "packageManager": "pnpm@9.0.0",
-  "prettier": "prettier-configuration/base.json",
-  "pnpm": {
-    "overrides": {
-      "ajv@6": "^6.14.0"
-    },
-    "auditConfig": {
-      "ignoreGhsas": [
-        "GHSA-g3hv-75wg-m249",
-        "GHSA-c859-jr93-m5j4"
-      ]
-    }
-  }
+  "packageManager": "pnpm@12.30.1",
+  "prettier": "prettier-configuration/base.json"
 }

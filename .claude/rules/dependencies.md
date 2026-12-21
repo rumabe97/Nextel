@@ -51,7 +51,7 @@ Dependabot cannot fix what no manifest of ours names. When the audit reports one
 3. **When no patched version exists inside the major**, it is not overridden. It is written
    down, next to the overrides: the advisory, why an override would cross a major and for
    whom, and whether an attacker-controlled input can reach the vulnerable call at all.
-   Its id then goes in the workspace's `auditConfig.ignoreGhsas`, on the same change: the
+   Its id then goes in the workspace's `audit.ignore` (`pnpm-workspace.yaml`), on the same change: the
    audit still prints it, as ignored, and fails only for a **new** finding — an audit that
    repeats the same five lines every day is an audit nobody reads. An id is listed only
    together with its written reason, and removed with the override that finally closes it.
