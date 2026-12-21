@@ -42,9 +42,9 @@ once that session lists them as available agent types — not before.**
 
 ## Who owns what
 
-> **In this workspace** only `frontend` (`apps/web/`, `packages/ui/`, `packages/core/`),
+> **In this workspace** only `frontend` (`apps/web/` except `apps/web/e2e/`, `packages/ui/`, `packages/core/`),
 > `seo`, `accessibility`, `quality-reviewer`, `invariant-reviewer`, `architect` and `tests`
-> are defined. Shared configuration (`configurations/`) is the lead's. The other rows
+> are defined; `tests` owns `apps/web/e2e/`. Shared configuration (`configurations/`) is the lead's. The other rows
 > describe agents the seed has and this repository has no work for.
 
 One list, in `.claude/hooks/ownership.json`, read by the guard that stops an edit

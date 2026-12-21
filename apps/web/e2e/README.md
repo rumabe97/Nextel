@@ -1,0 +1,71 @@
+# End-to-end suite — `apps/web/e2e/`
+
+> **Purpose**: what the browser suite proves about the site, how to run it, and what it
+> cannot see. **Audience**: the `tests` agent (sole owner of this directory) and anyone asking
+> it for a case. **Committed**: yes. **Maintained by**: the `tests` agent, in the same change
+> that makes any line here untrue.
+
+Playwright (`@playwright/test`) against a **production build** of `apps/web`, served by
+`next start` on port **3107** — never the dev server, never port 3000. Two projects run every
+spec: `desktop` (Chrome, 1280 × 800) and `mobile` (Chrome emulating a Pixel 7, touch, 412 px),
+because the header is a different component on each side of 64rem.
+
+## What each suite proves
+
+| Spec               | Proves                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pages.spec.ts`    | Every page in both languages answers 200, carries `lang` of its language, has exactly one visible `h1`, a title and one `main`. `/` redirects (307) to Spanish for a visitor who states no language and to English for an English browser; an unprefixed Spanish path lands on its page. A slug from the other language and an unknown page are 404. `robots.txt`, the sitemap and files in `public/` are served, not redirected by the Proxy.                                                    |
+| `language.spec.ts` | On every page, the switcher (header on desktop, drawer on a phone) lands on the **same page** in the other language. The choice is remembered: a later visit to `/` goes to it even though the browser asks for Spanish. Each page links its translations with `hreflang`, itself and `x-default`.                                                                                                                                                                                                |
+| `contact.spec.ts`  | The browser's own checks stop an empty form and nothing is sent. With those switched off, the server refuses each bad field with its message tied to the field (`aria-invalid`, accessible description) and keeps what was typed. A valid message is sent **once**, to the configured inbox, with the visitor as reply address, and the form says so and empties. A provider failure shows the alert with the address to write to, and the message survives. The English form answers in English. |
+| `keyboard.spec.ts` | Keyboard only: the first Tab is the skip link and it works; the main navigation and the services menu are reached and operated; on a phone the menu button is reached and Escape closes the drawer; the contact form is filled and sent without a pointer. Focus is visible at every stop (the focused control differs from itself unfocused).                                                                                                                                                    |
+| `motion.spec.ts`   | With `prefers-reduced-motion: reduce`, on every page after scrolling it end to end: no animation is running, nothing under a reveal is left transparent, and the hero video is never loaded. Checked to fail without the preference (49 animations running on the home page).                                                                                                                                                                                                                     |
+
+Two cases are marked `test.fail()` — **known defects** recorded in
+`docs/reference/audits/0001-site-quality-2026-12-21.md`: the phone drawer does not take focus
+when opened by keyboard, and an unknown page gets Next's bare 404 instead of the site's own.
+They pass while the defect exists and turn red the day it is fixed: then delete the
+`test.fail()` line.
+
+## No mail leaves the machine
+
+The server is started with `NODE_OPTIONS=--import e2e/support/mail-stub.mjs`, which replaces
+its `fetch` before Next.js loads: a POST to `api.resend.com` is written to a JSON-lines log
+(`E2E_MAIL_LOG`, by default in the system temp directory) and answered 200 — or 503 when the
+message contains `E2E_PROVIDER_DOWN` — and any other request to a host that is not this
+machine is refused. `playwright.config.ts` also sets fake `RESEND_API_KEY`,
+`CONTACT_EMAIL_TO` and `CONTACT_EMAIL_FROM`, so a developer's own `.env` is never what the
+server reads. Addresses are on `example.com`.
+
+## Run it
+
+```bash
+pnpm --filter web build            # the suite serves .next/ — build first, every time the app changes
+pnpm --filter web e2e              # both projects, one worker
+pnpm --filter web e2e contact      # one spec
+pnpm --filter web e2e --project=mobile
+```
+
+Locally it uses the machine's Google Chrome (`channel: 'chrome'`), so no browser is
+downloaded. Elsewhere, set `E2E_BROWSER_CHANNEL=chromium` after
+`pnpm --filter web exec playwright install chromium`. Port: `E2E_PORT`. Failure traces land in
+`e2e/.results/` (ignored by git); open one with `pnpm --filter web exec playwright show-trace <zip>`.
+
+**One run at a time**, and nothing else heavy beside it: the suite starts its own server and
+a browser, and refuses to reuse a server already on its port (that one would not have the
+mail stub loaded).
+
+## How CI differs
+
+The `end-to-end` job runs `ci.e2e` from `workspace.config.json`: it installs Playwright's
+Chromium with its system libraries, builds the app, and runs the suite with
+`E2E_BROWSER_CHANNEL=chromium`. One retry on CI; none locally. The build there has no mail
+settings, so the address printed on pages is the fallback `info@nextel.com`; no spec depends
+on it.
+
+## Open oddities
+
+- The suite has no database and creates nothing, so there is nothing to clean up; the mail
+  log is append-only and each spec finds its own message by a unique token.
+- The production build bakes `CONTACT_EMAIL_TO` from the build environment into the static
+  pages, so locally the footer shows whatever your `.env` says while the server action uses
+  the fake inbox.

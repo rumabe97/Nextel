@@ -55,7 +55,7 @@ API — see `packages/core/src/repositories/ContactEmail/`. Nothing is stored.
 | `/release` | Gate → commit → pull request → CI → merge. **Owner-invoked only** |
 
 Agents: `frontend` (owns `apps/web`, `packages/ui`, `packages/core`), `seo`, `accessibility`,
-`quality-reviewer`, `invariant-reviewer`, `architect`, `tests` (owns nothing until a suite exists).
+`quality-reviewer`, `invariant-reviewer`, `architect`, `tests` (owns `apps/web/e2e/`, the end-to-end suite).
 
 ## Repo layout
 

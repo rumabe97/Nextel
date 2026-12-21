@@ -67,7 +67,11 @@
       },
       {
         "name": "test",
-        "run": "pnpm test"
+        "run": "pnpm test:coverage"
+      },
+      {
+        "name": "deadcode",
+        "run": "pnpm deadcode"
       },
       {
         "name": "build",
@@ -81,7 +85,7 @@
       "checks",
       "end-to-end"
     ],
-    "e2e": ""
+    "e2e": "pnpm --filter web build && E2E_BROWSER_CHANNEL=chromium pnpm --filter web e2e"
   },
   "production": {
     "deployments": 1,

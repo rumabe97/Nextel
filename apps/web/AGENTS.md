@@ -241,10 +241,17 @@ This app imports tokens in this order (defined in `src/app/layout.tsx`):
 
 ## Testing
 
-This app currently has no tests because there's no real app code to test yet (the starter is intentionally bare-bones). When you add features, follow these patterns:
+Two suites, two owners (`docs/reference/standards/testing.md` § 1):
 
-- **Server actions** — test like controllers in `packages/core`: mock the controller dependency, assert on the input → output / error contract. Vitest with `vi.mock()`.
-- **Client Components with state or effects** — test like UI components in `packages/ui`: vitest + `@testing-library/react`, query by role, no snapshots.
-- **Static Server Components** (pure markup with no logic) — don't test. Visual regression belongs in Playwright / Storybook if you add them later, not in unit tests.
-
-When you add the first server action or interactive component, also add the matching `vitest` config + scripts to `apps/web/package.json` (mirror `packages/core/package.json` for server-side, `packages/ui/package.json` for component tests).
+- **Unit specs** (`pnpm --filter web test`, `test:coverage`) sit beside the code and are the
+  code owner's: the locale Proxy, `i18n/config`, the dictionaries' shape, `siteUrl`, the sitemap
+  and robots, navigation, the language switcher, and the contact form and its server action.
+  Vitest, `node` by default; a component spec opts into the DOM with a
+  `/** @vitest-environment jsdom */` docblock. `test/setup.ts` replaces `fetch` with one that
+  refuses, and blanks the mail settings, so no spec can send a real e-mail — a spec that needs
+  the Resend call stubs `fetch` itself and asserts on the request.
+- **End-to-end** (`e2e/`, Playwright against a production build) belongs to the `tests` agent;
+  its README says what each suite proves and how to run it.
+- **Static Server Components** (pure markup) get no unit spec; the end-to-end suite renders
+  every page.
+- The coverage thresholds in `vitest.config.ts` are ratchets over the files it lists.

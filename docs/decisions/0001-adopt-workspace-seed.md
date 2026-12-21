@@ -35,11 +35,15 @@ and measures the repository against them without rewriting its code.
 
 ## Gate steps left out for now
 
-- 2026-12-21 — `test:coverage` is out of `gate.full` (`pnpm test` runs instead): `packages/ui`
-  is below its own thresholds (lines 90.51/93, functions 93.54/94, statements 90.7/91). Brings it
-  back: tests that lift `packages/ui` over its thresholds.
-- 2026-12-21 — `deadcode` (knip) is out of `gate.full`: five findings in the repository's own
-  code (`docs/ROADMAP.md` item 5). Brings it back: a clean `pnpm deadcode`.
+- 2026-12-21 — `test:coverage` was out of `gate.full` (`pnpm test` ran instead): `packages/ui`
+  was below its own thresholds (lines 90.51/93, functions 93.54/94, statements 90.7/91).
+  **Back in the same day**: tests lifted `packages/ui` to 94.61/98.15/94.79 and its thresholds
+  were raised to 94/97/94; `apps/web` gained its own suite and thresholds.
+- 2026-12-21 — `deadcode` (knip) was out of `gate.full`: five findings in the repository's own
+  code (`docs/ROADMAP.md` item 5). **Back in the same day**: the unused dependency, type and
+  barrel re-exports were removed and knip was told why `packages/core/src/test/` is not dead.
+- 2026-12-21 — `ci.e2e` was empty. **Set the same day**: it builds `apps/web` and runs the
+  Playwright suite in `apps/web/e2e/` (`end-to-end` job, pull requests only).
 - 2026-12-21 — `audit` was listed in `gate.allowRed` until the toolchain moved to pnpm 12, which
   honours `audit.ignore` in `pnpm-workspace.yaml`; the two `minimatch` 9 advisories are ignored there
   and the step passes.
@@ -58,7 +62,8 @@ and measures the repository against them without rewriting its code.
    (`design/apple-web-design/`) stays as the judge of craft and accessibility, measured
    against the Figma source.
 4. **Toolchain** *(settled 2026-12-21)*: pnpm 12 and `engines.node` `>=24`.
-5. **Coverage thresholds are ratchets** in the seed; `packages/ui` is below its own today.
+5. **Coverage thresholds are ratchets** in the seed *(settled 2026-12-21)*: `packages/ui` is over
+   its own again and they were raised; `apps/web` has its own.
 
 Settled while merging, because the repository's text was untrue: "all user-facing copy is in
 Spanish" became "bilingual, Spanish by default" (the site has an English dictionary); the
