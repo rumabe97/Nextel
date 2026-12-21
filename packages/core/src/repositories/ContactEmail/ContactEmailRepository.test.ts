@@ -87,6 +87,27 @@ describe('ContactEmailRepository', () => {
     await expect(ContactEmailRepository.send(makeContactSubmission())).rejects.toThrow(/The domain is not verified/);
   });
 
+  // Audit 0001, F-16: the explanation is logged, and Resend's own messages can quote an
+  // address ("You can only send testing emails to your own email address (…)"). Logs may not
+  // hold one (security invariants), so every address in it is masked.
+  it('masks any e-mail address in that explanation before it can reach a log', async () => {
+    const body = JSON.stringify({
+      message: 'You can only send testing emails to your own email address (owner@example.com). To send to visitor+tag@example.org, verify a domain.',
+      name: 'validation_error',
+      statusCode: 403
+    });
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 403, text: async () => body });
+
+    const error: unknown = await ContactEmailRepository.send(makeContactSubmission()).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(DatabaseOperationError);
+    const message = error instanceof Error ? error.message : '';
+    expect(message).toMatch(/HTTP 403/);
+    expect(message).toMatch(/validation_error/);
+    expect(message).toMatch(/verify a domain/);
+    expect(message).not.toMatch(/@/);
+  });
+
   it('names the variables that are missing rather than listing all three', async () => {
     vi.stubEnv('CONTACT_EMAIL_FROM', '');
 

@@ -2,6 +2,13 @@ import { DatabaseOperationError } from 'core/entities/Error';
 import { renderContactEmail } from './template';
 import type { CreateContactSubmission } from 'core/entities/ContactSubmission';
 
+/** Anything shaped like an e-mail address, delimited the way provider messages quote one. */
+const ADDRESS = /[^\s<>()[\]"',;:]+@[^\s<>()[\]"',;:]+/g;
+
+function maskAddresses(text: string): string {
+  return text.replace(ADDRESS, '[address]');
+}
+
 // ContactEmailRepository — the only I/O in the contact flow. Sends the branded template
 // through the Resend REST API (plain fetch, no SDK dependency).
 //
@@ -11,8 +18,9 @@ import type { CreateContactSubmission } from 'core/entities/ContactSubmission';
 //   CONTACT_EMAIL_FROM — verified sender, e.g. "Nextel Advisors <web@nextel.com>"
 //
 // Failures throw DatabaseOperationError (the domain's "external service failed" error) with
-// generic messages — the raw provider response is logged server-side by the caller, never
-// surfaced to the browser.
+// generic messages — the provider's response, with any address masked, is logged server-side
+// by the caller, never surfaced to the browser.
+
 export const ContactEmailRepository = {
   async send(input: CreateContactSubmission): Promise<void> {
     // Trimmed on the way in. These values get pasted into a hosting dashboard, and a
@@ -64,7 +72,9 @@ export const ContactEmailRepository = {
       // revoked key, a testing sender that may only deliver to the account owner. Without
       // it a deployment failure is just a bare status code with nothing to act on. The
       // caller logs this server-side; the browser only ever sees a generic message.
-      const detail = await response.text().catch(() => '');
+      // Some of those explanations quote an address, and no address may reach a log
+      // (docs/reference/security-invariants.md), so each one is masked first.
+      const detail = maskAddresses(await response.text().catch(() => ''));
 
       throw new DatabaseOperationError(`Email service rejected the message (HTTP ${response.status}) ${detail}`.trim());
     }
