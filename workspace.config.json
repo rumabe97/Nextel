@@ -1,0 +1,41 @@
+{
+  "$comment": "The one description of this workspace that scripts read: scripts/dev.mjs, the gate, the team's worktree script, the deploy watcher. Written by /adopt-workspace on 2026-12-21; edit it in the same change that adds or removes a surface. Schema and meaning: docs/reference/workspace-config.md.",
+  "name": "nextel",
+  "kickedOff": true,
+  "language": {
+    "repository": "en",
+    "product": ["es", "en"],
+    "productPaths": ["apps/web/src/i18n/dictionaries/", "packages/core/src/repositories/ContactEmail/template.ts"]
+  },
+  "surfaces": [
+    { "name": "web", "kind": "web", "path": "apps/web", "stack": "next", "owner": "frontend", "dev": { "command": "pnpm dev", "port": 3000 } },
+    { "name": "ui", "kind": "package", "path": "packages/ui", "stack": "react", "owner": "frontend" },
+    { "name": "core", "kind": "package", "path": "packages/core", "stack": "typescript", "owner": "frontend" }
+  ],
+  "prebuild": [],
+  "gate": {
+    "quick": [
+      { "name": "lint", "run": "pnpm lint" },
+      { "name": "types", "run": "pnpm ts:check" },
+      { "name": "test", "run": "pnpm test" }
+    ],
+    "full": [
+      { "name": "lint", "run": "pnpm lint" },
+      { "name": "types", "run": "pnpm ts:check" },
+      { "name": "test", "run": "pnpm test" },
+      { "name": "build", "run": "pnpm build" }
+    ],
+    "allowRed": [
+      {
+        "step": "audit",
+        "since": "2026-12-21",
+        "reason": "two moderate minimatch 9 advisories under the lint tooling have no patched release inside that major, and pnpm 9.0.0 does not honour auditConfig.ignoreGhsas",
+        "until": "typescript-eslint under @vercel/style-guide moves to minimatch 11, or pnpm is upgraded"
+      }
+    ]
+  },
+  "ci": { "required": ["checks", "end-to-end"], "e2e": "" },
+  "production": { "deployments": 1, "health": "", "pages": "https://nextel-web-dev.vercel.app", "signInPath": "" },
+  "database": { "engine": "", "local": "", "productionEnv": "" },
+  "design": { "system": "packages/ui/src/styles/", "themes": "" }
+}

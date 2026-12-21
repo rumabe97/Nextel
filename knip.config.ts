@@ -1,6 +1,9 @@
 import type { KnipConfig } from 'knip';
 
 const config: KnipConfig = {
+  // The workspace seed's tooling: standalone scripts run by path (gate, hooks, skills) and
+  // the vendored design skill. Nothing imports them, by design.
+  ignore: ['.claude/**', 'design/**', 'scripts/**'],
   ignoreExportsUsedInFile: true,
   workspaces: {
     'apps/*': {

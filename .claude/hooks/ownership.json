@@ -1,0 +1,30 @@
+{
+  "frontend": {
+    "owns": ["apps/web/", "packages/ui/", "packages/core/"],
+    "except": []
+  },
+  "tests": {
+    "owns": [],
+    "except": []
+  },
+  "seo": {
+    "owns": [],
+    "except": []
+  },
+  "accessibility": {
+    "owns": [],
+    "except": []
+  },
+  "invariant-reviewer": {
+    "owns": [],
+    "except": []
+  },
+  "architect": {
+    "owns": ["docs/reference/architecture/"],
+    "except": []
+  },
+  "quality-reviewer": {
+    "owns": [],
+    "except": []
+  }
+}

@@ -45,3 +45,24 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# From the workspace seed.
+docs/local/
+/out/
+apps/*/out/
+.serena/
+.claude/.headroom_*
+.claude/worktrees/
+:memory:*
+graphify-out/
+backups/
+gate-*.log
+.expo/
+.dart_tool/
+.gradle/
+*.keystore
+*.jks
+__pycache__/
+.venv/
+target/
+.seed-incoming/

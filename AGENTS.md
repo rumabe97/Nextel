@@ -1,371 +1,197 @@
 # Nextel Advisors AGENTS.md
 
-Agent-focused guidance for this monorepo. The closest `AGENTS.md` to the file you edit wins.
+How to work in this repository. The closest `AGENTS.md` to the file you edit wins; this one
+holds what is true everywhere. `docs/` says **what** the site exists for — never mix the two.
 
-**Product context:** Nextel Advisors is a Spanish-language telecom consultancy site — consultoría,
-intermediación y captación comercial. Two service lines: _Contratación de nueva planta_ (site
-acquisition) and _Site Management_. **All user-facing copy is in Spanish**; code, comments, and
-identifiers stay in English.
+**Product context:** Nextel Advisors is a telecom consultancy's public marketing site —
+consulting, brokerage and business development (`consultoría, intermediación y captación
+comercial`). Two service lines: `Contratación de nueva planta` (site acquisition) and
+`Site Management`. **The site is bilingual: Spanish (default) and English** — every page in
+both, from the dictionaries in `apps/web/src/i18n/dictionaries/`. Code, comments and
+identifiers are in English.
 
----
+There is NO database, NO API of its own, NO accounts and NO paid plans. The contact form (the
+only dynamic feature) validates in `core` and emails each submission through the Resend REST
+API — see `packages/core/src/repositories/ContactEmail/`. Nothing is stored.
 
 ## Setup
 
-- Install deps: `pnpm install`
-- Use `pnpm` only (no npm or yarn).
+- `pnpm install`, then `pnpm hooks:install` (the pre-push gate). `pnpm` only. Claude Code is
+  started **at the repository root**, where settings, hooks and guard rails are read.
+- Once per machine: `claude plugin install hookify@claude-plugins-official` (without it the
+  pattern guard rails are inert) and `uv` for `pnpm speckit:update`.
+- Mail settings: `cp apps/web/.env.example apps/web/.env`; values are never committed.
 
 ## Common commands
 
-| Command                | What it does                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`             | Start all apps in dev mode                                                                                    |
-| `pnpm build`           | Build all apps                                                                                                |
-| `pnpm ts:check`        | Type-check all packages                                                                                       |
-| `pnpm lint`            | Lint all packages                                                                                             |
-| `pnpm lint:fix`        | Lint with `--fix`                                                                                             |
-| `pnpm test`            | Run all package test suites (Vitest, orchestrated by Turbo)                                                   |
-| `pnpm test:watch`      | Watch mode — re-runs affected tests on save                                                                   |
-| `pnpm test:coverage`   | Run tests with coverage (Istanbul) — gates against `vitest.config.ts` thresholds                              |
-| `pnpm deadcode`        | Find unused exports (knip)                                                                                    |
-| `pnpm format`          | Format-check with Prettier (via Turbo)                                                                        |
-| `pnpm format:fix`      | Format with Prettier (`--write`, via Turbo)                                                                   |
-| `pnpm up:latest`       | Update all deps to latest stable                                                                              |
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start every app in dev mode through turbo (the web on port 3000) |
+| `pnpm start --list` | What the workspace's launcher (`scripts/dev.mjs`) would start, from `workspace.config.json` |
+| `pnpm build` · `lint` · `lint:fix` · `ts:check` · `test` · `test:watch` | Every package's own, through turbo |
+| `pnpm test:coverage` | Tests with coverage (Istanbul) against each package's `vitest.config.ts` thresholds. Thresholds are ratchets: raised when tests are added, never lowered to get a change through |
+| `pnpm deadcode` | Unused files, exports and dependencies (knip) |
+| `pnpm format` · `format:fix` | Prettier check / write, per package, through turbo |
+| `pnpm gate` · `pnpm gate --full` | The whole gate, fastest failure first. `--full` is what CI's required check runs |
+| `pnpm check:workspace` | `workspace.config.json`, the agents and their directories still agree |
+| `pnpm check:english` | Every tracked line reads as English; a commit message too (the `commit-msg` hook) |
+| `pnpm check:leaks` | Tracked files hold no absolute home path and nothing from `docs/local/leak-patterns.txt` |
+| `pnpm deps:latest` · `deps:audit` | Every dependency to its latest stable version · no known vulnerability of any severity |
+| `pnpm up:latest` | The repository's older update script: latest everywhere, with eslint pinned (see `docs/decisions/0001-adopt-workspace-seed.md`) |
+| `pnpm seed:update` · `--check` | Merge what the workspace seed has learnt since this repository adopted it — [`.seed.json`](./.seed.json) |
+| `pnpm speckit:update` | Refresh Spec Kit, keeping the constitution and the overrides |
+| `pnpm generate:component` · `generate:hook` | Scaffold a `packages/ui` component or hook |
 
-## Dependencies
+## Skills
 
-- Use workspace deps (`workspace:*`) for internal packages.
-- To add an external dep: edit `package.json` in the relevant app/package, then run `pnpm install`.
-- After adding a dep, run `pnpm dedupe` to clean up duplicate hoisting.
-- **Keeping deps current:** Run `pnpm up:latest` from the repo root regularly. This updates every package to its latest stable version. The eslint version in `configurations/eslint` is pinned separately in that script — do not override it manually.
+| Skill | What it does |
+| --- | --- |
+| `/plan-project` | A feature becomes `specs/NNN-slug/`: specification → clarification → plan → phased tasks, through **Spec Kit** (`/speckit-*`). Planning only |
+| `/execute-project` | Runs an approved project **one phase at a time** and stops at every boundary for the owner |
+| `/team` | Feature work as the agent team — only the agents a change calls for, in parallel, each in its own worktree. Protocol: [`docs/reference/agent-team.md`](./docs/reference/agent-team.md) |
+| `quality-reviewer` (agent) | **Scores every change before the owner sees it**, out of 10 per dimension, with evidence. The bar is 8 on every dimension and no P0 |
+| `/local-probe` | A production build in a real Chrome at 320, 390 and 1280px, every language. **After changing a screen, before shipping it** |
+| `apple-web-design` | The design review skill, in `design/apple-web-design/` — [`design/README.md`](./design/README.md) |
+| `/release` | Gate → commit → pull request → CI → merge. **Owner-invoked only** |
+
+Agents: `frontend` (owns `apps/web`, `packages/ui`, `packages/core`), `seo`, `accessibility`,
+`quality-reviewer`, `invariant-reviewer`, `architect`, `tests` (owns nothing until a suite exists).
 
 ## Repo layout
 
 ```
 apps/
-  web/    — the Nextel Advisors site (Next.js, port 3000)
+  web/            the Nextel Advisors site (Next.js 16 App Router, port 3000)
 packages/
-  core/     — business logic: entities, repositories, controllers
-  ui/       — shared React component library
+  core/           business logic: entities, repositories (the Resend mail), controllers
+  ui/             shared React component library and the design tokens (src/styles/)
 configurations/
-  eslint/       — shared ESLint configs
-  typescript/   — shared tsconfig presets
-  prettier/     — shared Prettier config
+  eslint/ typescript/ prettier/   shared presets
+design/           the workspace seed's design system and review skill
+docs/             what the site exists for, and how it is run
+specs/            one directory per project: spec, plan, tasks, log
+scripts/          the workspace launcher, the English, workspace and leak checks
+.claude/          agents, skills, hooks, guard rails and rules by path
+.specify/         Spec Kit: constitution, templates, scripts
 ```
 
-## Dependency chain
+`workspace.config.json` is the one description of the surfaces that scripts read
+([`docs/reference/workspace-config.md`](./docs/reference/workspace-config.md)). A surface, a
+port, a check or an agent's directory changes there in the same change that changes it on disk.
 
-```
-apps/web  →  core  →  [zod]
-apps/web  →  ui
-```
+Dependency chain: `apps/web → core → [zod]`, `apps/web → ui`; all external I/O in core repositories.
 
-There is NO database and NO auth in this project. The contact form (the only dynamic
-feature) validates in `core` and emails each submission through the Resend REST API —
-see `packages/core/src/repositories/ContactEmail/`. All external I/O stays in core
-repositories; apps only import controllers.
+## Rules by path
+
+Loaded by Claude Code when a matching file is opened (`.claude/rules/`, `paths:` frontmatter).
+
+| Rule | Loaded for | Holds |
+| --- | --- | --- |
+| [`css-tokens.md`](./.claude/rules/css-tokens.md) | CSS, `apps/web/src`, `packages/ui/src` | the four-file token system, import order, branding |
+| [`nextjs-react.md`](./.claude/rules/nextjs-react.md) | `apps/web`, `packages/*/src` | Server vs. Client Components, the official docs to fetch first |
+| [`dependencies.md`](./.claude/rules/dependencies.md) | manifests, lockfiles, Dependabot | latest stable, no known vulnerability, who adds one |
+| [`documentation.md`](./.claude/rules/documentation.md) | `docs/`, `specs/`, every `AGENTS.md` | vocabulary, where each document lives, the writing rules |
+| [`orchestration.md`](./.claude/rules/orchestration.md) | `specs/`, skills, agents | model routing, running unattended, spending tokens |
+| [`guard-rails.md`](./.claude/rules/guard-rails.md) | hooks, hookify rules, settings | what a session is stopped from doing, and how the rules change |
+
+Never forget: **scratch** goes only to `docs/local/`; **a blocked call is not worked around**;
+**no agent runs on `fable`**.
 
 ## Absolute imports
 
-Two patterns coexist in this repo, depending on whether you're inside an app or the shared `ui` package.
+- **Apps** use `tsconfig.json` `paths` aliases, no `@` prefix, no `baseUrl`. `apps/web`:
+  `components/*`, `hooks/*`, `i18n/*`, `lib/*`, `styles/*`, `views/*`. Its `tsconfig.json` is the
+  source of truth. `import { Header } from 'components/Header'` — never `@/…`, never `../…`.
+- **`packages/ui`** consumes itself through its own `package.json` `exports`
+  (`import { Button } from 'ui/components/Button'`), from apps and from inside the package —
+  see [`packages/ui/AGENTS.md`](./packages/ui/AGENTS.md#imports-within-packagesui).
+- **`packages/core`**: entities are Zod schemas and derived types; repositories are static
+  objects holding all external I/O, wrapped in try/catch, throwing domain errors; controllers
+  hold the rules. Apps import only `core/controllers/*` — see
+  [`packages/core/AGENTS.md`](./packages/core/AGENTS.md).
+- **`packages/ui`** components: `ComponentName/{ComponentName.tsx, .module.css, index.ts}`,
+  named exports only, no inline styles, tokens only.
 
-### Apps — `tsconfig.json` `paths` aliases
+## The standards — read the one your change touches
 
-Apps define their own internal aliases via `tsconfig.json` `paths`. There is no `baseUrl`, no `@` prefix.
+| When you touch | Read |
+| --- | --- |
+| The contact form, a server action, a header, a secret | [`docs/reference/security-invariants.md`](./docs/reference/security-invariants.md) |
+| A screen, component or stylesheet | [`docs/reference/standards/web.md`](./docs/reference/standards/web.md), [`.claude/rules/css-tokens.md`](./.claude/rules/css-tokens.md) |
+| Any page (they are all public) | [`docs/reference/seo.md`](./docs/reference/seo.md), [`docs/reference/performance.md`](./docs/reference/performance.md) |
+| Anything somebody sees or operates | [`docs/reference/accessibility.md`](./docs/reference/accessibility.md) |
+| A test | [`docs/reference/standards/testing.md`](./docs/reference/standards/testing.md) |
+| Any code at all | [`docs/reference/standards/clean-code.md`](./docs/reference/standards/clean-code.md) |
+| A technology you are about to use | [`docs/reference/stacks.md`](./docs/reference/stacks.md) — then its official page |
 
-- `apps/web`: `components/*`, `hooks/*`, `lib/*`, `styles/*`
+**Every surface follows its framework's official structure and tooling. Fetch the relevant
+page of the official documentation before writing code that uses an API you have not used in
+this session**, and resolve versions when needed (`pnpm view <pkg> version`), never from memory.
 
-Each app's `tsconfig.json` `paths` block is the source of truth — these examples may lag behind reality. When in doubt, read the app's tsconfig.
+### Security invariants — the short version
 
-```ts
-import { Header } from 'components/Header'; // ✅ correct (inside apps/web)
-import { Header } from '@/components/Header'; // ❌ wrong — no @ prefix
-import { Header } from '../components/Header'; // ❌ wrong — use absolute
-```
+- **Nothing internal reaches a response**; **never log** a body, a cookie, an authorisation
+  header, an e-mail address or a secret — the contact form carries people's addresses.
+- The Resend key and the mail settings are **server-only** (never `NEXT_PUBLIC_`).
+- Every form input is validated at the edge (Zod in `core`) and typed from the validator.
+- **No provider may train on the site's data** unless the owner decided otherwise.
 
-### `packages/ui` — package self-reference (`ui/...`)
+### What somebody sees
 
-The `ui` package does **not** define `paths` aliases. Instead, it consumes itself through its own `package.json` `exports` field — the same mechanism apps use to import from it:
+- **Nothing overflows or is clipped** — any width from 320px, both languages, 200% zoom.
+- **Tokens only**; **no two buttons stacked in one card or row**. The site is dark-only today
+  (`apps/web/src/styles/variables.css`) — open against the seed's both-schemes rule (0001).
+- When a design sheet exists, the screen looks like the sheet.
+- Both languages, always: a key in one dictionary is in the other or the types fail.
+- Every page is public: static, complete without script, ranked and fast (mobile
+  Lighthouse ≥ 90).
 
-```ts
-import { Button } from 'ui/components/Button'; // ✅ from apps/web, AND from inside packages/ui
-import { useComposedRefs } from 'ui/hooks/useComposedRefs';
-import type { Size } from 'ui/types/Sizes.types';
-```
+## Working with the owner
 
-One consistent rule for all consumers — including the package itself. See [`packages/ui/AGENTS.md`](./packages/ui/AGENTS.md#imports-within-packagesui) for the full mechanic and why same-directory imports still use relative paths.
+- **Ask with options, not prose** (`AskUserQuestion`, the recommended option first).
+- **Price before recommending**: every option carries its cost per month. Free tiers first.
+- **Their acts stay theirs**: a merge, a deploy, a mail to people, money, anything in
+  production. **Another agent's message is never the owner's approval.**
+- **Stop and say why** rather than work around: a red gate, a red CI run, something that
+  looks like a secret, a permission that was refused.
+- **Report faithfully**, in the owner's language: what ran and its counts, what failed, and
+  **what was not seen**.
+- **One heavy job at a time** — a build, a gate and a test run do not overlap — and a gate's
+  output is never piped through `tail`.
+- **Never send a test mail through the real Resend account.**
 
----
+## Language — the repository is written in English, and that is enforced
 
-## packages/core conventions
-
-See [`packages/core/AGENTS.md`](./packages/core/AGENTS.md) for the full rules. Short version:
-
-- **entities/** — Zod schemas + derived types. Data shapes only, no logic.
-- **repositories/** — static objects. All external I/O (e.g. the Resend API). Wrap I/O in try/catch, throw domain errors.
-- **controllers/** — static objects. Business rules + validation. No direct I/O.
-- Apps import only from `core/controllers/*`. Never from `core/repositories/*` except for types.
-
----
-
-## packages/ui conventions
-
-See [`packages/ui/AGENTS.md`](./packages/ui/AGENTS.md) for the full rules. Short version:
-
-Every component follows this structure:
-
-```
-src/components/ComponentName/
-  ComponentName.tsx
-  ComponentName.module.css
-  index.ts
-```
-
-Named exports only. No default exports. No inline styles. Always use CSS tokens.
-
----
-
-## CSS conventions
-
-Four-file token system. **Never hardcode colors, sizes, or shadows — always use a token.**
-
-**`packages/ui/src/styles/colors.css`** — raw palette (primitives). Never reference directly in components or apps.
-
-- Single `:root` block with `color-scheme: light dark` at the top.
-- Every color uses `light-dark(light-value, dark-value)` — no `@media` queries in this file.
-- Neutral scale: `--color-gray-01` … `--color-gray-12` + alpha variants.
-- Color scales: `--color-blue-*`, `--color-green-*`, `--color-red-*`, `--color-amber-*`
-- Constants: `--color-black`, `--color-white`
-
-**`packages/ui/src/styles/variables.css`** — semantic tokens. The only variables components and apps should reference.
-
-| Category    | Tokens                                                                                                                  |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Spacing     | `--space-01` … `--space-12` (4px base: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px)                                  |
-| Font size   | `--font-size-01` … `--font-size-12` (11px → 60px scale)                                                                 |
-| Line height | `--line-height-01` … `--line-height-06` (1 → 2)                                                                         |
-| Font weight | `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), `--font-weight-bold` (700) |
-| Radius      | `--radius-01` (4px) … `--radius-05` (16px), `--radius-full` (9999px)                                                    |
-| Sizing      | `--height-xs` (20px), `--height-s` (24px), `--height-m` (32px), `--height-l` (40px), `--height-xl` (48px)               |
-| Surfaces    | `--background-01`, `--background-02`, `--background-highlight`                                                          |
-| Text        | `--foreground-01`, `--foreground-02`, `--foreground-03`, `--foreground-disabled`                                        |
-| Borders     | `--border-01`                                                                                                           |
-| Interactive | `--color-hover`, `--color-highlighted`, `--color-selected`, `--color-glass`, `--color-overlay`, `--color-switch`        |
-| States      | `--color-success`, `--color-error`, `--color-warning`                                                                   |
-| Shadows     | `--shadow-s`, `--shadow-m`, `--shadow-l`, `--shadow-focus`                                                              |
-| Motion      | `--duration-fast` (0.15s), `--duration-normal` (0.2s), `--duration-slow` (0.35s), `--ease-default`, `--ease-spring`     |
-| Z-index     | `--z-base`, `--z-dropdown`, `--z-overlay`, `--z-modal`, `--z-toast`, `--z-tooltip`                                      |
-| Brand       | `--color-brand-01` … `--color-brand-12` (defaults to blue — see branding below)                                         |
-
-**`packages/ui/src/styles/base.css`** — shared CSS reset (box-sizing, body defaults, font-smoothing, heading/paragraph defaults). Imported by every app; do not duplicate this content in `globals.css`.
-
-**`apps/*/src/styles/variables.css`** — app-level overrides. Override any semantic token here. Never reference palette tokens (`--color-gray-*`) directly from an app.
-
-**Import order in app layouts (must follow this order):**
-
-1. `ui/styles/colors` — palette primitives
-2. `ui/styles/variables` — semantic tokens
-3. `ui/styles/base` — shared CSS reset
-4. `ui/styles/classnames` — shared utility classes
-5. `styles/globals.css` — app-specific global styles
-6. `styles/variables.css` — app-level token overrides (must come last)
-
-No utility class frameworks (no Tailwind). Module CSS only.
-
-### Branding
-
-**This project's brand tokens live in [`apps/web/src/styles/variables.css`](./apps/web/src/styles/variables.css)** — the Nextel palette (Primary `#2793C1`, petrol `#12455B`, `#131313` surfaces), the dark-only `color-scheme`, the type scale, and app-specific extras (`--color-petrol`, `--content-width`, `--section-gap`, `--tracking-eyebrow`, the gradients). Fonts are wired in `apps/web/src/lib/fonts.ts` (Roboto for headings via `--font-heading`, Rubik for body via `--main-font`).
-
-Change branding there, never in `packages/ui`. The generic mechanism:
-
-```css
-/* Change brand accent from blue to green */
-:root {
-  --color-brand-01: var(--color-green-01);
-  /* … through --color-brand-12 */
-  --color-brand-12: var(--color-green-12);
-}
-
-/* Change spacing density */
-:root {
-  --space-04: 0.75rem; /* tighten the base unit */
-}
-
-/* Change radius style — e.g. sharp corners everywhere */
-:root {
-  --radius-full: 4px;
-  --radius-01: 0;
-}
-```
-
-You can also override `--background-01`, `--foreground-01`, `--border-01` etc. to change the surface/text palette. **Never reference `--color-gray-*` or any palette token directly** — always go through the semantic layer so dark mode keeps working automatically.
-
-### Per-instance style overrides
-
-Every component accepts `className`. Compose additional styles via a CSS Module:
-
-```tsx
-import styles from './MyPage.module.css';
-
-<Button className={styles.heroButton} variant="primary">
-  Get started
-</Button>;
-```
-
-For a component that needs a fundamentally different look, create a new component in the app — don't fight specificity.
-
----
+Everything the repository says to itself is in English — every `.md`, comment, identifier,
+file name, test name, log line, agent prompt, workflow, branch, commit message and pull
+request. `pnpm check:english` runs in the gate and in CI; the `commit-msg` hook checks
+commit messages. The only things not in English are what a *user* reads: the dictionaries
+and the contact mail template, listed under `language.productPaths` in
+`workspace.config.json`. Quoting a product word inside backticks in English prose is fine.
 
 ## Code conventions
 
-### TypeScript
+**Clean code is mandatory**
+([`docs/reference/standards/clean-code.md`](./docs/reference/standards/clean-code.md)).
 
-- **NEVER use `any`.** Use `unknown` and narrow it, or model the type properly.
-- Prefer `interface` over `type` for object shapes.
-- Prefer type annotations over type assertions. `as const` is the only acceptable assertion shorthand.
-- Avoid enums — use `as const` objects with a derived union type:
-  ```ts
-  const Direction = { Up: 'up', Down: 'down' } as const;
-  type Direction = (typeof Direction)[keyof typeof Direction];
-  ```
-- Never cast with `as SomeType` to silence a type error. Fix the type instead.
-- External data (API responses, form inputs, `JSON.parse`) must be typed via `unknown` + runtime validation — never cast blindly.
+- **Never use `any`** — use `unknown` and narrow it. No unchecked casts (`as SomeType` to
+  silence an error), no `!!`, no `@ts-ignore`; `as const` is the only accepted assertion.
+- Prefer `interface` for object shapes; no enums — `as const` objects with a derived union.
+- External data (form inputs, API responses, `JSON.parse`) is `unknown` + runtime validation.
+- React: no `React.FC`; `PascalCase` components and files; `${ComponentName}Props`;
+  `handle*` handlers; check `packages/ui` before building a component in the app. Shared
+  hooks and utils live in `packages/ui/src/hooks/` or `packages/ui/src/utils/`.
+- Default to Server Components; `'use client'` only on the smallest leaf that needs it
+  ([`.claude/rules/nextjs-react.md`](./.claude/rules/nextjs-react.md)).
+- One thing per file; named exports (framework entry files excepted).
+- A comment says **why**; never what the next line does. No dead or commented-out code.
 
-### React
+## Dependencies and documents
 
-- No `React.FC`. Use plain functions with explicit return types where useful.
-- `PascalCase` for components and file names; `${ComponentName}Props` interface.
-- `handle*` prefix for event handlers.
-- Always check `packages/ui` for an existing component before building one in an app.
-- Shared logic (hooks, utils) used in more than one app belongs in `packages/ui/src/hooks/` or `packages/ui/src/utils/`.
-
-### Server vs. Client Components — the most important Next.js App Router rule
-
-**`'use client'` marks a boundary. Every component below that boundary in the tree becomes a Client Component, even if it has no client-side code.** Push the boundary as deep as possible — to the smallest leaf that actually needs browser APIs, event handlers, or React state.
-
-**Wrong — the whole page becomes client-side just because one button needs `onClick`:**
-
-```tsx
-'use client'; // ❌ forces ServerRenderedList and HeavyChart to re-render on the client
-
-export default function Page() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <ServerRenderedList /> {/* now a client component — loses SSR benefits */}
-      <HeavyChart /> {/* same */}
-      <button onClick={() => setOpen(true)}>Open</button>
-    </>
-  );
-}
-```
-
-**Right — extract the interactive leaf, keep the page as a Server Component:**
-
-```tsx
-// Page.tsx — no 'use client', runs on the server
-export default function Page() {
-  return (
-    <>
-      <ServerRenderedList />
-      <HeavyChart />
-      <OpenButton /> {/* only this leaf is a client component */}
-    </>
-  );
-}
-
-// OpenButton.tsx
-('use client');
-export function OpenButton() {
-  const [open, setOpen] = useState(false);
-  return <button onClick={() => setOpen(true)}>Open</button>;
-}
-```
-
-**Rules to follow every time:**
-
-1. Default to Server Components. Only add `'use client'` when the component itself needs `useState`, `useEffect`, `useRef`, event handlers, or browser-only APIs.
-2. If a large component needs a small interactive piece, extract that piece into its own file and put `'use client'` there — not on the parent.
-3. Never put `'use client'` on a page, layout, or any component that renders other components that don't need it.
-4. Server Components can import and render Client Components — that is the correct pattern. Client Components cannot render Server Components as children (they can only receive them as `children` props).
-
----
-
-## Official documentation
-
-**Always fetch the relevant doc page before writing code that touches these packages.** Training data has a cutoff — these packages move fast and APIs change between major versions. When in doubt, fetch first.
-
-### Next.js (currently v16)
-
-| What                            | URL                                                                      |
-| ------------------------------- | ------------------------------------------------------------------------ |
-| Entry point                     | https://nextjs.org/docs/app/getting-started                              |
-| Server & Client Components      | https://nextjs.org/docs/app/getting-started/server-and-client-components |
-| Fetching data                   | https://nextjs.org/docs/app/getting-started/fetching-data                |
-| Server Actions & mutations      | https://nextjs.org/docs/app/getting-started/mutating-data                |
-| Caching (`use cache` directive) | https://nextjs.org/docs/app/getting-started/caching                      |
-| Routing & layouts               | https://nextjs.org/docs/app/getting-started/layouts-and-pages            |
-| Route handlers                  | https://nextjs.org/docs/app/getting-started/route-handlers               |
-| Proxy (was: Middleware)         | https://nextjs.org/docs/app/building-your-application/routing/proxy      |
-
-**Breaking changes in v16 most likely to trip you up:**
-
-- `middleware.ts` is renamed to `proxy.ts`. The exported function is `proxy(request)`, not `middleware`. There is a codemod: `npx @next/codemod@canary middleware-to-proxy .`
-- Caching model changed: use the `use cache` directive + `cacheLife()` + `cacheTag()`. Old patterns (`unstable_cache`, ISR via `revalidate`) still work but are legacy.
-
-### React (currently v19)
-
-| What                      | URL                                                       |
-| ------------------------- | --------------------------------------------------------- |
-| All hooks reference       | https://react.dev/reference/react                         |
-| `useActionState`          | https://react.dev/reference/react/useActionState          |
-| `useOptimistic`           | https://react.dev/reference/react/useOptimistic           |
-| `use` (Promise / Context) | https://react.dev/reference/react/use                     |
-| `useTransition`           | https://react.dev/reference/react/useTransition           |
-| `useFormStatus`           | https://react.dev/reference/react-dom/hooks/useFormStatus |
-
-**New in React 19 most likely to trip you up:**
-
-- `useActionState` replaces the old `useFormState` pattern — use it for server action state and pending indicators.
-- `useOptimistic` for instant UI feedback before server confirms — must be called inside `startTransition`.
-- `use(promise)` can read a promise or Context anywhere in a component, including inside loops and conditionals.
-
-### Drizzle ORM
-
-| What                     | URL                                                  |
-| ------------------------ | ---------------------------------------------------- |
-| Overview                 | https://orm.drizzle.team/docs/overview               |
-| Schema declaration       | https://orm.drizzle.team/docs/sql-schema-declaration |
-| Queries                  | https://orm.drizzle.team/docs/select                 |
-| Insert / Update / Delete | https://orm.drizzle.team/docs/insert                 |
-| Row-Level Security       | https://orm.drizzle.team/docs/rls                    |
-| Migrations               | https://orm.drizzle.team/docs/migrations             |
-
-### Supabase
-
-| What                       | URL                                                                   |
-| -------------------------- | --------------------------------------------------------------------- |
-| Auth overview              | https://supabase.com/docs/guides/auth                                 |
-| SSR auth (`@supabase/ssr`) | https://supabase.com/docs/guides/auth/server-side-rendering           |
-| Row Level Security         | https://supabase.com/docs/guides/database/postgres/row-level-security |
-| Next.js quickstart         | https://supabase.com/docs/guides/getting-started/quickstarts/nextjs   |
-
-### TypeScript
-
-| What               | URL                                                                      |
-| ------------------ | ------------------------------------------------------------------------ |
-| tsconfig reference | https://www.typescriptlang.org/tsconfig/                                 |
-| Release notes      | https://www.typescriptlang.org/docs/handbook/release-notes/overview.html |
-
-### MDN — JavaScript & Web APIs
-
-| What                 | URL                                                               |
-| -------------------- | ----------------------------------------------------------------- |
-| JavaScript reference | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference |
-| Web APIs             | https://developer.mozilla.org/en-US/docs/Web/API                  |
-
----
-
-## Documentation rules
-
-- `AGENTS.md` is the canonical source for agent guidance — keep domain-specific rules in the closest `AGENTS.md`.
-- `CLAUDE.md` files are navigation hubs only: link to the adjacent `AGENTS.md`, never add implementation details.
+- `workspace:*` for internal packages. Add an external one in the package's `package.json`,
+  then `pnpm install` and `pnpm dedupe`.
+- The rule is [`.claude/rules/dependencies.md`](./.claude/rules/dependencies.md): latest
+  stable, no known vulnerability. The eslint pin in `up:latest` is an open conflict with it
+  — see the adoption decision record.
+- `AGENTS.md` is the canonical source for agent guidance; `CLAUDE.md` files hold imports and
+  links only.

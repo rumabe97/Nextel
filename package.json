@@ -15,7 +15,17 @@
     "test:coverage": "turbo run test:coverage",
     "test:watch": "turbo run test:watch",
     "ts:check": "turbo run ts:check",
-    "up:latest": "pnpm up --latest --recursive && pnpm add -D eslint@9.39.2 --filter=eslint-configuration"
+    "up:latest": "pnpm up --latest --recursive && pnpm add -D eslint@9.39.2 --filter=eslint-configuration",
+    "check:english": "node scripts/check-english.mjs",
+    "check:leaks": "sh scripts/check-leaks.sh",
+    "check:workspace": "node scripts/check-workspace.mjs",
+    "deps:audit": "pnpm audit --audit-level low",
+    "deps:latest": "pnpm up --latest --recursive && pnpm dedupe",
+    "gate": "node .claude/skills/release/scripts/gate.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "seed:update": "node scripts/seed-update.mjs",
+    "speckit:update": "sh scripts/speckit-update.sh",
+    "start": "node scripts/dev.mjs"
   },
   "devDependencies": {
     "knip": "^6.57.0",
