@@ -22,12 +22,13 @@
     "full": [
       { "name": "lint", "run": "pnpm lint" },
       { "name": "types", "run": "pnpm ts:check" },
-      { "name": "test", "run": "pnpm test" },
+      { "name": "test", "run": "pnpm test:coverage" },
+      { "name": "deadcode", "run": "pnpm deadcode" },
       { "name": "build", "run": "pnpm build" }
     ],
     "allowRed": []
   },
-  "ci": { "required": ["checks", "end-to-end"], "e2e": "" },
+  "ci": { "required": ["checks", "end-to-end"], "e2e": "pnpm --filter web build && E2E_BROWSER_CHANNEL=chromium pnpm --filter web e2e" },
   "production": { "deployments": 1, "health": "", "pages": "https://nextel-web-dev.vercel.app", "signInPath": "" },
   "database": { "engine": "", "local": "", "productionEnv": "" },
   "design": { "system": "packages/ui/src/styles/", "themes": "" }

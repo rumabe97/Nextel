@@ -169,6 +169,14 @@ jobs:
         if: steps.plan.outputs.command != ''
         run: echo "E2E_SESSION_SECRET=$(openssl rand -base64 48)" >> "$GITHUB_ENV"
 
+      # The web suite drives a browser. CI does not rely on whatever Chrome the runner image
+      # happens to carry: it installs the Chromium that this Playwright release was tested
+      # with, and its system libraries, and the suite is told to use it (ci.e2e sets
+      # E2E_BROWSER_CHANNEL=chromium).
+      - name: A browser for the web suite
+        if: steps.plan.outputs.command != '' && hashFiles('apps/web/playwright.config.ts') != ''
+        run: pnpm --filter web exec playwright install --with-deps chromium
+
       - name: Build what the suites import built
         if: steps.plan.outputs.command != ''
         run: node -e "for (const c of require('./workspace.config.json').prebuild ?? []) console.log(c)" | while IFS= read -r command; do echo "+ $command"; sh -c "$command"; done

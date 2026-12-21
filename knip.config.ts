@@ -7,7 +7,11 @@ const config: KnipConfig = {
   ignoreExportsUsedInFile: true,
   workspaces: {
     'apps/*': {
-      entry: ['eslint.config.js']
+      entry: ['eslint.config.js'],
+      // The end-to-end harness: imported by the Playwright specs, and the mail stub is loaded
+      // by the server through `node --import`. `--production` leaves the specs out of the graph,
+      // so nothing it can see reaches these.
+      ignore: ['e2e/support/**']
     },
     'configurations/eslint': {
       entry: ['base.js', 'node.js', 'next.js', 'react-internal.js', 'monk.js']

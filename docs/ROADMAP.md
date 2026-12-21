@@ -18,15 +18,15 @@ Most important first.
    eslint 10 (`eslint-plugin-react` declares eslint `^9.7` at most) and TypeScript 7
    (typescript-eslint declares `<6.1.0`) — reasons and lifting events in `docs/decisions/LOG.md`.
 3. *(done 2026-12-21)* Text not in English: the one line of `README.md` was translated.
-4. **`packages/ui` coverage below its own thresholds**: lines 90.51% (93%), functions 93.54%
-   (94%), statements 90.7% (91%). Out of `gate.full` until it holds.
-5. **Dead code** (`pnpm deadcode`): `packages/core/eslint.config.js`,
-   `packages/core/src/test/fixtures.ts`, `packages/ui/test/setup.ts` reported unused (likely knip
-   entry configuration rather than dead files), the unused dependency
-   `@radix-ui/react-primitive` and the unused exported type `Side` in
-   `packages/ui/src/components/Dropdown/Dropdown.tsx`. Out of `gate.full` until it is clean.
-6. **No tests in `apps/web`** and no end-to-end suite: the contact form, the locale proxy and
-   the slug mapping are unproven in a browser. `ci.e2e` is empty; the `tests` agent owns nothing.
+4. *(done 2026-12-21)* `packages/ui` coverage: lines 90.51 → 94.61, functions 93.54 → 98.15,
+   statements 90.7 → 94.79, branches 80.91 → 83.95; thresholds raised to 94/97/94/83.
+   `test:coverage` is back in `gate.full`.
+5. *(done 2026-12-21)* Dead code: the unused `@radix-ui/react-primitive`, the `Side` type and the
+   web app's unused props re-exports removed; knip told why `packages/core/src/test/` and
+   `apps/web/e2e/support/` are not dead. `deadcode` is back in `gate.full`.
+6. *(done 2026-12-21)* `apps/web` has unit specs (Proxy, language rules, dictionaries, sitemap
+   and robots, contact form and action) and a Playwright suite in `apps/web/e2e/` against the
+   production build, run by CI's `end-to-end` job through `ci.e2e`; the `tests` agent owns it.
 7. **Production domain unconfirmed**: `BASE_URL` in `apps/web/src/lib/siteUrl.ts` is a
    placeholder, so canonicals, hreflang, the sitemap and robots point at it.
 8. **Not yet measured**: mobile Lighthouse ≥ 90 on every page, pages complete without script

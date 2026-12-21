@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { pathFor } from 'i18n/config';
 
 import userEvent from '@testing-library/user-event';
 
@@ -38,8 +39,8 @@ describe('LanguageSwitcher', () => {
     navigation.pathname = '/es/sobre-nosotros';
     renderSwitcher('es');
 
-    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en/about-us');
-    expect(screen.getByRole('link', { name: 'Español' })).toHaveAttribute('href', '/es/sobre-nosotros');
+    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', pathFor('about', 'en'));
+    expect(screen.getByRole('link', { name: 'Español' })).toHaveAttribute('href', pathFor('about', 'es'));
   });
 
   it('marks the current language for assistive technology, not by colour alone', () => {
