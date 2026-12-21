@@ -1,10 +1,10 @@
 {
   "frontend": {
     "owns": ["apps/web/", "packages/ui/", "packages/core/"],
-    "except": []
+    "except": ["apps/web/e2e/"]
   },
   "tests": {
-    "owns": [],
+    "owns": ["apps/web/e2e/"],
     "except": []
   },
   "seo": {

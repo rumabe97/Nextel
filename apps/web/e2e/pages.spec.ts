@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+
+import { es } from '../src/i18n/dictionaries/es';
+import { SITE_PAGES } from './support/site';
+
+// Every page, both languages: it answers, it is in the right language, and it has one h1.
+for (const { locale, page, path } of SITE_PAGES) {
+  test(`${path} (${page}, ${locale}) answers with one h1 in its own language`, async ({ page: browser }) => {
+    const response = await browser.goto(path);
+
+    expect(response?.status()).toBe(200);
+    await expect(browser.locator('html')).toHaveAttribute('lang', locale);
+    await expect(browser.locator('h1')).toHaveCount(1);
+    await expect(browser.locator('h1')).toBeVisible();
+    await expect(browser).toHaveTitle(/\S/);
+    await expect(browser.locator('main')).toHaveCount(1);
+  });
+}
+
+test.describe('addresses without a language', () => {
+  test('/ sends a visitor who states no language to Spanish', async ({ request }) => {
+    const response = await request.get('/', { headers: { 'accept-language': '' }, maxRedirects: 0 });
+
+    expect(response.status()).toBe(307);
+    expect(new URL(response.headers().location ?? '', 'http://x').pathname).toBe('/es');
+  });
+
+  test('/ follows an English browser to English', async ({ request }) => {
+    const response = await request.get('/', { headers: { 'accept-language': 'en-GB,en;q=0.9' }, maxRedirects: 0 });
+
+    expect(new URL(response.headers().location ?? '', 'http://x').pathname).toBe('/en');
+  });
+
+  test('a Spanish path without its prefix lands on the Spanish page', async ({ page }) => {
+    await page.goto('/contacto');
+
+    await expect(page).toHaveURL(/\/es\/contacto$/);
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+});
+
+test.describe('addresses that are not pages', () => {
+  test('a slug from the other language is a 404, not a second copy of the page', async ({ page }) => {
+    const response = await page.goto('/en/sobre-nosotros');
+
+    expect(response?.status()).toBe(404);
+  });
+
+  test('an unknown page is a 404', async ({ request }) => {
+    expect((await request.get('/es/no-existe', { maxRedirects: 0 })).status()).toBe(404);
+  });
+
+  test('an unknown page shows the site’s own 404, in its language, with a way home', async ({ page }) => {
+    // KNOWN DEFECT (P2), docs/reference/audits/0001-site-quality-2026-12-21.md: with
+    // `dynamicParams = false` the request never reaches [locale]/not-found.tsx, so Next's bare
+    // default 404 answers — no lang, no header, no link home. Delete this line when fixed.
+    test.fail();
+
+    await page.goto('/es/no-existe');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.getByRole('link', { name: es.notFound.back })).toBeVisible();
+  });
+
+  test('robots.txt and the sitemap are served as files, not redirected', async ({ request }) => {
+    expect((await request.get('/robots.txt', { maxRedirects: 0 })).status()).toBe(200);
+    expect((await request.get('/sitemap.xml', { maxRedirects: 0 })).status()).toBe(200);
+    expect((await request.get('/logo-nextel.svg', { maxRedirects: 0 })).status()).toBe(200);
+  });
+});
