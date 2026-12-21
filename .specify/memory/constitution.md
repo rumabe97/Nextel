@@ -28,7 +28,11 @@ the bar is 8 out of 10 on every dimension. Detail: `docs/reference/stacks.md`,
 
 ### III. One design system, reviewed
 
-Tokens only — no hard-coded colour, size, radius or shadow. Every change to what somebody
+**The product's own design is the design system.** When the owner gives a design source — a
+Figma file, a design URL, sheets, an existing product — its colours, type, spacing,
+components and schemes are the source of truth, and the seed's default tokens and themes
+are discarded, not blended in. The seed's defaults exist only for a product that starts
+with no design. What holds whatever the source: tokens only — no hard-coded colour, size, radius or shadow. Every change to what somebody
 sees is reviewed with the `apple-web-design` skill and its P0 and P1 findings are fixed in
 the same change. Nothing overflows or is clipped at any width from 320px, in any theme or
 language. No two buttons are stacked in one card or row. Detail: `design/README.md`.
@@ -102,4 +106,4 @@ This constitution outranks habit and convenience. A plan that cannot satisfy a p
 says so under "Complexity Tracking" and stops for the owner's decision; an amendment is the
 owner's, recorded in `docs/decisions/`, with the version below moved.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 1.2.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21

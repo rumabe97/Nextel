@@ -32,10 +32,9 @@ Most important first.
 8. **Not yet measured**: mobile Lighthouse ≥ 90 on every page, pages complete without script
    (the reveal and page-transition animations), nothing overflowing at 320px and 200% zoom,
    the design review against `design/README.md`, and an accessibility audit.
-9. **Design tokens live in two places**: the repository's in `packages/ui/src/styles/` and the
-   seed's in `design/tokens/`. Decide which one the review skill and the contrast check read.
-10. **The site is dark-only** where the seed's rule asks for both schemes — keep it as a
-    recorded decision or plan the light scheme.
+9. *(settled by the owner, 2026-12-21)* The design is the Figma file: its tokens
+   (`packages/ui/src/styles/`) are the design system and the seed's were removed.
+10. *(settled by the owner, 2026-12-21)* The site is dark-only because the design is.
 11. **Seed documents that still speak of surfaces this repository does not have** (an API, a
     database, mobile, a local API in `/local-probe`, `REVIEW.md` § Data): read past them, or
     trim them in a seed update.
