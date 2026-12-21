@@ -37,7 +37,7 @@ API — see `packages/core/src/repositories/ContactEmail/`. Nothing is stored.
 | `pnpm check:english` | Every tracked line reads as English; a commit message too (the `commit-msg` hook) |
 | `pnpm check:leaks` | Tracked files hold no absolute home path and nothing from `docs/local/leak-patterns.txt` |
 | `pnpm deps:latest` · `deps:audit` | Every dependency to its latest stable version · no known vulnerability of any severity |
-| `pnpm up:latest` | The repository's older update script: latest everywhere, with eslint pinned (see `docs/decisions/0001-adopt-workspace-seed.md`) |
+| `pnpm up:latest` | The same as `deps:latest`, kept for habit. Three majors are held by `update.ignoreDeps` in `pnpm-workspace.yaml` (eslint, `@eslint/js`, TypeScript) — reasons in `docs/decisions/LOG.md` |
 | `pnpm seed:update` · `--check` | Merge what the workspace seed has learnt since this repository adopted it — [`.seed.json`](./.seed.json) |
 | `pnpm speckit:update` | Refresh Spec Kit, keeping the constitution and the overrides |
 | `pnpm generate:component` · `generate:hook` | Scaffold a `packages/ui` component or hook |
@@ -191,7 +191,7 @@ and the contact mail template, listed under `language.productPaths` in
 - `workspace:*` for internal packages. Add an external one in the package's `package.json`,
   then `pnpm install` and `pnpm dedupe`.
 - The rule is [`.claude/rules/dependencies.md`](./.claude/rules/dependencies.md): latest
-  stable, no known vulnerability. The eslint pin in `up:latest` is an open conflict with it
-  — see the adoption decision record.
+  stable, no known vulnerability. Three majors are held, each with its reason and the event
+  that lifts it, in `docs/decisions/LOG.md` (2026-12-21).
 - `AGENTS.md` is the canonical source for agent guidance; `CLAUDE.md` files hold imports and
   links only.

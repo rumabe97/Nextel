@@ -40,21 +40,20 @@ and measures the repository against them without rewriting its code.
   back: tests that lift `packages/ui` over its thresholds.
 - 2026-12-21 — `deadcode` (knip) is out of `gate.full`: five findings in the repository's own
   code (`docs/ROADMAP.md` item 5). Brings it back: a clean `pnpm deadcode`.
-- 2026-12-21 — `audit` is listed in `gate.allowRed` (`workspace.config.json`): two moderate
-  `minimatch` 9 advisories under the lint tooling have no patched release inside that major,
-  and pnpm 9.0.0 does not honour `auditConfig.ignoreGhsas`. The step still runs and prints
-  KNOWN RED; the day it passes, the gate asks for the entry's removal.
+- 2026-12-21 — `audit` was listed in `gate.allowRed` until the toolchain moved to pnpm 12, which
+  honours `audit.ignore` in `pnpm-workspace.yaml`; the two `minimatch` 9 advisories are ignored there
+  and the step passes.
 - The `english` step is green: the one line of `README.md` that was in Spanish was translated.
 
 ## Conflicts between the repository's rules and the seed's — open, for the owner
 
-1. **Dependencies**: `up:latest` pins eslint 9.39.2 with no recorded reason; the seed's rule is
-   latest stable (eslint 10 is out). The seed's rule stands until the reason is recorded.
+1. **Dependencies** *(settled 2026-12-21)*: the eslint pin in `up:latest` is gone. eslint 10 and
+   TypeScript 7 are held because their plugins' peer ranges exclude them, recorded with the
+   lifting events in `docs/decisions/LOG.md`.
 2. **Colour schemes**: the site is dark-only; the seed asks every theme and both schemes to work.
 3. **Design tokens**: the repository's in `packages/ui/src/styles/`, the seed's in
    `design/tokens/`. `workspace.config.json` § `design.system` points at the repository's.
-4. **Toolchain**: `packageManager` pins pnpm 9.0.0 and `engines.node` `>=18`; the seed is
-   built and tested on a current pnpm and Node 24.
+4. **Toolchain** *(settled 2026-12-21)*: pnpm 12 and `engines.node` `>=24`.
 5. **Coverage thresholds are ratchets** in the seed; `packages/ui` is below its own today.
 
 Settled while merging, because the repository's text was untrue: "all user-facing copy is in

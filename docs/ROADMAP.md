@@ -9,16 +9,14 @@
 Measured when the workspace seed was adopted (`docs/decisions/0001-adopt-workspace-seed.md`).
 Most important first.
 
-1. **Known vulnerabilities: 2 moderate** (were 118, with remote code execution in the
-   installed Next.js; closed on 2026-12-21 by updating every dependency inside its declared
-   major). The two left are `minimatch` 9 under the lint tooling, with no patched release in
-   that major: listed in `gate.allowRed`.
-2. **Eight majors behind** (eslint 10, TypeScript 7, Vitest 5, jsdom, `@types/node`,
-   `@testing-library/jest-dom`, `@stylistic/eslint-plugin`, `@vitest/coverage-istanbul`), and
-   the toolchain: `packageManager` pins pnpm 9.0.0, which ignores scoped overrides for implicit
-   peers and `auditConfig`, and `engines.node` says `>=18` where Next.js 16 needs 20. One
-   project: move pnpm and Node first, then the majors one at a time; settle the eslint pin in
-   `up:latest` there.
+1. *(done 2026-12-21)* Known vulnerabilities: none open. 118 were closed by updating every
+   dependency inside its declared major; the two `minimatch` 9 advisories with no patched release
+   are ignored through `audit.ignore` in `pnpm-workspace.yaml` (pnpm 12 honours it), and
+   `gate.allowRed` is empty.
+2. *(done 2026-12-21, two held)* Toolchain on pnpm 12 and Node 24; jsdom 31, Vitest 5 and its
+   coverage plugin, jest-dom 8, `@types/node` 26 and the stylistic plugin 6 taken. **Held**:
+   eslint 10 (`eslint-plugin-react` declares eslint `^9.7` at most) and TypeScript 7
+   (typescript-eslint declares `<6.1.0`) — reasons and lifting events in `docs/decisions/LOG.md`.
 3. *(done 2026-12-21)* Text not in English: the one line of `README.md` was translated.
 4. **`packages/ui` coverage below its own thresholds**: lines 90.51% (93%), functions 93.54%
    (94%), statements 90.7% (91%). Out of `gate.full` until it holds.

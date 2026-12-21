@@ -15,7 +15,7 @@
     "test:coverage": "turbo run test:coverage",
     "test:watch": "turbo run test:watch",
     "ts:check": "turbo run ts:check",
-    "up:latest": "pnpm up --latest --recursive && pnpm add -D eslint@9.39.2 --filter=eslint-configuration",
+    "up:latest": "pnpm deps:latest",
     "check:english": "node scripts/check-english.mjs",
     "check:leaks": "sh scripts/check-leaks.sh",
     "check:workspace": "node scripts/check-workspace.mjs",
