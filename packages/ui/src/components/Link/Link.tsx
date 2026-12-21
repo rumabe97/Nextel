@@ -15,6 +15,8 @@ export interface LinkProps {
   hrefLang?: string;
   /** Visible underline + brand colour. Use in prose (WCAG 1.4.1); skip in nav where context already identifies the link. */
   inline?: boolean;
+  /** `lang` — the language of the link's own text and name, when it differs from the page's. */
+  lang?: string;
   /**
    * Fires before navigation, for side effects that must happen on the way out — remembering a
    * language preference, closing a menu. Not a replacement for `href`: the anchor still
