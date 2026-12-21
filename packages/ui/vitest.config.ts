@@ -23,10 +23,10 @@ export default defineConfig({
       // lower than the rest because defensive `?.` and early-return arms are hard to fully
       // exercise without contriving tests just to hit them.
       thresholds: {
-        branches: 80,
-        functions: 94,
-        lines: 93,
-        statements: 91
+        branches: 83,
+        functions: 97,
+        lines: 94,
+        statements: 94
       }
     },
     // CSS modules normally produce hashed class names (`Button_root__abc123`). Under tests we

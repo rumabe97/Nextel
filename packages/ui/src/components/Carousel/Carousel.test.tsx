@@ -428,6 +428,147 @@ describe('Carousel', () => {
     });
   });
 
+  describe('following the slide the person scrolled to', () => {
+    // The setup file's IntersectionObserver is a no-op. Here one records its callback so a
+    // test can say which slides are visible, the way the browser would after a native scroll.
+    let report: IntersectionObserverCallback = () => undefined;
+    const observers: IntersectionObserver[] = [];
+
+    function visible(target: Element, intersectionRatio: number, isIntersecting = true): IntersectionObserverEntry {
+      const rect = target.getBoundingClientRect();
+
+      return { boundingClientRect: rect, intersectionRatio, intersectionRect: rect, isIntersecting, rootBounds: null, target, time: 0 };
+    }
+
+    function reportVisible(...entries: IntersectionObserverEntry[]) {
+      const [current] = observers;
+
+      if (!current) {
+        throw new Error('The viewport never created its IntersectionObserver.');
+      }
+
+      act(() => report(entries, current));
+    }
+
+    function slides() {
+      return Array.from(getViewport().children);
+    }
+
+    beforeEach(() => {
+      observers.length = 0;
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class implements IntersectionObserver {
+          root = null;
+          rootMargin = '';
+          scrollMargin = '';
+          thresholds: ReadonlyArray<number> = [];
+          disconnect = vi.fn();
+          observe = vi.fn();
+          takeRecords = vi.fn<() => IntersectionObserverEntry[]>(() => []);
+          unobserve = vi.fn();
+          constructor(callback: IntersectionObserverCallback) {
+            report = callback;
+            observers.push(this);
+          }
+        }
+      );
+    });
+
+    it('marks the most visible slide as current after a native scroll', () => {
+      renderCarousel({ slides: 3 });
+
+      reportVisible(visible(slides()[1], 0.6), visible(slides()[2], 0.9));
+
+      expect(getDots()[2]).toHaveAttribute('aria-current', 'true');
+      expect(getNext()).toBeDisabled();
+    });
+
+    it('keeps the current slide when nothing is intersecting or the entry is not one of its slides', () => {
+      renderCarousel({ slides: 3 });
+      const stranger = document.createElement('div');
+
+      reportVisible(visible(slides()[2], 0, false));
+      reportVisible(visible(stranger, 1));
+
+      expect(getDots()[0]).toHaveAttribute('aria-current', 'true');
+    });
+
+    it('ignores slides crossed on the way to a button target, then accepts the target', async () => {
+      const user = userEvent.setup();
+      renderCarousel({ slides: 4 });
+
+      await user.click(getDots()[3]);
+      // The smooth scroll passes slide 2 on its way to slide 4: that must not steal the index.
+      reportVisible(visible(slides()[1], 0.8));
+      expect(getDots()[3]).toHaveAttribute('aria-current', 'true');
+
+      reportVisible(visible(slides()[3], 1));
+      // Target reached and released: a later native scroll is followed again.
+      reportVisible(visible(slides()[2], 1));
+      expect(getDots()[2]).toHaveAttribute('aria-current', 'true');
+    });
+
+    it('releases a target that was never reached once the scroll ends, so native scrolling is followed again', async () => {
+      const user = userEvent.setup();
+      renderCarousel({ slides: 4 });
+
+      await user.click(getDots()[3]);
+      fireEvent(getViewport(), new Event('scrollend'));
+      reportVisible(visible(slides()[1], 1));
+
+      expect(getDots()[1]).toHaveAttribute('aria-current', 'true');
+    });
+
+    it('recounts the slides when they change, so the indicators and Next follow', async () => {
+      const { rerender } = renderCarousel({ slides: 2 });
+      expect(getDots()).toHaveLength(2);
+
+      rerender(
+        <Carousel aria-label="Test carousel" roleDescription="carousel">
+          <CarouselViewport data-testid="viewport">
+            {Array.from({ length: 5 }, (_, index) => (
+              <CarouselItem key={index} roleDescription="slide">
+                Slide {index + 1}
+              </CarouselItem>
+            ))}
+          </CarouselViewport>
+          <CarouselPrevious aria-label="Previous slide" />
+          <CarouselNext aria-label="Next slide" />
+          <CarouselIndicators getIndicatorLabel={(index, total) => `Go to slide ${index + 1} of ${total}`} />
+        </Carousel>
+      );
+
+      expect(await screen.findByRole('button', { name: 'Go to slide 5 of 5' })).toBeInTheDocument();
+    });
+  });
+
+  describe('touch gestures that are not a swipe', () => {
+    it('ignores a two-finger gesture (a pinch is not a swipe)', () => {
+      renderCarousel();
+      const twoFingers = [
+        { clientX: 200, clientY: 100, identifier: 0 },
+        { clientX: 220, clientY: 100, identifier: 1 }
+      ];
+
+      fireEvent(getViewport(), createEvent.touchStart(getViewport(), { touches: twoFingers }));
+      fireEvent(getViewport(), createEvent.touchMove(getViewport(), { touches: twoFingers }));
+      fireTouch(getViewport(), 'touchend', 0, 100, 100);
+
+      expect(getDots()[0]).toHaveAttribute('aria-current', 'true');
+    });
+
+    it('ignores a touch that ends in the same instant it started', () => {
+      renderCarousel();
+
+      fireTouch(getViewport(), 'touchstart', 200, 100, 50);
+      fireTouch(getViewport(), 'touchmove', 100, 100, 50);
+      fireTouch(getViewport(), 'touchend', 100, 100, 50);
+
+      expect(getDots()[0]).toHaveAttribute('aria-current', 'true');
+    });
+  });
+
   describe('useCarousel hook', () => {
     it('coerces slidesToScroll to a positive integer', () => {
       const { result } = renderUseCarousel({ slidesToScroll: 2.7 });

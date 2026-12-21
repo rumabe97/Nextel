@@ -173,6 +173,28 @@ describe('toast (dedup wrapper)', () => {
     });
   });
 
+  describe('variants', () => {
+    it.each([
+      ['info', () => toast.info('Saved'), info],
+      ['loading', () => toast.loading('Saved'), loading],
+      ['message', () => toast.message('Saved'), message],
+      ['warning', () => toast.warning('Saved'), warning]
+    ] as const)('%s goes through its own sonner method', (_name, call, method) => {
+      call();
+      expect(method).toHaveBeenCalledTimes(1);
+      expect(sonnerToast).not.toHaveBeenCalled();
+    });
+
+    it('does not merge the same text shown as two different kinds', () => {
+      toast.warning('Check the form');
+      mountFakeSonnerToast(String(warning.mock.lastCall?.[1]?.className));
+      toast.info('Check the form');
+
+      expect(warning).toHaveBeenCalledTimes(1);
+      expect(info).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('passthrough surface', () => {
     it('exposes promise / dismiss / custom from sonner unchanged', () => {
       expect(toast.promise).toBe(promise);
