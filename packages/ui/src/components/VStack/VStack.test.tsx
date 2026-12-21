@@ -33,7 +33,7 @@ describe('VStack', () => {
           child
         </VStack>
       );
-      expect(screen.getByTestId('stack')).toHaveStyle({ gap: `var(--space-${gap})` });
+      expect(screen.getByTestId('stack').style.getPropertyValue('gap')).toBe(`var(--space-${gap})`);
     });
 
     it('align maps to align-items', () => {
@@ -82,7 +82,8 @@ describe('VStack', () => {
         </VStack>
       );
       const stack = screen.getByTestId('stack');
-      expect(stack).toHaveStyle({ gap: 'var(--space-04)', marginTop: '10px' });
+      expect(stack.style.getPropertyValue('gap')).toBe('var(--space-04)');
+      expect(stack.style.getPropertyValue('margin-top')).toBe('10px');
     });
   });
 });

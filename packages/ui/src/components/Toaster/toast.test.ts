@@ -125,7 +125,7 @@ describe('toast (dedup wrapper)', () => {
       toast('Hello');
       vi.advanceTimersByTime(150);
       expect(el.style.scale).toBe('');
-      expect(el.style.transition).toContain('cubic-bezier(.22, .72, .28, 1)');
+      expect(el.style.transition).toContain('cubic-bezier(0.22, 0.72, 0.28, 1)');
     });
 
     it('clears the inline transition after the settle window', () => {

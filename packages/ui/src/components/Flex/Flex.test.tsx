@@ -40,7 +40,7 @@ describe('Flex', () => {
           x
         </Flex>
       );
-      expect(screen.getByTestId('f')).toHaveStyle({ gap: 'var(--space-04)' });
+      expect(screen.getByTestId('f').style.getPropertyValue('gap')).toBe('var(--space-04)');
     });
 
     it('inline={true} sets display: inline-flex', () => {
@@ -79,7 +79,7 @@ describe('Flex', () => {
       const el = screen.getByTestId('f');
       expect(el).toHaveClass('flex');
       expect(el).toHaveClass('extra');
-      expect(el).toHaveStyle({ background: 'red' });
+      expect(el.style.getPropertyValue('background')).toBe('red');
     });
   });
 });

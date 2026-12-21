@@ -14,17 +14,18 @@ describe('Spacer', () => {
 
   it('defaults to 1rem of marginTop', () => {
     render(<Spacer data-testid="s" />);
-    expect(screen.getByTestId('s')).toHaveStyle({ marginTop: '1rem' });
+    expect(screen.getByTestId('s').style.getPropertyValue('margin-top')).toBe('1rem');
   });
 
   it('maps `space` to N rem of marginTop', () => {
     render(<Spacer data-testid="s" space={3} />);
-    expect(screen.getByTestId('s')).toHaveStyle({ marginTop: '3rem' });
+    expect(screen.getByTestId('s').style.getPropertyValue('margin-top')).toBe('3rem');
   });
 
   it('merges caller-supplied inline styles', () => {
     render(<Spacer data-testid="s" space={2} style={{ background: 'red' }} />);
     const el = screen.getByTestId('s');
-    expect(el).toHaveStyle({ background: 'red', marginTop: '2rem' });
+    expect(el.style.getPropertyValue('background')).toBe('red');
+    expect(el.style.getPropertyValue('margin-top')).toBe('2rem');
   });
 });
