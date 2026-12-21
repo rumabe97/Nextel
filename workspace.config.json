@@ -25,14 +25,7 @@
       { "name": "test", "run": "pnpm test" },
       { "name": "build", "run": "pnpm build" }
     ],
-    "allowRed": [
-      {
-        "step": "audit",
-        "since": "2026-12-21",
-        "reason": "two moderate minimatch 9 advisories under the lint tooling have no patched release inside that major, and pnpm 9.0.0 does not honour auditConfig.ignoreGhsas",
-        "until": "typescript-eslint under @vercel/style-guide moves to minimatch 11, or pnpm is upgraded"
-      }
-    ]
+    "allowRed": []
   },
   "ci": { "required": ["checks", "end-to-end"], "e2e": "" },
   "production": { "deployments": 1, "health": "", "pages": "https://nextel-web-dev.vercel.app", "signInPath": "" },
