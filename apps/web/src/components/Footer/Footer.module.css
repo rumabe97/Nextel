@@ -69,6 +69,7 @@
 }
 
 .email {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-03);
@@ -85,6 +86,17 @@
     background var(--duration-fast) var(--ease-default),
     border-color var(--duration-fast) var(--ease-default),
     transform var(--duration-normal) var(--ease-emphasis);
+}
+
+/* 38px pill; --hit-area under a finger, drawing nothing. Nothing interactive sits near it. */
+.email::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--hit-area));
+  height: max(100%, var(--hit-area));
+  content: '';
+  transform: translate(-50%, -50%);
 }
 
 .email:hover,
@@ -140,6 +152,18 @@
   transition:
     color var(--duration-fast) var(--ease-default),
     transform var(--duration-normal) var(--ease-entrance);
+}
+
+/* 18px of text on a 36px pitch: the hit area grows into the gap between links, up to
+   --hit-area, but stops short of the next link's (::after is the underline, so ::before). */
+.columnLink::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: max(100%, min(var(--hit-area), 100% + var(--space-04)));
+  content: '';
+  transform: translateY(-50%);
 }
 
 /* The same rule that wipes under the header nav items, so both link sets in the chrome behave

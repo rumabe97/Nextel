@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { en } from '../src/i18n/dictionaries/en';
 import { es } from '../src/i18n/dictionaries/es';
 
 import type { Locator, Page } from '@playwright/test';
@@ -74,6 +75,17 @@ test.describe('targets under a coarse pointer', () => {
     }
   });
 
+  test('the drawer’s e-mail link and service rows are 44 px tall', async ({ page }) => {
+    const dialog = await openDrawer(page);
+
+    expect((await hitArea(dialog.locator('a[href^="mailto:"]'))).height).toBeGreaterThanOrEqual(44);
+
+    // The service sub-rows are 40 px on a 44 px pitch: they take the gap and reach 44.
+    for (const row of await dialog.locator('ul ul a').all()) {
+      expect((await hitArea(row)).height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   test('the team’s mail icons are 44 px tall and as wide as the space between them', async ({ page }) => {
     await page.goto('/es/sobre-nosotros');
 
@@ -82,6 +94,28 @@ test.describe('targets under a coarse pointer', () => {
 
       expect(area.height).toBeGreaterThanOrEqual(44);
       expect(area.width).toBeGreaterThanOrEqual(24);
+    }
+  });
+
+  test('the footer’s e-mail pill is 44 px tall, and its column links at least 24 px without overlapping', async ({ page }) => {
+    const footer = page.getByRole('contentinfo');
+
+    expect((await hitArea(footer.locator('a[href^="mailto:"]'))).height).toBeGreaterThanOrEqual(44);
+
+    // 18 px links on a 36 px pitch: the floor here is WCAG's 24, not 44, because 44 would
+    // cover the next link. Measured per link, so an overlap would show as a shortfall.
+    for (const link of await footer.getByRole('navigation').getByRole('link').all()) {
+      expect((await hitArea(link)).height).toBeGreaterThanOrEqual(24);
+    }
+  });
+
+  test('the home page’s call to advisors is 44 px tall in both languages', async ({ page }) => {
+    for (const [path, name] of [
+      ['/es', es.common.contactAdvisor],
+      ['/en', en.common.contactAdvisor]
+    ]) {
+      await page.goto(path);
+      expect((await hitArea(page.getByRole('main').getByRole('link', { name }))).height, path).toBeGreaterThanOrEqual(44);
     }
   });
 });

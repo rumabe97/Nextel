@@ -139,6 +139,7 @@
 .introCta {
   display: inline-flex;
   align-items: center;
+  position: relative;
   align-self: flex-start;
   max-width: 100%;
   gap: var(--space-04);
@@ -151,6 +152,18 @@
   transition:
     color var(--duration-fast) var(--ease-default),
     gap var(--duration-normal) var(--ease-entrance);
+}
+
+/* 24px of text; --hit-area tall under a finger. Only the rule above and the client strip's
+   label below are near it, and neither is interactive. */
+.introCta::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: max(100%, var(--hit-area));
+  content: '';
+  transform: translateY(-50%);
 }
 
 .introCta:hover,
