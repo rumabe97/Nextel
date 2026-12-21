@@ -10,6 +10,7 @@
 /* transform-origin is centre by default, which on a two-letter label anchored against a
    divider makes the lift look like it is drifting sideways. */
 .option {
+  position: relative;
   display: inline-block;
   color: var(--foreground-02);
   font-family: var(--font-heading), var(--font-fallback);
@@ -27,6 +28,18 @@
 .option:focus-visible {
   color: var(--foreground-01);
   transform: translateY(-1px);
+}
+
+/* The letters are 16px tall; the hit area around them is --hit-area square, centred, and
+   draws nothing. The two options sit far enough apart that their areas never meet. */
+.option::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--hit-area));
+  height: max(100%, var(--hit-area));
+  content: '';
+  transform: translate(-50%, -50%);
 }
 
 /* Same emphasis Figma gives the current nav item: Roboto Bold on Primary. */
@@ -51,4 +64,14 @@
 
 .drawer .option + .option {
   padding-left: var(--space-04);
+}
+
+/* In the drawer the e-mail link sits one --space-03 gap above. Its hit area grows upwards
+   from half that gap, this one downwards from the same line, so the two never overlap.
+   The drawer's scrolling list clips at its own box, 8px below these links and flush with
+   their left edge, so here the area reaches about 34 × 30px, not 44: widening that box moves
+   the list's text rendering (measured, 2026-12-21), and nothing drawn may move. */
+.drawer .option::before {
+  top: calc(var(--space-03) / -2);
+  transform: translateX(-50%);
 }
