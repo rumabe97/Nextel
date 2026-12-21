@@ -9,6 +9,7 @@
 .tab {
   position: relative;
   z-index: 1;
+  max-width: 100%;
   padding: var(--space-04) var(--space-07);
   border-radius: var(--radius-02);
   background: var(--color-brand-09);
@@ -123,7 +124,13 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-08);
-  padding: var(--space-10) var(--space-06) var(--space-08);
+  padding: var(--space-10) var(--gutter-inline) var(--space-08);
+}
+
+/* Centred children size to their content; at 200% text that content is wider than the panel,
+   and the panel clips. Holding them to its width lets the checklist wrap instead. */
+.content > * {
+  max-width: 100%;
 }
 
 @media (min-width: 48rem) {

@@ -33,7 +33,7 @@
   /* 8rem, not 9: at 9rem two tiles plus the gap no longer fit a 390px phone's column and the
      pair dropped to one per row. 8rem keeps them side by side down to ~360px and only stacks
      on the very narrowest screens, where stacking is the better answer anyway. */
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: var(--space-04);
   list-style: none;
 }

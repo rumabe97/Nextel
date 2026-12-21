@@ -32,17 +32,19 @@
 }
 
 .title {
-  max-width: 26ch;
+  /* min(…, 100%): in the centred variant the heading sizes to its content, and at 200% text
+     one long word is wider than a phone. Held to the column, the word breaks instead. */
+  max-width: min(26ch, 100%);
   font-size: var(--font-size-h2);
   line-height: var(--line-height-02);
 }
 
 .center .title {
-  max-width: 32ch;
+  max-width: min(32ch, 100%);
 }
 
 .lead {
-  max-width: 62ch;
+  max-width: min(62ch, 100%);
   color: var(--foreground-02);
   font-size: var(--font-size-04);
   line-height: var(--line-height-05);

@@ -83,6 +83,12 @@
      margin of the same amount. */
   --header-height: 88px;
 
+  /* The side gutter of a phone-width column. 24px is the design's; capped at 7.5vw so that
+     with the reader's text at 200% (every rem doubles) the gutters do not spend a third of a
+     320px screen on padding — accessibility.md § 1. 7.5vw is exactly 24px at 320px, so at
+     the normal text size nothing moves at any width. */
+  --gutter-inline: min(var(--space-06), 7.5vw);
+
   /* Section rhythm, measured from 02_Home: ~50px per side → ~100px between plain blocks,
      and a divided section doubles its top padding so the hairline gets 100px on each side
      (Figma: content→line 100px, line→content 102px). */

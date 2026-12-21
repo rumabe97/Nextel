@@ -7,7 +7,7 @@
 .grid {
   display: grid;
   gap: var(--space-07) var(--space-08);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 40rem) {
@@ -188,7 +188,10 @@
   align-self: flex-start;
   align-items: center;
   gap: var(--space-04);
-  height: var(--height-xl);
+  /* min-height, not height: a label that wraps at large text grows the pill instead of
+     spilling out of it. */
+  min-height: var(--height-xl);
+  max-width: 100%;
   padding-inline: var(--space-08);
   border: none;
   border-radius: var(--radius-full);

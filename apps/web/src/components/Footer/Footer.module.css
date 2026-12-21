@@ -2,7 +2,7 @@
    white type. Tokens below are hardcoded to white rather than --foreground-01 because the
    surface is inverted relative to the rest of the page. */
 .footer {
-  padding: var(--space-11) var(--space-06) var(--space-06);
+  padding: var(--space-11) var(--gutter-inline) var(--space-06);
   background: var(--gradient-footer);
   color: var(--color-white);
 }
@@ -20,7 +20,10 @@
   width: 100%;
   max-width: var(--content-width);
   margin-inline: auto;
-  grid-template-columns: 1fr;
+  /* minmax(0, …): a bare 1fr track takes its minimum from its content, and the e-mail
+     address is one unbreakable string — at 200% text it pushed the whole column 220px past
+     a phone's edge. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 40rem) {
@@ -41,6 +44,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-02);
+}
+
+/* Held to the column so that at 200% text a word wider than a phone breaks instead of
+   running off the edge (base.css gives p overflow-wrap: break-word). */
+.tagline > * {
+  max-width: 100%;
 }
 
 .taglinePrimary {
@@ -69,6 +78,9 @@
   border-radius: var(--radius-full);
   color: var(--color-white);
   font-size: var(--font-size-02);
+  /* The address breaks where it must rather than run off a narrow screen at large text. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition:
     background var(--duration-fast) var(--ease-default),
     border-color var(--duration-fast) var(--ease-default),

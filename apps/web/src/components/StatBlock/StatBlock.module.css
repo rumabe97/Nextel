@@ -6,8 +6,17 @@
 
 .item {
   display: flex;
+  /* A stat may not be wider than the row: at 200% text a one-word figure such as
+     "Transparente" is wider than a phone, and it breaks instead of running off it. */
+  min-width: 0;
+  max-width: 100%;
   flex-direction: column;
   gap: var(--space-03);
+}
+
+.value,
+.caption {
+  overflow-wrap: anywhere;
 }
 
 /* <dt> is a block by default and inherits nothing from the heading rules in globals.css,
