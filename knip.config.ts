@@ -15,7 +15,10 @@ const config: KnipConfig = {
     'packages/core': {
       // Only controllers are public. Entities and repositories are internal implementation
       // details — knip reaches them by following the import chain from controllers.
-      entry: ['src/controllers/*/index.ts']
+      entry: ['src/controllers/*/index.ts'],
+      // Test-only support (`#test/*`, object mothers for the specs). `--production` leaves the
+      // specs out of the graph, so nothing it can see imports these; they are not dead.
+      ignore: ['src/test/**']
     },
     'packages/*': {
       entry: ['eslint.config.js', 'turbo/generators/config.ts']

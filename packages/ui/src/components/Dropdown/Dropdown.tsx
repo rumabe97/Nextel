@@ -5,7 +5,6 @@ import styles from './Dropdown.module.css';
 import type { ReactNode } from 'react';
 
 export type Align = 'center' | 'end' | 'start';
-export type Side = 'bottom' | 'left' | 'right' | 'top';
 
 interface DropdownOwnProps {
   /** Menu alignment relative to the trigger. */
