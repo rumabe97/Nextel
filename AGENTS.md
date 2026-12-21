@@ -139,12 +139,17 @@ this session**, and resolve versions when needed (`pnpm view <pkg> version`), ne
 ### What somebody sees
 
 - **Nothing overflows or is clipped** — any width from 320px, both languages, 200% zoom.
-- **Tokens only**; **no two buttons stacked in one card or row**. The site is dark-only today
-  (`apps/web/src/styles/variables.css`) — open against the seed's both-schemes rule (0001).
-- When a design sheet exists, the screen looks like the sheet.
+  The owner's first condition: one hit fails the change.
+- **The design is the Figma file** (`apps/web/AGENTS.md` names it), and it is the design
+  system: the seed's own tokens and themes are not used here. The design is **dark-only**,
+  so the site is — that is the design, not a gap. The screen looks like the source except
+  where a later decision changed it; "it looks fine" is not the bar.
+- **Tokens only** (`packages/ui/src/styles/`); **no two buttons stacked in one card or row**.
 - Both languages, always: a key in one dictionary is in the other or the types fail.
 - Every page is public: static, complete without script, ranked and fast (mobile
   Lighthouse ≥ 90).
+
+---
 
 ## Working with the owner
 

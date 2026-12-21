@@ -4,32 +4,103 @@
   "kickedOff": true,
   "language": {
     "repository": "en",
-    "product": ["es", "en"],
-    "productPaths": ["apps/web/src/i18n/dictionaries/", "packages/core/src/repositories/ContactEmail/template.ts"]
+    "product": [
+      "es",
+      "en"
+    ],
+    "productPaths": [
+      "apps/web/src/i18n/dictionaries/",
+      "packages/core/src/repositories/ContactEmail/template.ts"
+    ]
   },
   "surfaces": [
-    { "name": "web", "kind": "web", "path": "apps/web", "stack": "next", "owner": "frontend", "dev": { "command": "pnpm dev", "port": 3000 } },
-    { "name": "ui", "kind": "package", "path": "packages/ui", "stack": "react", "owner": "frontend" },
-    { "name": "core", "kind": "package", "path": "packages/core", "stack": "typescript", "owner": "frontend" }
+    {
+      "name": "web",
+      "kind": "web",
+      "path": "apps/web",
+      "stack": "next",
+      "owner": "frontend",
+      "dev": {
+        "command": "pnpm dev",
+        "port": 3000
+      }
+    },
+    {
+      "name": "ui",
+      "kind": "package",
+      "path": "packages/ui",
+      "stack": "react",
+      "owner": "frontend"
+    },
+    {
+      "name": "core",
+      "kind": "package",
+      "path": "packages/core",
+      "stack": "typescript",
+      "owner": "frontend"
+    }
   ],
   "prebuild": [],
   "gate": {
     "quick": [
-      { "name": "lint", "run": "pnpm lint" },
-      { "name": "types", "run": "pnpm ts:check" },
-      { "name": "test", "run": "pnpm test" }
+      {
+        "name": "lint",
+        "run": "pnpm lint"
+      },
+      {
+        "name": "types",
+        "run": "pnpm ts:check"
+      },
+      {
+        "name": "test",
+        "run": "pnpm test"
+      }
     ],
     "full": [
-      { "name": "lint", "run": "pnpm lint" },
-      { "name": "types", "run": "pnpm ts:check" },
-      { "name": "test", "run": "pnpm test:coverage" },
-      { "name": "deadcode", "run": "pnpm deadcode" },
-      { "name": "build", "run": "pnpm build" }
+      {
+        "name": "lint",
+        "run": "pnpm lint"
+      },
+      {
+        "name": "types",
+        "run": "pnpm ts:check"
+      },
+      {
+        "name": "test",
+        "run": "pnpm test:coverage"
+      },
+      {
+        "name": "deadcode",
+        "run": "pnpm deadcode"
+      },
+      {
+        "name": "build",
+        "run": "pnpm build"
+      }
     ],
     "allowRed": []
   },
-  "ci": { "required": ["checks", "end-to-end"], "e2e": "pnpm --filter web build && E2E_BROWSER_CHANNEL=chromium pnpm --filter web e2e" },
-  "production": { "deployments": 1, "health": "", "pages": "https://nextel-web-dev.vercel.app", "signInPath": "" },
-  "database": { "engine": "", "local": "", "productionEnv": "" },
-  "design": { "system": "packages/ui/src/styles/", "themes": "" }
+  "ci": {
+    "required": [
+      "checks",
+      "end-to-end"
+    ],
+    "e2e": "pnpm --filter web build && E2E_BROWSER_CHANNEL=chromium pnpm --filter web e2e"
+  },
+  "production": {
+    "deployments": 1,
+    "health": "",
+    "pages": "https://nextel-web-dev.vercel.app",
+    "signInPath": ""
+  },
+  "database": {
+    "engine": "",
+    "local": "",
+    "productionEnv": ""
+  },
+  "design": {
+    "source": "Figma file dnaQwodte48movtUQnH9oX, canvas \"Main site\" (apps/web/AGENTS.md)",
+    "system": "packages/ui/src/styles/",
+    "themes": ""
+  }
 }

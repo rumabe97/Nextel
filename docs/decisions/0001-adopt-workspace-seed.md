@@ -54,9 +54,13 @@ and measures the repository against them without rewriting its code.
 1. **Dependencies** *(settled 2026-12-21)*: the eslint pin in `up:latest` is gone. eslint 10 and
    TypeScript 7 are held because their plugins' peer ranges exclude them, recorded with the
    lifting events in `docs/decisions/LOG.md`.
-2. **Colour schemes**: the site is dark-only; the seed asks every theme and both schemes to work.
-3. **Design tokens**: the repository's in `packages/ui/src/styles/`, the seed's in
-   `design/tokens/`. `workspace.config.json` § `design.system` points at the repository's.
+2. **Colour schemes** — *settled by the owner, 2026-12-21*: the design comes from Figma and
+   it wins. It is dark-only, so the site is; nothing asks it for a light scheme.
+3. **Design tokens** — *settled by the owner, 2026-12-21*: the repository's
+   (`packages/ui/src/styles/`), written from the Figma file, are the design system. The
+   seed's `design/tokens/` were removed from this repository; the seed's review skill
+   (`design/apple-web-design/`) stays as the judge of craft and accessibility, measured
+   against the Figma source.
 4. **Toolchain** *(settled 2026-12-21)*: pnpm 12 and `engines.node` `>=24`.
 5. **Coverage thresholds are ratchets** in the seed *(settled 2026-12-21)*: `packages/ui` is over
    its own again and they were raised; `apps/web` has its own.
