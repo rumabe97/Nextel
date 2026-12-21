@@ -23,13 +23,14 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^25.9.1",
-    "@vitest/coverage-istanbul": "^4.1.7",
+    "@types/node": "^25.9.13",
+    "@vitest/coverage-istanbul": "^4.1.12",
     "eslint-configuration": "workspace:*",
     "typescript-configuration": "workspace:*",
-    "vitest": "^4.1.7"
+    "vite": "^8.1.7",
+    "vitest": "^4.1.12"
   }
 }
