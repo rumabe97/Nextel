@@ -27,10 +27,10 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.13",
-    "@vitest/coverage-istanbul": "^4.1.12",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "eslint-configuration": "workspace:*",
     "typescript-configuration": "workspace:*",
     "vite": "^8.1.7",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
