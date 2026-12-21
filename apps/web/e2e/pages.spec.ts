@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { es } from '../src/i18n/dictionaries/es';
+import { getDictionary } from '../src/i18n/getDictionary';
 import { SITE_PAGES } from './support/site';
 
 // Every page, both languages: it answers, it is in the right language, and it has one h1.
@@ -14,6 +15,8 @@ for (const { locale, page, path } of SITE_PAGES) {
     await expect(browser.locator('h1')).toBeVisible();
     await expect(browser).toHaveTitle(/\S/);
     await expect(browser.locator('main')).toHaveCount(1);
+    // Audit 0001, F-06: the privacy pages had none of their own and inherited the home page's.
+    await expect(browser.locator('meta[name="description"]')).toHaveAttribute('content', getDictionary(locale)[page].description);
   });
 }
 

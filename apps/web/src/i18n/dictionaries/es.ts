@@ -124,6 +124,8 @@ export const es = {
   },
 
   privacy: {
+    description:
+      'Qué datos personales trata Nextel Advisors en este sitio (el formulario de contacto y una cookie de idioma), con qué finalidad y qué derechos tienes sobre ellos.',
     eyebrow: 'Legal',
     heading: 'Política de privacidad',
     intro:

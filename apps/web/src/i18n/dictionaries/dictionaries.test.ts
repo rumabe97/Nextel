@@ -77,14 +77,9 @@ describe('the dictionaries', () => {
   });
 
   it('give every page its own description, unique within its language', () => {
-    // KNOWN GAP, recorded in docs/reference/audits/0001-site-quality-2026-12-21.md: the
-    // privacy policy has no description, so its page inherits the home page's. Remove it from
-    // this list when the copy is written, and this test holds it from then on.
-    const withoutOwnDescription: readonly string[] = ['privacy'];
-
     for (const locale of LOCALES) {
       const dictionary = getDictionary(locale);
-      const descriptions = PAGES.filter(page => !withoutOwnDescription.includes(page)).map(page => {
+      const descriptions = PAGES.map(page => {
         const copy = dictionary[page];
 
         return 'description' in copy ? copy.description : '';

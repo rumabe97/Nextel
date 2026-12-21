@@ -117,6 +117,8 @@ export const en: Dictionary = {
   },
 
   privacy: {
+    description:
+      'What personal data Nextel Advisors processes on this site (the contact form and a language cookie), why, and what rights you have over it.',
     eyebrow: 'Legal',
     heading: 'Privacy policy',
     intro:
