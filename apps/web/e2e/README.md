@@ -17,14 +17,14 @@ because the header is a different component on each side of 64rem.
 | `pages.spec.ts`    | Every page in both languages answers 200, carries `lang` of its language, has exactly one visible `h1`, a title and one `main`. `/` redirects (307) to Spanish for a visitor who states no language and to English for an English browser; an unprefixed Spanish path lands on its page. A slug from the other language and an unknown page are 404. `robots.txt`, the sitemap and files in `public/` are served, not redirected by the Proxy.                                                    |
 | `language.spec.ts` | On every page, the switcher (header on desktop, drawer on a phone) lands on the **same page** in the other language. The choice is remembered: a later visit to `/` goes to it even though the browser asks for Spanish. Each page links its translations with `hreflang`, itself and `x-default`.                                                                                                                                                                                                |
 | `contact.spec.ts`  | The browser's own checks stop an empty form and nothing is sent. With those switched off, the server refuses each bad field with its message tied to the field (`aria-invalid`, accessible description) and keeps what was typed. A valid message is sent **once**, to the configured inbox, with the visitor as reply address, and the form says so and empties. A provider failure shows the alert with the address to write to, and the message survives. The English form answers in English. |
-| `keyboard.spec.ts` | Keyboard only: the first Tab is the skip link and it works; the main navigation and the services menu are reached and operated; on a phone the menu button is reached and Escape closes the drawer; the contact form is filled and sent without a pointer. Focus is visible at every stop (the focused control differs from itself unfocused).                                                                                                                                                    |
+| `keyboard.spec.ts` | Keyboard only: the first Tab is the skip link and it works; the main navigation and the services menu are reached and operated; on a phone the menu button is reached, the drawer it opens takes focus and keeps it, and Escape closes it and gives focus back; the contact form is filled and sent without a pointer. Focus is visible at every stop (the focused control differs from itself unfocused).                                                                                                                                                    |
 | `motion.spec.ts`   | With `prefers-reduced-motion: reduce`, on every page after scrolling it end to end: no animation is running, nothing under a reveal is left transparent, and the hero video is never loaded. Checked to fail without the preference (49 animations running on the home page).                                                                                                                                                                                                                     |
 
-Two cases are marked `test.fail()` — **known defects** recorded in
-`docs/reference/audits/0001-site-quality-2026-12-21.md`: the phone drawer does not take focus
-when opened by keyboard, and an unknown page gets Next's bare 404 instead of the site's own.
-They pass while the defect exists and turn red the day it is fixed: then delete the
-`test.fail()` line.
+One case is marked `test.fail()` — a **known defect** recorded in
+`docs/reference/audits/0001-site-quality-2026-12-21.md`: an unknown page gets Next's bare 404
+instead of the site's own. It passes while the defect exists and turns red the day it is
+fixed: then delete the `test.fail()` line. (The phone drawer's focus, the other pinned case,
+was fixed on 2026-12-21 and its case now asserts the fix.)
 
 ## No mail leaves the machine
 

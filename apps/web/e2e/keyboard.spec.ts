@@ -126,13 +126,10 @@ test('on a phone, the menu button is reached by keyboard and Escape closes the d
   await expect(trigger).toBeFocused();
 });
 
-test('on a phone, opening the drawer by keyboard moves focus into it', async ({ isMobile, page }) => {
+// Audit 0001, F-02: vaul's `autoFocus` defaulted to false, so focus stayed on the trigger
+// behind the overlay and the next Tab landed on the page underneath.
+test('on a phone, opening the drawer by keyboard moves focus into it, keeps it there, and gives it back on close', async ({ isMobile, page }) => {
   test.skip(!isMobile, 'Phone layout only.');
-  // KNOWN DEFECT (P1), docs/reference/audits/0001-site-quality-2026-12-21.md: vaul's
-  // `autoFocus` defaults to false, so focus stays on the trigger behind the overlay and the
-  // next Tab lands on the page underneath. Expected to fail until packages/ui's Drawer passes
-  // `autoFocus`; when this starts passing, delete this line.
-  test.fail();
 
   await page.goto('/es');
   const trigger = page.getByRole('button', { name: es.common.openMenu });
@@ -141,8 +138,21 @@ test('on a phone, opening the drawer by keyboard moves focus into it', async ({ 
   await page.keyboard.press('Enter');
 
   const dialog = page.getByRole('dialog', { name: es.common.menuTitle });
+  const focusInside = () => dialog.evaluate(element => element !== document.activeElement && element.contains(document.activeElement));
   await expect(dialog).toBeVisible();
-  await expect.poll(() => dialog.evaluate(element => element.contains(document.activeElement)), { timeout: 2_000 }).toBe(true);
+  await expect.poll(focusInside, { timeout: 2_000 }).toBe(true);
+
+  // Starts on the first entry, not on a way out, and Tab does not escape to the page below.
+  await expect(dialog.getByRole('link', { name: es.nav.home })).toBeFocused();
+
+  for (let step = 0; step < 15; step++) {
+    await page.keyboard.press('Tab');
+    expect(await focusInside()).toBe(true);
+  }
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
 
 test('the contact form is filled and sent from the keyboard alone', async ({ page }) => {
