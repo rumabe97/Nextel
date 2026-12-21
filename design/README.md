@@ -5,6 +5,28 @@
 > **Audience**: `frontend`, `mobile`, `accessibility`, and the kickoff. **Committed**: yes.
 > **Maintained by**: agents draft, the owner approves.
 
+## The design source wins
+
+**If the owner provides a design — a Figma file, a design URL, sheets, an existing product —
+that design is the design system, entirely.** Its palette, type scale, spacing, radii,
+components, schemes and themes replace the seed's; nothing of the seed's look is kept
+beside it or blended into it. Concretely:
+
+- `tokens/` here is a **default for a product with no design**. With a design source, the
+  product's token files are written from that source and `design/tokens/` is deleted from
+  the workspace; `workspace.config.json` § `design.system` points at the product's own.
+- The source decides what exists: a design that is dark-only is dark-only; one theme is one
+  theme. The rules below about "every theme" and "both schemes" apply to the themes and
+  schemes **the design has** — they never add one it does not.
+- What the source cannot override is what protects people, not taste: tokens instead of
+  literals, nothing overflowing or clipped, accessible contrast and targets, reduced
+  motion. Where the design itself breaks one of these (a text colour under 4.5:1), that is
+  a finding **reported to the owner with the measurement** — the design is theirs to change;
+  it is not silently "corrected".
+- The review skill stays as the judge of craft and accessibility, and judges the screen
+  **against the source**: "does it match the design" comes before any preference of the skill.
+- `workspace.config.json` § `design.source` records what the source is (a URL or a path).
+
 Two things live here, and they do different jobs.
 
 | Directory | What it is | Its job |
@@ -63,7 +85,8 @@ globals → the app's overrides → the themes (last).
   extensions for Flutter, a Compose theme, an asset catalogue for SwiftUI), with the
   platform's own type scale and its dynamic text size respected. Spacing and radii keep
   their names so a design note means the same thing on every surface.
-- **A design source** (a file, a URL, sheets): its values become token values; its
+- **A design source** (a file, a URL, sheets): see § The design source wins — its values
+  become the token values, and the seed's are removed; its
   components become components that read tokens. A value in the design with no token gets
   a token, not a literal.
 

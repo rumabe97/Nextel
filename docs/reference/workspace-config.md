@@ -18,7 +18,7 @@
 | `ci.required[]` | The names of the checks the ruleset on `main` requires, exactly as the workflow names its jobs | `wait-for-ci.sh` |
 | `production` | `deployments` (how many production deployments one commit produces; `0` = nothing is hosted yet), `health` (the API's health URL), `pages` (the web origin), `signInPath` | `wait-for-deploy.sh`, the smoke check |
 | `database` | `engine` (`postgresql`, `mysql`, `sqlite`, `mongodb`…), `version` (the major production runs), `local` (how the local one is started), `productionEnv` (the **name** of the variable that holds production's URL — never its value) | agents, the production guard |
-| `design` | `system` (where the tokens live), `themes` (the themes file, when the app has themes), `themeKey` (the storage key the theme switch writes) | the probe, the contrast check |
+| `design` | `source` (the design the product is built from — a URL or a path; empty when it uses the seed's defaults), `system` (where the tokens live), `themes` (the themes file, when the app has themes), `themeKey` (the storage key the theme switch writes) | the probe, the contrast check |
 | `mobile` | Optional: `androidAvd`, `iosSimulator` — which device `pnpm dev android|ios` starts when none is running | `scripts/dev.mjs` |
 
 ## A surface

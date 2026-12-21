@@ -2,7 +2,7 @@
   "$comment": "Where this workspace's rules, agents, skills, checks and workflows come from, and which of them the product owns. Read by scripts/seed-update.mjs (pnpm seed:update). `commit` is written by the first update and by every one after it.",
   "repository": "rumabe97/workspace-seed",
   "branch": "main",
-  "commit": "73bfa20a96eb99e87bd17d71c961758e4dd9fbb6",
+  "commit": "47214bad97dd87651bcd5f2455345902dff81cb0",
   "productOwned": [
     ".seed.json",
     "README.md",
