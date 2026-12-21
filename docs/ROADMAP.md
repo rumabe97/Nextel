@@ -29,9 +29,10 @@ Most important first.
    production build, run by CI's `end-to-end` job through `ci.e2e`; the `tests` agent owns it.
 7. **Production domain unconfirmed**: `BASE_URL` in `apps/web/src/lib/siteUrl.ts` is a
    placeholder, so canonicals, hreflang, the sitemap and robots point at it.
-8. **Not yet measured**: mobile Lighthouse ≥ 90 on every page, pages complete without script
-   (the reveal and page-transition animations), nothing overflowing at 320px and 200% zoom,
-   the design review against `design/README.md`, and an accessibility audit.
+8. *(measured 2026-12-21)* Lighthouse mobile, overflow at every width and at 200 % text,
+   pages without script, axe and a read-through: `docs/reference/audits/0001-site-quality-2026-12-21.md`.
+   The design review against `design/README.md` is still not done. What it found to fix is
+   the next section.
 9. **Design tokens live in two places**: the repository's in `packages/ui/src/styles/` and the
    seed's in `design/tokens/`. Decide which one the review skill and the contrast check read.
 10. **The site is dark-only** where the seed's rule asks for both schemes — keep it as a
@@ -39,3 +40,25 @@ Most important first.
 11. **Seed documents that still speak of surfaces this repository does not have** (an API, a
     database, mobile, a local API in `/local-probe`, `REVIEW.md` § Data): read past them, or
     trim them in a seed update.
+
+## From the site-quality audit of 2026-12-21 — P0 and P1
+
+`docs/reference/audits/0001-site-quality-2026-12-21.md` has the measurements, the files and the
+smallest change for each. **(a)** is the implementation's to fix; **(b)** is the Figma design's,
+for the owner to decide — nobody restyles it on their own.
+
+- **P0 at launch (a)** — `BASE_URL` is still the placeholder: every canonical, `hreflang`, the
+  sitemap and `robots.txt` name a domain the site is not served from (item 7).
+- **P1 (a) F-01** — at 200 % text, content is cut off on every page at 320 and 390 px: the
+  footer (an unbreakable e-mail address in `1fr` tracks), the contact section, the Why stats,
+  the About team grid (`minmax(14rem, …)`), the home positioning block, the services tab
+  headings, the drawer's e-mail link.
+- **P1 (a) F-02** — the phone drawer opened from the keyboard does not take focus (vaul's
+  `autoFocus` is off in `packages/ui`'s Drawer).
+- **P1 (a) F-03** — touch targets under 24 px: the drawer's language links (39 × 16, 21 × 16)
+  and the team members' mail icons (16 × 16).
+- **P1 (b) D-01** — white on Primary `#2793C1` is 3.48:1 under text smaller than 24 px: the
+  contact submit, the services tab lead, the Why CTA.
+- **P1 (b) D-02** — text over the contact skyline photograph: the `h1` and eyebrow in Primary,
+  the required asterisks and the field labels fall under their contrast minimum.
+
