@@ -116,17 +116,30 @@ export function HeroTagline({ tagline }: HeroTaglineProps) {
       }
     });
 
-    // Not width-independent: `.rowEnd`'s indent changes at the 40rem breakpoint.
+    // Not width-independent: `.rowEnd`'s indent changes at the 40rem breakpoint. Three
+    // triggers, because a width measured for the previous layout must not survive a resize
+    // (audit 0001, F-10: the English headline was once seen 83px too wide at 656px after
+    // arriving from a narrower window): the headline's own box, the box it is fitted to —
+    // which changes even when the headline is already pressed against its max-width and so
+    // cannot report a change of its own — and the breakpoint that moves the indent.
     const node = ref.current;
     const observer = new ResizeObserver(() => measure());
+    const indentQuery = window.matchMedia('(max-width: 40rem)');
 
     if (node) {
       observer.observe(node);
+
+      if (node.parentElement) {
+        observer.observe(node.parentElement);
+      }
     }
+
+    indentQuery.addEventListener('change', measure);
 
     return () => {
       cancelled = true;
       observer.disconnect();
+      indentQuery.removeEventListener('change', measure);
     };
   }, [measure]);
 
