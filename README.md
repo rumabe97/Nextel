@@ -1,7 +1,7 @@
 # Nextel Advisors
 
-Sitio corporativo de **Nextel Advisors** — consultoría, intermediación y captación comercial para el
-sector de las telecomunicaciones.
+The corporate site of **Nextel Advisors** — consultancy, brokerage and commercial outreach for the
+telecommunications sector.
 
 > _"Conectamos hoy, impulsamos el mañana."_
 
