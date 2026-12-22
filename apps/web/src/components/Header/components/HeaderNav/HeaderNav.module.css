@@ -30,6 +30,7 @@
 
 /* Figma text style `style_3c98fda1`: Roboto Light 300, 18px, white. */
 .link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-02);
@@ -42,6 +43,19 @@
     color var(--duration-fast) var(--ease-default),
     transform var(--duration-normal) var(--ease-default);
   white-space: nowrap;
+}
+
+/* 21px of text in an 88px header: the hit area grows to --hit-area tall around it and draws
+   nothing (a tablet held landscape gets this nav and a finger). Items sit 3rem apart, so the
+   areas never meet. ::after, because .label owns its own pseudo-elements. */
+.link::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: max(100%, var(--hit-area));
+  content: '';
+  transform: translateY(-50%);
 }
 
 /* Figma marks the current page by swapping the item to `style_a9c9fa87` — Roboto Bold 700

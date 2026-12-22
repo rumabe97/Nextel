@@ -67,7 +67,9 @@
   display: flex;
   align-items: center;
   margin-top: auto;
-  gap: var(--space-04);
+  /* Under a finger the gap opens to --hit-area minus the 16px icon (28px), so each icon's
+     square fits between its neighbours'; with a mouse it stays the design's 16px. */
+  gap: max(var(--space-04), var(--hit-area) - 1rem);
   padding-top: var(--space-03);
   list-style: none;
 }
@@ -83,13 +85,13 @@
     transform var(--duration-normal) var(--ease-emphasis);
 }
 
-/* A 16px icon. The hit area is --hit-area tall and as wide as the pitch between icons (icon
-   plus the row's --space-04 gap), so neighbouring icons never share a point. */
+/* A 16px icon with a --hit-area square around it; the row's gap is at least that square
+   minus the icon, so neighbouring icons never share a point. */
 .socialLink::before {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100%, min(var(--hit-area), 100% + var(--space-04)));
+  width: max(100%, var(--hit-area));
   height: max(100%, var(--hit-area));
   content: '';
   transform: translate(-50%, -50%);
