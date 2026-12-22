@@ -65,8 +65,8 @@ test.describe('targets under a coarse pointer', () => {
   test('the drawer’s language links reach WCAG’s 24 px each way', async ({ page }) => {
     const dialog = await openDrawer(page);
 
-    // 24, not 44: the drawer's scrolling list clips 8 px below these links and flush with
-    // their left edge (LanguageSwitcher.module.css says why that box stays as it is).
+    // 24, not 44, across: the drawer's scrolling list clips flush with the left edge of ES,
+    // which reaches 33 px wide (LanguageSwitcher.module.css says why that box stays as it is).
     for (const name of ['ES, Español', 'EN, English']) {
       const area = await hitArea(dialog.getByRole('link', { name }));
 

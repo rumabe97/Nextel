@@ -68,8 +68,8 @@
 
 /* In the drawer the e-mail link sits one --space-03 gap above. Its hit area grows upwards
    from half that gap, this one downwards from the same line, so the two never overlap.
-   The drawer's scrolling list clips at its own box, 8px below these links and flush with
-   their left edge, so here the area reaches about 34 × 30px, not 44: widening that box moves
+   The drawer's scrolling list clips at its own box, flush with the left edge of ES, so ES
+   reaches 33 × 45px rather than 44 wide (EN reaches 44 each way): widening that box moved
    the list's text rendering (measured, 2026-12-21), and nothing drawn may move. */
 .drawer .option::before {
   top: calc(var(--space-03) / -2);
