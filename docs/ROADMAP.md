@@ -56,10 +56,10 @@ for the owner to decide — nobody restyles it on their own.
   `autoFocus` is off in `packages/ui`'s Drawer).
 - *(fixed 2026-12-22, `77551d3`; the drawer's ES link reaches 33 × 45 px)* **P1 (a) F-03** — touch targets under 24 px: the drawer's language links (39 × 16, 21 × 16)
   and the team members' mail icons (16 × 16).
-- **P1 (b) D-01** — white on Primary `#2793C1` is 3.48:1 under text smaller than 24 px: the
-  contact submit, the services tab lead, the Why CTA.
-- **P1 (b) D-02** — text over the contact skyline photograph: the `h1` and eyebrow in Primary,
-  the required asterisks and the field labels fall under their contrast minimum.
+- *(fixed 2026-12-22, `c1bb34d`, the owner's decision `0002`)* **P1 (b) D-01** — white on Primary `#2793C1` is 3.48:1 under text smaller than 24 px: the
+  contact submit, the services tab lead, the Why CTA. Now on `--color-brand-fill` (`#1E7191`), 5.49:1.
+- *(fixed 2026-12-22, `c1bb34d`, `0002`)* **P1 (b) D-02** — text over the contact skyline photograph: the `h1` and eyebrow in Primary,
+  the required asterisks and the field labels fall under their contrast minimum. A stronger overlay.
 
 ### Section (a), the rest — 2026-12-22
 
@@ -72,10 +72,26 @@ screenshots pixel-identical to `origin/main`.
 Left, each for the owner:
 
 - **F-04** — the site's own 404 needs a design.
-- **F-09** — the skip link's fill: `#1E7191` would make it 5.49:1, a visible change.
+- *(fixed 2026-12-22, `c1bb34d`)* **F-09** — the skip link's fill: `#1E7191`, 5.49:1.
 - **F-07** — an `og:image` needs artwork.
-- **Found while fixing, not in the audit** — Spanish left hard-coded in shared components on
+- *(fixed 2026-12-22, `59c7528`)* **Found while fixing, not in the audit** — Spanish left hard-coded in shared components on
   the English pages: the service cards' link label ("Ver …"), the services card button
   ("Contactar"; its link, which led Spanish visitors to a 404, is fixed in the same branch), and the team icons' names ("Escribir a …",
-  "… en LinkedIn"). Each is a visible change of copy on `/en`.
+  "… en LinkedIn"). All from the dictionaries now.
+
+### The owner's three visible changes — 2026-12-22
+
+The owner chose to depart from the Figma source (`docs/decisions/0002`), on branch
+`translations-contrast-targets`: every word from the dictionaries (`59c7528`); every
+text/background pair at WCAG AA through a white-text fill token, the footer gradient, the contact
+overlay and the hero watermark (`c1bb34d`); every target 44 × 44 px under a finger, moving the
+drawer's EN 7 px and opening the footer links to a 44 px pitch (`71ffaee`). Measured in the
+audit's re-measure section.
+
+Left, each for the owner:
+
+- **D-03, the desktop header over imagery** — the active page in Primary over the home hero
+  (3.85:1) and the active language over the contact page's corner glow (3.6:1) need 4.5. Options
+  in `0002`: the glow fainter, the active colour lighter over imagery, or a scrim under the header.
+- **The Figma file** should be updated to match `0002`, so the source stays one.
 
