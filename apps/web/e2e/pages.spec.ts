@@ -94,3 +94,15 @@ test('English terms of the trade on a Spanish page carry lang="en"', async ({ pa
   expect(await languageOf('expertise')).toBe('en');
   expect(await languageOf('Site Management')).toBe('en');
 });
+
+// Audit 0001, F-13: no page carried structured data.
+for (const locale of ['es', 'en'] as const) {
+  test(`/${locale} describes the company as a schema.org Organization`, async ({ page }) => {
+    await page.goto(`/${locale}`);
+
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const parsed: unknown[] = blocks.map((text): unknown => JSON.parse(text));
+
+    expect(parsed).toContainEqual(expect.objectContaining({ '@type': 'Organization', name: 'Nextel Advisors', url: absoluteUrl('home', locale) }));
+  });
+}

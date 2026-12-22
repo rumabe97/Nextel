@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { notFound } from 'next/navigation';
 
 import { getDictionary } from 'i18n/getDictionary';
@@ -5,6 +7,8 @@ import { Home } from 'views/Home';
 import { isLocale } from 'i18n/config';
 
 import { absoluteUrl, languageAlternates, openGraphFor } from 'lib/siteUrl';
+import { getContactEmail } from 'lib/contactEmail';
+import { organizationJsonLd, toJsonLdScript } from 'lib/structuredData';
 
 import type { Metadata } from 'next';
 
@@ -37,5 +41,14 @@ export default async function HomePage({ params }: HomePageProps) {
     notFound();
   }
 
-  return <Home dictionary={getDictionary(locale)} locale={locale} />;
+  const dictionary = getDictionary(locale);
+  const organization = organizationJsonLd(locale, { description: dictionary.home.description, email: getContactEmail() });
+
+  return (
+    <Fragment>
+      {/* Structured data for the company, from what the page and its footer already show. */}
+      <script dangerouslySetInnerHTML={{ __html: toJsonLdScript(organization) }} type="application/ld+json" />
+      <Home dictionary={dictionary} locale={locale} />
+    </Fragment>
+  );
 }
