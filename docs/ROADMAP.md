@@ -71,9 +71,9 @@ screenshots pixel-identical to `origin/main`.
 
 Left, each for the owner:
 
-- **F-04** — the site's own 404 needs a design.
+- *(fixed 2026-12-22, `a6f83fc`, composed from the existing design, `0004`)* **F-04** — the site's own 404 needs a design.
 - *(fixed 2026-12-22, `c1bb34d`)* **F-09** — the skip link's fill: `#1E7191`, 5.49:1.
-- **F-07** — an `og:image` needs artwork.
+- *(fixed 2026-12-22, `a6f83fc`, composed from the existing design, `0004`)* **F-07** — an `og:image` needs artwork. Its URLs wait on the production domain (item 7).
 - *(fixed 2026-12-22, `59c7528`)* **Found while fixing, not in the audit** — Spanish left hard-coded in shared components on
   the English pages: the service cards' link label ("Ver …"), the services card button
   ("Contactar"; its link, which led Spanish visitors to a 404, is fixed in the same branch), and the team icons' names ("Escribir a …",
