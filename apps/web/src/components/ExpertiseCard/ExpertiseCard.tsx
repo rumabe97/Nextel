@@ -21,16 +21,19 @@ export interface ExpertiseCardProps {
   items: CheckListItem[];
   /** Bold second half of the title, e.g. "NUEVA PLANTA" in "Contratación de NUEVA PLANTA". */
   titleAccent: string;
+  /** The title's language, when the whole title is a phrase kept in another language
+   *  ("Site management" on the Spanish page). */
+  titleLang?: string;
   /** Light first half of the title. */
   titleLead: string;
 }
 
 // The service detail card from `04_Nuestros Servicios`: a brand-blue tab breaking out of
 // the top edge of a petrol-washed panel that holds the checklist.
-export function ExpertiseCard({ id, image, items, titleAccent, titleLead }: ExpertiseCardProps) {
+export function ExpertiseCard({ id, image, items, titleAccent, titleLang, titleLead }: ExpertiseCardProps) {
   return (
     <article className={styles.card} id={id}>
-      <h3 className={styles.tab}>
+      <h3 className={styles.tab} lang={titleLang}>
         <span className={styles.tabLead}>{titleLead}</span> <span className={styles.tabAccent}>{titleAccent}</span>
       </h3>
 

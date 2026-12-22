@@ -8,6 +8,7 @@ import { DropdownOption } from 'ui/components/Dropdown/components/DropdownOption
 import { Link } from 'ui/components/Link';
 
 import { Icon } from 'components/Icon';
+import { LangText } from 'components/LangText';
 
 import { isActivePath, isSamePageTopLink } from 'lib/navigation';
 
@@ -83,7 +84,9 @@ export function HeaderNav({ dictionary, items, locale }: HeaderNavProps) {
                   </DropdownOption>
                   {item.children.map(child => (
                     <DropdownOption asChild={true} className={styles.menuOption} key={child.href}>
-                      <Link href={child.href}>{child.label}</Link>
+                      <Link href={child.href}>
+                        <LangText locale={locale} text={child.label} />
+                      </Link>
                     </DropdownOption>
                   ))}
                 </Dropdown>

@@ -71,3 +71,19 @@ test.describe('addresses that are not pages', () => {
     expect((await request.get('/logo-nextel.svg', { maxRedirects: 0 })).status()).toBe(200);
   });
 });
+
+// Audit 0001, F-14: English terms on the Spanish pages are marked, so a Spanish voice does
+// not read them with Spanish rules.
+test('English terms of the trade on a Spanish page carry lang="en"', async ({ page }) => {
+  await page.goto('/es/servicios');
+
+  const main = page.getByRole('main');
+  const languageOf = (text: string) =>
+    main
+      .getByText(text, { exact: true })
+      .first()
+      .evaluate(element => element.closest('[lang]')?.getAttribute('lang'));
+
+  expect(await languageOf('expertise')).toBe('en');
+  expect(await languageOf('Site Management')).toBe('en');
+});

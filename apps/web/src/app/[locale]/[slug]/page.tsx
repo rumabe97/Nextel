@@ -73,7 +73,7 @@ export default async function LocalisedPage({ params }: PageProps) {
     case 'about':
       return <About dictionary={dictionary} />;
     case 'services':
-      return <Services dictionary={dictionary} />;
+      return <Services dictionary={dictionary} locale={resolved.locale} />;
     case 'why':
       return <Why dictionary={dictionary} locale={resolved.locale} />;
     case 'contact':

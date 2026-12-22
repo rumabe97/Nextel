@@ -108,12 +108,14 @@ export function Home({ dictionary, locale }: HomeProps) {
             href={pathFor('services', locale, SERVICE_ANCHORS.newPlant)}
             image="/images/service-new-plant.webp"
             index="01"
+            locale={locale}
             title={dictionary.serviceMenu.newPlant}
           />
           <ServiceCard
             href={pathFor('services', locale, SERVICE_ANCHORS.siteManagement)}
             image="/images/service-site-management.webp"
             index="02"
+            locale={locale}
             title={dictionary.serviceMenu.siteManagement}
           />
         </Reveal>
