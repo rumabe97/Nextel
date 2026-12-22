@@ -27,8 +27,10 @@ Most important first.
 6. *(done 2026-12-21)* `apps/web` has unit specs (Proxy, language rules, dictionaries, sitemap
    and robots, contact form and action) and a Playwright suite in `apps/web/e2e/` against the
    production build, run by CI's `end-to-end` job through `ci.e2e`; the `tests` agent owns it.
-7. **Production domain unconfirmed**: `BASE_URL` in `apps/web/src/lib/siteUrl.ts` is a
-   placeholder, so canonicals, hreflang, the sitemap and robots point at it.
+7. **Production domain unconfirmed**: `BASE_URL` in `apps/web/src/lib/siteUrl.ts` is, since
+   2026-12-22, the address Vercel serves the site at — temporary, the owner's choice — so
+   canonicals, hreflang, the sitemap, robots and the share images name a host the site is
+   really on. The one line changes again when the domain exists.
 8. *(measured 2026-12-21)* Lighthouse mobile, overflow at every width and at 200 % text,
    pages without script, axe and a read-through: `docs/reference/audits/0001-site-quality-2026-12-21.md`.
    The design review against the Figma source is still not done. What it found to fix is
@@ -46,8 +48,9 @@ Most important first.
 smallest change for each. **(a)** is the implementation's to fix; **(b)** is the Figma design's,
 for the owner to decide — nobody restyles it on their own.
 
-- **P0 at launch (a)** — `BASE_URL` is still the placeholder: every canonical, `hreflang`, the
-  sitemap and `robots.txt` name a domain the site is not served from (item 7).
+- **At launch (a)** — `BASE_URL` is the temporary Vercel address (2026-12-22; before, a
+  placeholder on somebody else's domain): it becomes the production domain when there is one
+  (item 7).
 - *(fixed 2026-12-22, `f802a2d`)* **P1 (a) F-01** — at 200 % text, content is cut off on every page at 320 and 390 px: the
   footer (an unbreakable e-mail address in `1fr` tracks), the contact section, the Why stats,
   the About team grid (`minmax(14rem, …)`), the home positioning block, the services tab
