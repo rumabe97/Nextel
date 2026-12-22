@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { es } from '../src/i18n/dictionaries/es';
 import { getDictionary } from '../src/i18n/getDictionary';
+import { pathFor } from '../src/i18n/config';
 import { absoluteUrl } from '../src/lib/siteUrl';
 import { SITE_PAGES } from './support/site';
 
@@ -116,3 +117,20 @@ test('the home page fetches its hero poster at high priority', async ({ request 
   );
   expect(html).toMatch(/<img[^>]*fetchPriority="high"[^>]*home-hero|<img[^>]*home-hero[^>]*fetchPriority="high"/i);
 });
+
+// Found while fixing audit 0001: the services cards linked to a bare /contact, which the
+// Proxy sent to /es/contact — a 404, since the Spanish slug is contacto.
+for (const locale of ['es', 'en'] as const) {
+  test(`the services cards on /${locale} link to the contact page in the same language`, async ({ page, request }) => {
+    await page.goto(pathFor('services', locale));
+
+    const hrefs = await page.locator('article[id] a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+
+    expect(hrefs).toHaveLength(2);
+
+    for (const href of hrefs) {
+      expect(href).toBe(pathFor('contact', locale));
+      expect((await request.get(href ?? '')).status()).toBe(200);
+    }
+  });
+}

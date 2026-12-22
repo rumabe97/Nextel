@@ -15,6 +15,9 @@ import type { CheckListItem } from 'components/CheckList';
 export interface ExpertiseCardProps {
   /** Anchor id so the header dropdown can deep-link to this card. */
   id: string;
+  /** The contact page in the page's language. A bare `/contact` was redirected to
+   *  `/es/contact`, which does not exist: the Spanish slug is `contacto`. */
+  contactHref: string;
   /** Photograph washed into the card's right side. Typed to the set that has a blur
    *  placeholder generated, so a new photo cannot ship without one. */
   image: BlurredImage;
@@ -30,7 +33,7 @@ export interface ExpertiseCardProps {
 
 // The service detail card from `04_Nuestros Servicios`: a brand-blue tab breaking out of
 // the top edge of a petrol-washed panel that holds the checklist.
-export function ExpertiseCard({ id, image, items, titleAccent, titleLang, titleLead }: ExpertiseCardProps) {
+export function ExpertiseCard({ id, contactHref, image, items, titleAccent, titleLang, titleLead }: ExpertiseCardProps) {
   return (
     <article className={styles.card} id={id}>
       <h3 className={styles.tab} lang={titleLang}>
@@ -43,7 +46,7 @@ export function ExpertiseCard({ id, image, items, titleAccent, titleLang, titleL
         <div className={styles.content}>
           <CheckList items={items} tone="light" />
 
-          <Link className={styles.cta} href="/contact">
+          <Link className={styles.cta} href={contactHref}>
             Contactar
             <Icon className={styles.ctaIcon} name="arrowUpRight" />
           </Link>

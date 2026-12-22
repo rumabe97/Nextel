@@ -5,7 +5,7 @@ import Image from 'next/image';
 import styles from './Services.module.css';
 
 import { foreignLanguageOf } from 'i18n/foreignPhrases';
-import { SERVICE_ANCHORS } from 'i18n/config';
+import { pathFor, SERVICE_ANCHORS } from 'i18n/config';
 
 import { CheckList } from 'components/CheckList';
 import { ExpertiseCard } from 'components/ExpertiseCard';
@@ -100,6 +100,7 @@ export function Services({ dictionary, locale }: ServicesProps) {
         <div className={styles.cards}>
           <Reveal>
             <ExpertiseCard
+              contactHref={pathFor('contact', locale)}
               id={SERVICE_ANCHORS.newPlant}
               image="/images/service-photo-1.webp"
               items={newPlantItems}
@@ -110,6 +111,7 @@ export function Services({ dictionary, locale }: ServicesProps) {
 
           <Reveal>
             <ExpertiseCard
+              contactHref={pathFor('contact', locale)}
               id={SERVICE_ANCHORS.siteManagement}
               image="/images/service-photo-2.webp"
               items={siteManagementItems}
