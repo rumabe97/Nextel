@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { es } from '../src/i18n/dictionaries/es';
 import { getDictionary } from '../src/i18n/getDictionary';
+import { absoluteUrl } from '../src/lib/siteUrl';
 import { SITE_PAGES } from './support/site';
 
 // Every page, both languages: it answers, it is in the right language, and it has one h1.
@@ -17,6 +18,12 @@ for (const { locale, page, path } of SITE_PAGES) {
     await expect(browser.locator('main')).toHaveCount(1);
     // Audit 0001, F-06: the privacy pages had none of their own and inherited the home page's.
     await expect(browser.locator('meta[name="description"]')).toHaveAttribute('content', getDictionary(locale)[page].description);
+    // Audit 0001, F-07: every page shared the home page's card; each has its own now.
+    await expect(browser.locator('meta[property="og:url"]')).toHaveAttribute('content', absoluteUrl(page, locale));
+    await expect(browser.locator('meta[property="og:description"]')).toHaveAttribute(
+      'content',
+      page === 'home' ? getDictionary(locale).home.ogDescription : getDictionary(locale)[page].description
+    );
   });
 }
 

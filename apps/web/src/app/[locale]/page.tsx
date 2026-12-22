@@ -4,7 +4,7 @@ import { getDictionary } from 'i18n/getDictionary';
 import { Home } from 'views/Home';
 import { isLocale } from 'i18n/config';
 
-import { absoluteUrl, languageAlternates } from 'lib/siteUrl';
+import { absoluteUrl, languageAlternates, openGraphFor } from 'lib/siteUrl';
 
 import type { Metadata } from 'next';
 
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   return {
     alternates: { canonical: absoluteUrl('home', locale), languages: languageAlternates('home') },
     description: dictionary.home.description,
+    openGraph: openGraphFor('home', locale, { description: dictionary.home.ogDescription, title: dictionary.home.title }),
     // The home page owns the site's default title verbatim rather than through the template.
     title: { absolute: dictionary.home.title }
   };

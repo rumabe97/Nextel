@@ -8,7 +8,7 @@ import { Legal } from 'views/Legal';
 import { Services } from 'views/Services';
 import { Why } from 'views/Why';
 
-import { absoluteUrl, languageAlternates } from 'lib/siteUrl';
+import { absoluteUrl, languageAlternates, openGraphFor } from 'lib/siteUrl';
 
 import type { Locale, PageKey } from 'i18n/config';
 import type { Metadata } from 'next';
@@ -54,7 +54,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     alternates: { canonical: absoluteUrl(resolved.page, resolved.locale), languages: languageAlternates(resolved.page) },
-    description: 'description' in copy ? copy.description : undefined,
+    description: copy.description,
+    openGraph: openGraphFor(resolved.page, resolved.locale, { description: copy.description, title: `${copy.title} | Nextel Advisors` }),
     title: copy.title
   };
 }
