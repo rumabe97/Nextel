@@ -48,16 +48,34 @@ for the owner to decide — nobody restyles it on their own.
 
 - **P0 at launch (a)** — `BASE_URL` is still the placeholder: every canonical, `hreflang`, the
   sitemap and `robots.txt` name a domain the site is not served from (item 7).
-- **P1 (a) F-01** — at 200 % text, content is cut off on every page at 320 and 390 px: the
+- *(fixed 2026-12-22, `f802a2d`)* **P1 (a) F-01** — at 200 % text, content is cut off on every page at 320 and 390 px: the
   footer (an unbreakable e-mail address in `1fr` tracks), the contact section, the Why stats,
   the About team grid (`minmax(14rem, …)`), the home positioning block, the services tab
   headings, the drawer's e-mail link.
-- **P1 (a) F-02** — the phone drawer opened from the keyboard does not take focus (vaul's
+- *(fixed 2026-12-22, `9c3c199`)* **P1 (a) F-02** — the phone drawer opened from the keyboard does not take focus (vaul's
   `autoFocus` is off in `packages/ui`'s Drawer).
-- **P1 (a) F-03** — touch targets under 24 px: the drawer's language links (39 × 16, 21 × 16)
+- *(fixed 2026-12-22, `77551d3`; the drawer's ES link reaches 33 × 45 px)* **P1 (a) F-03** — touch targets under 24 px: the drawer's language links (39 × 16, 21 × 16)
   and the team members' mail icons (16 × 16).
 - **P1 (b) D-01** — white on Primary `#2793C1` is 3.48:1 under text smaller than 24 px: the
   contact submit, the services tab lead, the Why CTA.
 - **P1 (b) D-02** — text over the contact skyline photograph: the `h1` and eyebrow in Primary,
   the required asterisks and the field labels fall under their contrast minimum.
+
+### Section (a), the rest — 2026-12-22
+
+On branch `audit-implementation-fixes`; each finding's own line in the audit names its commit.
+Fixed: F-05 (targets to 44 px, the footer column links to 34), F-06, F-07 (no `og:image` yet),
+F-08, F-10 (hardened, not reproduced), F-11 (in part), F-12, F-13, F-14, F-15, F-16, and the
+stale Proxy note in `apps/web/AGENTS.md`. At the normal text size nothing drawn moved: 72
+screenshots pixel-identical to `origin/main`.
+
+Left, each for the owner:
+
+- **F-04** — the site's own 404 needs a design.
+- **F-09** — the skip link's fill: `#1E7191` would make it 5.49:1, a visible change.
+- **F-07** — an `og:image` needs artwork.
+- **Found while fixing, not in the audit** — Spanish left hard-coded in shared components on
+  the English pages: the service cards' link label ("Ver …"), the services card button
+  ("Contactar"; its link, which led Spanish visitors to a 404, is fixed in the same branch), and the team icons' names ("Escribir a …",
+  "… en LinkedIn"). Each is a visible change of copy on `/en`.
 
