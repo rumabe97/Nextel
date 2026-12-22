@@ -5,10 +5,12 @@ import type { Locale, PageKey } from 'i18n/config';
 /**
  * Canonical origin, used for canonical tags, hreflang alternates, the sitemap and robots.
  *
- * PLACEHOLDER until the production domain is confirmed — every absolute URL the crawlers see
- * comes from here, so this is the one line to change.
+ * TEMPORARY until the production domain is confirmed: the address Vercel serves the site at,
+ * which is the owner's (owner, 2026-12-22). It replaced a placeholder on a domain that belongs
+ * to somebody else. Every absolute URL the crawlers see comes from here, so this is the one
+ * line to change when the domain exists.
  */
-export const BASE_URL = 'https://nextel.com';
+export const BASE_URL = 'https://nextel-web-dev.vercel.app';
 
 export function absoluteUrl(page: PageKey, locale: Locale): string {
   return `${BASE_URL}${pathFor(page, locale)}`;
