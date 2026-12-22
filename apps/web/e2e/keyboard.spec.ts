@@ -138,11 +138,13 @@ test('on a phone, opening the drawer by keyboard moves focus into it, keeps it t
   await page.keyboard.press('Enter');
 
   const dialog = page.getByRole('dialog', { name: es.common.menuTitle });
-  const focusInside = () => dialog.evaluate(element => element !== document.activeElement && element.contains(document.activeElement));
+  // The dialog itself takes focus (a screen reader announces it by its name), so the first
+  // Tab lands on the first entry rather than on a way out, and Tab never reaches the page below.
+  const focusInside = () => dialog.evaluate(element => element.contains(document.activeElement));
   await expect(dialog).toBeVisible();
   await expect.poll(focusInside, { timeout: 2_000 }).toBe(true);
 
-  // Starts on the first entry, not on a way out, and Tab does not escape to the page below.
+  await page.keyboard.press('Tab');
   await expect(dialog.getByRole('link', { name: es.nav.home })).toBeFocused();
 
   for (let step = 0; step < 15; step++) {
