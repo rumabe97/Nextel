@@ -40,6 +40,25 @@
   --color-brand-fill: var(--color-brand-08);
   --color-brand-fill-hover: var(--color-brand-07);
 
+  /* Brand text that can sit over imagery: the header's current and hovered item and the
+     current language. Primary over the hero photographs fell to 2.18:1 at some widths; step 11
+     alone still fell to 3.79:1, so it is paired with --gradient-header-wash below, and together
+     the worst header item over any page at 1024–1920px reads 4.62:1. The drawer is a flat panel
+     where Primary passes (5.2:1) and keeps it. docs/decisions/0003. */
+  --color-brand-on-image: var(--color-brand-11);
+
+  /* A faint page-colour wash under the desktop header while it is transparent over the hero. The
+     weakest that holds every header word, the grey inactive language included, at 4.5:1 with a
+     margin, on all twelve pages; it fades out over its lower edge so it draws no band. The
+     scrolled header has its own glass and does not use it. docs/decisions/0003. */
+  --header-wash-alpha: 27%;
+  --gradient-header-wash: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--background-01) var(--header-wash-alpha), transparent) 0%,
+    color-mix(in srgb, var(--background-01) var(--header-wash-alpha), transparent) 70%,
+    transparent 100%
+  );
+
   /* ── Surfaces ────────────────────────────────────────────────────────── */
   --background-01: #131313; /* page */
   --background-02: #161616; /* raised cards */

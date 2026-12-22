@@ -68,7 +68,7 @@
 .link:hover,
 .link:focus-visible,
 .active {
-  color: var(--color-brand-09);
+  color: var(--color-brand-on-image);
   font-weight: var(--font-weight-bold);
 }
 
@@ -161,7 +161,7 @@
 .trigger:hover .link,
 .trigger:focus-visible .link,
 .trigger[data-state='open'] .link {
-  color: var(--color-brand-09);
+  color: var(--color-brand-on-image);
   font-weight: var(--font-weight-bold);
   transform: scale(1.05);
 }
