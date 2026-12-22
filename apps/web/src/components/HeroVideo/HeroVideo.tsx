@@ -241,6 +241,10 @@ export function HeroVideo() {
         <Image
           alt=""
           className={playing ? `${styles.poster} ${styles.posterHidden}` : styles.poster}
+          // The page's largest paint. `priority` preloads it but leaves it at the browser's
+          // default fetch priority, behind the stylesheets (audit 0001, F-11); this puts both
+          // the preload and the image first in the queue.
+          fetchPriority="high"
           fill={true}
           priority={true}
           sizes="100vw"

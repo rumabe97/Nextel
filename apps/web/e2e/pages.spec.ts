@@ -106,3 +106,13 @@ for (const locale of ['es', 'en'] as const) {
     expect(parsed).toContainEqual(expect.objectContaining({ '@type': 'Organization', name: 'Nextel Advisors', url: absoluteUrl('home', locale) }));
   });
 }
+
+// Audit 0001, F-11: the hero poster is the home page's largest paint; it is fetched first.
+test('the home page fetches its hero poster at high priority', async ({ request }) => {
+  const html = await (await request.get('/es')).text();
+
+  expect(html).toMatch(
+    /<link rel="preload" as="image"[^>]*home-hero[^>]*fetchPriority="high"|<link rel="preload" as="image"[^>]*fetchPriority="high"[^>]*home-hero/
+  );
+  expect(html).toMatch(/<img[^>]*fetchPriority="high"[^>]*home-hero|<img[^>]*home-hero[^>]*fetchPriority="high"/i);
+});
