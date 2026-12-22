@@ -90,8 +90,9 @@ audit's re-measure section.
 
 Left, each for the owner:
 
-- **D-03, the desktop header over imagery** — the active page in Primary over the home hero
-  (3.85:1) and the active language over the contact page's corner glow (3.6:1) need 4.5. Options
-  in `0002`: the glow fainter, the active colour lighter over imagery, or a scrim under the header.
-- **The Figma file** should be updated to match `0002`, so the source stays one.
+- ~~**D-03, the desktop header over imagery**~~ — decided in `0003` and done on branch
+  `header-active-contrast`: the header's brand words in step 11 over a 27 % wash under the
+  transparent header; every header word on every page reads 4.5:1 or more at 1024–1920 px
+  (worst 4.62, was 2.18).
+- **The Figma file** should be updated to match `0002` and `0003`, so the source stays one.
 
