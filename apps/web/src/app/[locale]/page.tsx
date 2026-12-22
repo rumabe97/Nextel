@@ -6,7 +6,7 @@ import { getDictionary } from 'i18n/getDictionary';
 import { Home } from 'views/Home';
 import { isLocale } from 'i18n/config';
 
-import { absoluteUrl, languageAlternates, openGraphFor } from 'lib/siteUrl';
+import { absoluteUrl, languageAlternates, openGraphFor, twitterFor } from 'lib/siteUrl';
 import { getContactEmail } from 'lib/contactEmail';
 import { organizationJsonLd, toJsonLdScript } from 'lib/structuredData';
 
@@ -24,13 +24,15 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   }
 
   const dictionary = getDictionary(locale);
+  const card = { description: dictionary.home.ogDescription, title: dictionary.home.title };
 
   return {
     alternates: { canonical: absoluteUrl('home', locale), languages: languageAlternates('home') },
     description: dictionary.home.description,
-    openGraph: openGraphFor('home', locale, { description: dictionary.home.ogDescription, title: dictionary.home.title }),
+    openGraph: openGraphFor('home', locale, card),
     // The home page owns the site's default title verbatim rather than through the template.
-    title: { absolute: dictionary.home.title }
+    title: { absolute: dictionary.home.title },
+    twitter: twitterFor(card)
   };
 }
 

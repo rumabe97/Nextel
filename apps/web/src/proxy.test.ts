@@ -67,6 +67,23 @@ describe('proxy: a path that already has a language', () => {
     expect(getRedirectUrl(response)).toBeNull();
   });
 
+  // The 404 has no params; it learns the address's language from this header.
+  it.each([
+    ['/es/no-existe', 'es'],
+    ['/en/no-such-page', 'en']
+  ])('tells the render that %s is in %s', (path, locale) => {
+    const response = visit({ acceptLanguage: 'en', path });
+
+    expect(response.headers.get('x-middleware-override-headers')).toContain('x-nextel-locale');
+    expect(response.headers.get('x-middleware-request-x-nextel-locale')).toBe(locale);
+  });
+
+  it('overwrites a language header a visitor sent with the one in the address', () => {
+    const response = proxy(new NextRequest('https://site.test/en/x', { headers: { 'x-nextel-locale': 'es' } }));
+
+    expect(response.headers.get('x-middleware-request-x-nextel-locale')).toBe('en');
+  });
+
   it('does not take a segment that merely starts like a language for one', () => {
     expect(getRedirectUrl(visit({ path: '/español' }))).toBe('https://site.test/es/espa%C3%B1ol');
     expect(getRedirectUrl(visit({ path: '/english' }))).toBe('https://site.test/es/english');

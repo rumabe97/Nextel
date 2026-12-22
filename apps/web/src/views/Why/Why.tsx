@@ -2,12 +2,11 @@ import { Fragment } from 'react';
 
 import styles from './Why.module.css';
 
-import { Link } from 'ui/components/Link';
 import { pathFor } from 'i18n/config';
 
 import { Glow } from 'components/Glow';
-import { Icon } from 'components/Icon';
 import { PageSection } from 'components/PageSection';
+import { PillLink } from 'components/PillLink';
 import { Reveal } from 'components/Reveal';
 import { SectionHeading } from 'components/SectionHeading';
 import { StatBlock } from 'components/StatBlock';
@@ -79,10 +78,7 @@ export function Why({ dictionary, locale }: WhyProps) {
 
         <Reveal className={styles.cta} stagger={true}>
           <p className={styles.ctaTitle}>{why.cta.title}</p>
-          <Link className={styles.ctaLink} href={pathFor('contact', locale)}>
-            {dictionary.common.contactAdvisor}
-            <Icon className={styles.ctaIcon} name="arrowRight" />
-          </Link>
+          <PillLink href={pathFor('contact', locale)}>{dictionary.common.contactAdvisor}</PillLink>
         </Reveal>
       </PageSection>
     </Fragment>

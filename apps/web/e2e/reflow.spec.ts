@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { es } from '../src/i18n/dictionaries/es';
 import { findOverflow, scrollThrough, setTextSize } from './support/overflow';
-import { SITE_PAGES } from './support/site';
+import { SWEPT_PATHS } from './support/site';
 
 // The owner's first condition (accessibility.md § 1): nothing is cut off at 320 and 390 px
 // with the reader's text at 200 %. Audit 0001, F-01: every page clipped content there — grid
@@ -21,7 +21,7 @@ test.describe('200 % text', () => {
   test.use({ reducedMotion: 'reduce' });
 
   for (const width of WIDTHS) {
-    for (const { path } of SITE_PAGES) {
+    for (const { path } of SWEPT_PATHS) {
       test(`${path} at ${width} px clips nothing`, async ({ page }) => {
         await page.setViewportSize({ height: 800, width });
         await page.goto(path);

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 import { en } from '../src/i18n/dictionaries/en';
 import { es } from '../src/i18n/dictionaries/es';
-import { SITE_PAGES } from './support/site';
+import { SWEPT_PATHS } from './support/site';
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -121,7 +121,7 @@ async function groundContrast(page: Page, target: Locator): Promise<number> {
 test.describe('contrast', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  for (const { path } of SITE_PAGES) {
+  for (const { path } of SWEPT_PATHS) {
     test(`${path}: axe finds no text under its contrast floor`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
@@ -145,7 +145,8 @@ test.describe('contrast', () => {
 
     const controls: [string, Locator][] = [
       ['/en/contact', page.getByRole('button', { name: en.contact.form.submit })],
-      ['/en/why-nextel', page.getByRole('main').getByRole('link', { name: en.common.contactAdvisor })]
+      ['/en/why-nextel', page.getByRole('main').getByRole('link', { name: en.common.contactAdvisor })],
+      ['/en/no-such-page', page.getByRole('main').getByRole('link', { name: en.notFound.back })]
     ];
 
     for (const [path, control] of controls) {
@@ -196,7 +197,7 @@ test.describe('contrast', () => {
       await page.setViewportSize({ height: 900, width });
       const failures: string[] = [];
 
-      for (const { path } of SITE_PAGES) {
+      for (const { path } of SWEPT_PATHS) {
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);
         // Every element in the header that holds words of its own, as it is painted at the top.

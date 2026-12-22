@@ -15,7 +15,24 @@ Main web application. Rules here are more specific than root `AGENTS.md` — bot
 > (`i18n/config.ts`, `resolvePreferredLocale`). Its matcher skips `_next/` and anything with a
 > dot, so files in `public/`, `robots.txt` and `sitemap.xml` are served, not redirected. Its
 > spec is `src/proxy.test.ts`; the end-to-end `pages.spec.ts` checks the redirects. There is no
-> session to refresh: the site has no login.
+> session to refresh: the site has no login. A path that has a language passes through with one
+> request header added, `x-nextel-locale`, for the single reader that has no params:
+> `app/global-not-found.tsx`.
+>
+> **An address that matches no route gets the site's own 404** (`app/global-not-found.tsx`,
+> behind `experimental.globalNotFound`): `SiteDocument` — the same `lang`, skip link, header and
+> footer the `[locale]` layout draws — around `views/NotFound`, in the language of the address,
+> Spanish when none is known; status 404, `noindex`. `[locale]/layout.tsx` and
+> `[locale]/[slug]/page.tsx` set `dynamicParams = false`, so an unknown language or page is
+> unmatched and lands there. A `not-found.tsx` under `[locale]` is never reached for such an
+> address — that was audit 0001, F-04 — so there is none. `docs/decisions/0004`.
+>
+> **Every page has its own share image** (`[locale]/opengraph-image.tsx`,
+> `[locale]/[slug]/opengraph-image.tsx`, drawn by `lib/ShareImage.tsx` from `lib/shareCard.ts`):
+> 1200 × 630, the logo, the page's title or the home tagline, one glow. Satori reads no
+> stylesheet and no WOFF2, so its colours are copies of tokens (held by `shareCard.test.ts`) and
+> its Roboto weights are TTF files in `assets/share/` (provenance in its README). Image routes sit
+> under no layout, so they are drawn on first request and cached, not prerendered.
 >
 > **User-facing copy is in Spanish and English**, from `src/i18n/dictionaries/`; a key in one
 > dictionary is in the other. Code, comments and identifiers stay English.
@@ -40,7 +57,8 @@ Main web application. Rules here are more specific than root `AGENTS.md` — bot
 Next.js v16 renamed `middleware.ts` → `proxy.ts`; the exported function is `proxy`, not
 `middleware`. With the `src/` layout the file is `src/proxy.ts` — this app's is the language
 router described at the top of this file. A change to it keeps three things true: a path with
-a language segment passes through untouched, any other path gets a 307 to the same path under
+a language segment passes through, changed only by the `x-nextel-locale` request header the
+404 reads, any other path gets a 307 to the same path under
 the visitor's language, and the matcher never catches a file (anything with a dot) or
 `_next/`. `src/proxy.test.ts` holds each of them.
 

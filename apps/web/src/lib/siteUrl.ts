@@ -43,8 +43,9 @@ export interface SharedCard {
 /**
  * The Open Graph card for one page. Next merges metadata shallowly, so a page that set none
  * showed the home page's title and text wherever a link to it was shared (audit 0001, F-07);
- * every page now sets its own, with its own URL. Twitter reads these when it has no tags of
- * its own. No image yet: one needs artwork the design has not given.
+ * every page now sets its own, with its own URL. X reads these when it has no tags of its
+ * own. No `images` here on purpose: a page that set them would override the image its
+ * segment's opengraph-image generates (lib/shareCard.ts).
  */
 export function openGraphFor(page: PageKey, locale: Locale, card: SharedCard) {
   return {
@@ -56,4 +57,14 @@ export function openGraphFor(page: PageKey, locale: Locale, card: SharedCard) {
     type: 'website' as const,
     url: absoluteUrl(page, locale)
   };
+}
+
+/**
+ * The X card for one page. X reads Open Graph for the image, but the card's shape must be
+ * named, or it shows the small square beside the link instead of the image across the top.
+ * Title and text are stated too: once a page sets `twitter`, Next no longer derives them
+ * from its Open Graph.
+ */
+export function twitterFor(card: SharedCard) {
+  return { card: 'summary_large_image' as const, description: card.description, title: card.title };
 }

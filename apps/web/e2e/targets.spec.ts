@@ -146,4 +146,22 @@ test.describe('targets under a coarse pointer', () => {
       expect((await hitArea(page.getByRole('main').getByRole('link', { name }))).height, path).toBeGreaterThanOrEqual(44);
     }
   });
+
+  // Audit 0001, F-04: the site's own 404, and its two ways out.
+  test('the 404’s way home and its link to contact reach 44 × 44 px in both languages', async ({ page }) => {
+    for (const [path, copy] of [
+      ['/es/no-existe', es],
+      ['/en/no-such-page', en]
+    ] as const) {
+      await page.goto(path);
+      const main = page.getByRole('main');
+
+      for (const name of [copy.notFound.back, copy.notFound.contact]) {
+        const area = await hitArea(main.getByRole('link', { name }));
+
+        expect(area.height, `${path} ${name}`).toBeGreaterThanOrEqual(44);
+        expect(area.width, `${path} ${name}`).toBeGreaterThanOrEqual(44);
+      }
+    }
+  });
 });
