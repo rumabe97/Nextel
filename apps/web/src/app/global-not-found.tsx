@@ -36,9 +36,10 @@ async function requestedLocale(): Promise<Locale> {
 export async function generateMetadata(): Promise<Metadata> {
   const { notFound } = getDictionary(await requestedLocale());
 
-  // Next adds `noindex` to every 404 itself. No description: a page nobody should land on
+  // `noindex` is stated here: with a global not-found, Next adds its own only in the browser,
+  // and the HTML a crawler is sent carried none. No description: a page nobody should land on
   // from a search has nothing to be described by.
-  return { title: `${notFound.title} | Nextel Advisors` };
+  return { robots: { follow: false, index: false }, title: `${notFound.title} | Nextel Advisors` };
 }
 
 export default async function GlobalNotFound() {

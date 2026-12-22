@@ -77,7 +77,11 @@ test.describe('addresses that are not pages', () => {
       expect(response?.status()).toBe(404);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page).toHaveTitle(`${copy.notFound.title} | Nextel Advisors`);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      // Two of them in a browser: the one the page states for crawlers and the one Next adds
+      // to every 404 on the client. Neither may say anything else.
+      for (const robots of await page.locator('meta[name="robots"]').all()) {
+        await expect(robots).toHaveAttribute('content', /noindex/);
+      }
       await expect(page.getByRole('banner')).toBeVisible();
       await expect(page.getByRole('contentinfo')).toBeVisible();
       await expect(page.locator('main')).toHaveCount(1);
@@ -111,6 +115,9 @@ test.describe('addresses that are not pages', () => {
       expect(response.status(), path).toBe(404);
       expect(html, path).toContain(`<html data-scroll-behavior="smooth" lang="${locale}"`);
       expect(html, path).toContain(getDictionary(locale).notFound.heading);
+      // In the HTML itself, where a crawler reads it: the browser check above passed while
+      // the server sent none.
+      expect(html, path).toMatch(/<meta name="robots" content="noindex[^"]*"/);
     }
   });
 
