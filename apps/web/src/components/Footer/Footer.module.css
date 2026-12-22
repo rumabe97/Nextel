@@ -137,6 +137,14 @@
   list-style: none;
 }
 
+/* Under a finger the links open from a 36px pitch to 44, so each --hit-area band fits
+   between its neighbours' (the owner's 2026-12-22 decision, 0002). */
+@media (pointer: coarse) {
+  .columnList {
+    gap: var(--space-05);
+  }
+}
+
 /* inline-block so the transform below applies at all: a transform on a non-replaced inline
    box is ignored outright, which is why these links alone need the display change.
    width:fit-content keeps the hit area and the underline on the words rather than across the
@@ -154,14 +162,16 @@
     transform var(--duration-normal) var(--ease-entrance);
 }
 
-/* 18px of text on a 36px pitch: the hit area grows into the gap between links, up to
-   --hit-area, but stops short of the next link's (::after is the underline, so ::before). */
+/* The hit area grows into the gap between links to --hit-area tall: 24px on a 36px pitch with
+   a mouse, 44px on a 44px pitch under a finger (::after is the underline, so ::before). */
 .columnLink::before {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 100%;
-  height: max(100%, min(var(--hit-area), 100% + var(--space-04)));
+  /* At least --hit-area wide too, running right from the word: "Home" is 42px. Nothing sits
+     beside these links in their column. */
+  width: max(100%, var(--hit-area));
+  height: max(100%, var(--hit-area));
   content: '';
   transform: translateY(-50%);
 }

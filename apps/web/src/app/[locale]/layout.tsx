@@ -84,7 +84,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <Header dictionary={dictionary} locale={locale as Locale} />
         <main id="contenido">{children}</main>
         <Footer dictionary={dictionary} locale={locale as Locale} />
-        <Toaster />
+        <Toaster containerAriaLabel={dictionary.common.notifications} toastOptions={{ closeButtonAriaLabel: dictionary.common.closeNotification }} />
       </body>
     </html>
   );

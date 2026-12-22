@@ -32,6 +32,14 @@
   --color-brand-11: #6dc2e3;
   --color-brand-12: #d5eef8;
 
+  /* A brand fill that carries white text — a button, a tab, the skip link, the top of the
+     footer. Primary (#2793c1) carries white at only 3.48:1, under WCAG AA's 4.5; step 08 carries
+     it at 5.49:1, and its hover, one step darker, at 7.64:1. Primary itself stays everywhere it
+     is not under text: links, eyebrows and accents on the dark surface (5.33:1), rules, glows.
+     The owner's decision of 2026-12-22, docs/decisions/0002. */
+  --color-brand-fill: var(--color-brand-08);
+  --color-brand-fill-hover: var(--color-brand-07);
+
   /* ── Surfaces ────────────────────────────────────────────────────────── */
   --background-01: #131313; /* page */
   --background-02: #161616; /* raised cards */
@@ -168,8 +176,9 @@
 
   /* Signature gradients, reused by the footer, hero overlays and card washes. */
   --gradient-brand: linear-gradient(135deg, #2793c1 0%, #12455b 100%);
-  /* Footer fill from Figma (fill_67f3608c) — Primary straight down into petrol. */
-  --gradient-footer: linear-gradient(180deg, #2793c1 0%, #12455b 100%);
+  /* Footer fill: Figma's (fill_67f3608c) ran Primary straight down into petrol, which left the
+     footer's links and tagline at 3.3–4.4:1; it starts on the white-text fill instead (0002). */
+  --gradient-footer: linear-gradient(180deg, var(--color-brand-fill) 0%, var(--color-petrol) 100%);
   --gradient-fade-dark: linear-gradient(180deg, rgba(19, 19, 19, 0) 0%, #131313 100%);
 }
 

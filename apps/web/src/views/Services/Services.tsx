@@ -101,6 +101,7 @@ export function Services({ dictionary, locale }: ServicesProps) {
           <Reveal>
             <ExpertiseCard
               contactHref={pathFor('contact', locale)}
+              contactLabel={services.contact}
               id={SERVICE_ANCHORS.newPlant}
               image="/images/service-photo-1.webp"
               items={newPlantItems}
@@ -112,6 +113,7 @@ export function Services({ dictionary, locale }: ServicesProps) {
           <Reveal>
             <ExpertiseCard
               contactHref={pathFor('contact', locale)}
+              contactLabel={services.contact}
               id={SERVICE_ANCHORS.siteManagement}
               image="/images/service-photo-2.webp"
               items={siteManagementItems}

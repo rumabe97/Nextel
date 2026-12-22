@@ -8,7 +8,9 @@ import type { Locator, Page } from '@playwright/test';
 // What a finger can hit, measured the only honest way: ask the browser which element is under
 // each point, walking out from the target's centre until the answer changes. That counts a
 // hit area grown by a pseudo-element, and it does not count any of it that a neighbour's area
-// covers. Audit 0001, F-03 (under 24 px) and F-05 (under 44 px under a coarse pointer).
+// covers. Audit 0001, F-03 (under 24 px) and F-05 (under 44 px under a coarse pointer); since
+// the owner's decision of 2026-12-22 (docs/decisions/0002) every target reaches 44 × 44 px
+// under a finger, with elements moved where the room was not there.
 //
 // Phone project only: `(pointer: coarse)` is what turns the 44 px floor on.
 
@@ -62,16 +64,14 @@ test.describe('targets under a coarse pointer', () => {
     return dialog;
   }
 
-  test('the drawer’s language links reach WCAG’s 24 px each way', async ({ page }) => {
+  test('the drawer’s language links reach 44 px each way', async ({ page }) => {
     const dialog = await openDrawer(page);
 
-    // 24, not 44, across: the drawer's scrolling list clips flush with the left edge of ES,
-    // which reaches 33 px wide (LanguageSwitcher.module.css says why that box stays as it is).
     for (const name of ['ES, Español', 'EN, English']) {
       const area = await hitArea(dialog.getByRole('link', { name }));
 
-      expect(area.width, name).toBeGreaterThanOrEqual(24);
-      expect(area.height, name).toBeGreaterThanOrEqual(24);
+      expect(area.width, name).toBeGreaterThanOrEqual(44);
+      expect(area.height, name).toBeGreaterThanOrEqual(44);
     }
   });
 
@@ -86,26 +86,54 @@ test.describe('targets under a coarse pointer', () => {
     }
   });
 
-  test('the team’s mail icons are 44 px tall and as wide as the space between them', async ({ page }) => {
+  test('the team’s mail icons reach 44 px each way', async ({ page }) => {
     await page.goto('/es/sobre-nosotros');
 
     for (const icon of await page.getByRole('main').locator('a[href^="mailto:"]').all()) {
       const area = await hitArea(icon);
 
       expect(area.height).toBeGreaterThanOrEqual(44);
-      expect(area.width).toBeGreaterThanOrEqual(24);
+      expect(area.width).toBeGreaterThanOrEqual(44);
     }
   });
 
-  test('the footer’s e-mail pill is 44 px tall, and its column links at least 24 px without overlapping', async ({ page }) => {
-    const footer = page.getByRole('contentinfo');
+  test('the footer’s e-mail pill is 44 px tall, and its column links 44 × 44 px without overlapping', async ({ page }) => {
+    for (const path of ['/es', '/en']) {
+      await page.goto(path);
+      const footer = page.getByRole('contentinfo');
 
-    expect((await hitArea(footer.locator('a[href^="mailto:"]'))).height).toBeGreaterThanOrEqual(44);
+      expect((await hitArea(footer.locator('a[href^="mailto:"]'))).height, path).toBeGreaterThanOrEqual(44);
 
-    // 18 px links on a 36 px pitch: the floor here is WCAG's 24, not 44, because 44 would
-    // cover the next link. Measured per link, so an overlap would show as a shortfall.
-    for (const link of await footer.getByRole('navigation').getByRole('link').all()) {
-      expect((await hitArea(link)).height).toBeGreaterThanOrEqual(24);
+      // The links open to a 44 px pitch under a finger. Measured per link, so an overlap
+      // with the next one would show as a shortfall.
+      for (const link of await footer.getByRole('navigation').getByRole('link').all()) {
+        const area = await hitArea(link);
+        const name = `${path} ${await link.innerText()}`;
+
+        expect(area.height, name).toBeGreaterThanOrEqual(44);
+        expect(area.width, name).toBeGreaterThanOrEqual(44);
+      }
+    }
+  });
+
+  test('on a touch screen wide enough for the desktop header, its links and languages reach 44 px', async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: 1280 });
+
+    for (const path of ['/es', '/en']) {
+      await page.goto(path);
+      const banner = page.getByRole('banner');
+
+      for (const target of [...(await banner.getByRole('navigation').getByRole('link').all()), ...(await banner.getByRole('button').all())]) {
+        if (!(await target.isVisible())) {
+          continue;
+        }
+
+        const area = await hitArea(target);
+        const name = `${path} ${(await target.getAttribute('aria-label')) ?? (await target.innerText())}`;
+
+        expect(area.height, name).toBeGreaterThanOrEqual(44);
+        expect(area.width, name).toBeGreaterThanOrEqual(44);
+      }
     }
   });
 

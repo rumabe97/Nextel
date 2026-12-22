@@ -46,16 +46,24 @@ export const es = {
       { caption: 'De expertos en el sector', value: 'Equipo' },
       { caption: 'Años de experiencia', value: '5+' }
     ],
-    team: { eyebrow: 'Miembros', heading: 'Nuestro equipo' },
+    team: {
+      email: 'Escribir a {name}',
+      eyebrow: 'Miembros',
+      heading: 'Nuestro equipo',
+      instagram: '{name} en Instagram',
+      linkedin: '{name} en LinkedIn'
+    },
     title: 'Sobre Nosotros'
   },
 
   common: {
     brandHome: 'Nextel Advisors — inicio',
+    closeNotification: 'Cerrar notificación',
     contactAdvisor: 'Contacta con un asesor',
     language: 'Idioma',
     mainNav: 'Navegación principal',
     menuTitle: 'Menú',
+    notifications: 'Notificaciones',
     openMenu: 'Abrir menú',
     skipToContent: 'Saltar al contenido',
     writeUs: 'Escríbenos'
@@ -98,7 +106,7 @@ export const es = {
       note: 'Contamos con una sólida experiencia en la gestión de proyectos vinculados al sector de las telecomunicaciones.',
       title: 'Servicio de consultoría ágil, eficiente y orientado a resultados.'
     },
-    services: { eyebrow: 'Nuestros servicios', heading: 'Nos involucramos activamente en cada etapa del proyecto' },
+    services: { cardLink: 'Ver {service}', eyebrow: 'Nuestros servicios', heading: 'Nos involucramos activamente en cada etapa del proyecto' },
     statements: [
       'Actuamos como puente entre empresas y clientes, ofreciendo un servicio de consultoría ágil, eficiente y orientado a resultados.',
       'Ofrecemos soluciones realistas y alineadas con las necesidades actuales del mercado.',
@@ -205,6 +213,7 @@ export const es = {
   serviceMenu: { all: 'Ver todos los servicios', newPlant: 'Contratación de nueva planta', siteManagement: 'Site Management' },
 
   services: {
+    contact: 'Contactar',
     description:
       'Contratación de nueva planta y Site Management: identificación de emplazamientos, negociación de condiciones, eficiencia económica, renegociación de vencimientos y gestión de conflictos.',
     eyebrow: 'Nextel Advisors',

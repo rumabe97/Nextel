@@ -59,6 +59,11 @@ No utility class frameworks (no Tailwind). Module CSS only.
 
 **This project's brand tokens live in [`apps/web/src/styles/variables.css`](../../apps/web/src/styles/variables.css)** — the Nextel palette (Primary `#2793C1`, petrol `#12455B`, `#131313` surfaces), the dark-only `color-scheme`, the type scale, and app-specific extras (`--color-petrol`, `--content-width`, `--section-gap`, `--tracking-eyebrow`, the gradients). Fonts are wired in `apps/web/src/lib/fonts.ts` (Roboto for headings via `--font-heading`, Rubik for body via `--main-font`).
 
+A fill that carries white text — a button, a tab, a badge — uses `--color-brand-fill` (`#1E7191`,
+5.49:1 under white) and `--color-brand-fill-hover` (`#1A5A72`) for its hover and focus, never
+Primary, which carries white at only 3.48:1 (`docs/decisions/0002`). Primary stays for links,
+accents, rules and glows on the dark surface.
+
 Change branding there, never in `packages/ui`. The generic mechanism:
 
 ```css

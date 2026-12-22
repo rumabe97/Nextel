@@ -7,6 +7,14 @@
   gap: var(--space-03);
 }
 
+/* Under a finger each option's --hit-area square reaches past its letters into the gap; 4px
+   more gap keeps ES's and EN's squares from meeting (the owner's 2026-12-22 decision, 0002). */
+@media (pointer: coarse) {
+  .group {
+    gap: var(--space-04);
+  }
+}
+
 /* transform-origin is centre by default, which on a two-letter label anchored against a
    divider makes the lift look like it is drifting sideways. */
 .option {
@@ -68,10 +76,16 @@
 
 /* In the drawer the e-mail link sits one --space-03 gap above. Its hit area grows upwards
    from half that gap, this one downwards from the same line, so the two never overlap.
-   The drawer's scrolling list clips at its own box, flush with the left edge of ES, so ES
-   reaches 33 × 45px rather than 44 wide (EN reaches 44 each way): widening that box moved
-   the list's text rendering (measured, 2026-12-21), and nothing drawn may move. */
+   The drawer's scrolling list clips at its own box, flush with the left edge of ES, so a
+   square centred on ES lost a third of its width. Here each square starts at its option's
+   left edge and runs right; ES is held at least --hit-area minus the gap wide, so EN's square
+   starts where ES's ends (the separator and EN move 7px right under a finger — 0002). */
 .drawer .option::before {
   top: calc(var(--space-03) / -2);
-  transform: translateX(-50%);
+  left: 0;
+  transform: none;
+}
+
+.drawer .option:first-child {
+  min-width: calc(var(--hit-area) - var(--space-04));
 }

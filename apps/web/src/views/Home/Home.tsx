@@ -108,6 +108,7 @@ export function Home({ dictionary, locale }: HomeProps) {
             href={pathFor('services', locale, SERVICE_ANCHORS.newPlant)}
             image="/images/service-new-plant.webp"
             index="01"
+            linkLabel={dictionary.home.services.cardLink}
             locale={locale}
             title={dictionary.serviceMenu.newPlant}
           />
@@ -115,6 +116,7 @@ export function Home({ dictionary, locale }: HomeProps) {
             href={pathFor('services', locale, SERVICE_ANCHORS.siteManagement)}
             image="/images/service-site-management.webp"
             index="02"
+            linkLabel={dictionary.home.services.cardLink}
             locale={locale}
             title={dictionary.serviceMenu.siteManagement}
           />

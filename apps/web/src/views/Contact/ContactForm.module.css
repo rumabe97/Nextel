@@ -64,7 +64,8 @@
 .textarea {
   padding: var(--space-03) 0;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  /* 0.42, not 0.35: a control's boundary needs 3:1, and over the photo 0.35 measured 2.7–3.0 (0002). */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
   background: transparent;
   color: var(--foreground-01);
   font-size: var(--font-size-04);
@@ -195,7 +196,7 @@
   padding-inline: var(--space-08);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-brand-09);
+  background: var(--color-brand-fill);
   color: var(--color-white);
   box-shadow: 0 0 0 0 rgba(39, 147, 193, 0);
   cursor: pointer;
@@ -212,7 +213,7 @@
    button on the site and it should behave like the one the visitor already met. */
 .submit:hover:not(:disabled),
 .submit:focus-visible:not(:disabled) {
-  background: var(--color-brand-10);
+  background: var(--color-brand-fill-hover);
   box-shadow: 0 10px 26px -10px rgba(39, 147, 193, 0.85);
   transform: translateY(-2px);
 }
