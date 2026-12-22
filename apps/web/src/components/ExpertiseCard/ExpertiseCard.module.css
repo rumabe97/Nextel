@@ -12,7 +12,7 @@
   max-width: 100%;
   padding: var(--space-04) var(--space-07);
   border-radius: var(--radius-02);
-  background: var(--color-brand-09);
+  background: var(--color-brand-fill);
   color: var(--color-white);
   font-size: var(--font-size-h4);
   line-height: var(--line-height-02);

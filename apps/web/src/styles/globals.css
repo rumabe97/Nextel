@@ -143,7 +143,7 @@ button:focus-visible,
   left: var(--space-04);
   padding: var(--space-03) var(--space-05);
   border-radius: var(--radius-full);
-  background: var(--color-brand-09);
+  background: var(--color-brand-fill);
   color: var(--color-white);
   font-size: var(--font-size-03);
   transform: translateY(-200%);

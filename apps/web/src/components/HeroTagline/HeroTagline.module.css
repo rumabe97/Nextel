@@ -46,7 +46,10 @@
 .icon {
   width: auto;
   height: calc(var(--tagline-size) * 4.3);
-  opacity: 0.35;
+  /* 0.35 in the source left the thin (weight 100) words that cross the N at 2.7–2.9:1 over
+     the hero poster, under the 3:1 large text needs; 0.27 is the most the N keeps with every
+     word at 3:1 or more at 320, 390 and 1280px in both languages (measured, 0002). */
+  opacity: 0.27;
 }
 
 /* position:relative + z-index guarantees the text paints over the mark in every stacking
