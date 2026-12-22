@@ -10,16 +10,11 @@ import 'styles/variables.css';
 
 import { getDictionary } from 'i18n/getDictionary';
 import { isLocale, LOCALES } from 'i18n/config';
-import { Toaster } from 'ui/components/Toaster';
 
-import { Footer } from 'components/Footer';
-import { Header } from 'components/Header';
-import { RouteExit } from 'components/PageTransition';
+import { SiteDocument } from 'components/SiteDocument';
 
 import { BASE_URL } from 'lib/siteUrl';
-import { body, heading } from 'lib/fonts';
 
-import type { Locale } from 'i18n/config';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -33,6 +28,11 @@ interface LocaleLayoutProps {
 export function generateStaticParams() {
   return LOCALES.map(locale => ({ locale }));
 }
+
+// Only the languages above exist. Anything else in this position — /favicon.ico, /wp-login.php,
+// whatever the Proxy does not redirect because it looks like a file — matches no route, and an
+// unmatched address is answered by app/global-not-found: the site's own 404, in Spanish.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -60,32 +60,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
-  const dictionary = getDictionary(locale as Locale);
-
   return (
-    // `lang` is what tells search engines and screen readers which language this document is
-    // in — it is the single most important i18n attribute on the page.
-    //
-    // suppressHydrationWarning on these two elements only: browser extensions (dark-mode
-    // themers in particular) rewrite <html>/<body> attributes before React hydrates, which
-    // React reports as a mismatch it "won't patch up". Both render deterministic, static
-    // attributes here, so there is no real mismatch this can mask — and the flag covers just
-    // the element it sits on, never its subtree.
-    <html data-scroll-behavior="smooth" lang={locale} suppressHydrationWarning={true}>
-      <body className={`${body.variable} ${heading.variable}`} suppressHydrationWarning={true}>
-        {/* No <noscript> escape hatch for the scroll reveals, and none needed: they hide
-            nothing in this HTML. The offset is applied on the client and only to elements
-            already below the fold, so a visitor with scripting off is served the finished
-            page. See components/Reveal for the reasoning. */}
-        <a className="skipLink" href="#contenido">
-          {dictionary.common.skipToContent}
-        </a>
-        <RouteExit />
-        <Header dictionary={dictionary} locale={locale as Locale} />
-        <main id="contenido">{children}</main>
-        <Footer dictionary={dictionary} locale={locale as Locale} />
-        <Toaster containerAriaLabel={dictionary.common.notifications} toastOptions={{ closeButtonAriaLabel: dictionary.common.closeNotification }} />
-      </body>
-    </html>
+    <SiteDocument dictionary={getDictionary(locale)} locale={locale}>
+      {children}
+    </SiteDocument>
   );
 }

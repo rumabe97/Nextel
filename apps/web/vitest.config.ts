@@ -15,7 +15,7 @@ export default defineConfig({
       include: [
         'src/proxy.ts',
         'src/i18n/**/*.ts',
-        'src/lib/{contactEmail,navigation,siteUrl}.ts',
+        'src/lib/{contactEmail,navigation,shareCard,siteUrl}.ts',
         'src/app/{robots,sitemap}.ts',
         'src/components/LanguageSwitcher/LanguageSwitcher.tsx',
         'src/views/Contact/{ContactField,ContactForm}.tsx',
@@ -26,7 +26,7 @@ export default defineConfig({
       reporter: [['text', { skipFull: false }], 'html', 'json-summary'],
       // Ratchets, set just under what the first suite measured. Raise them with new tests;
       // never lower one to get a change through.
-      thresholds: { branches: 95, functions: 99, lines: 99, statements: 99 }
+      thresholds: { branches: 96, functions: 99, lines: 99, statements: 99 }
     },
     css: { modules: { classNameStrategy: 'non-scoped' } },
     // Node by default: most of what is tested here runs on the server. A component spec opts

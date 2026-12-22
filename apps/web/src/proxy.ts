@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { isLocale, LOCALE_COOKIE, resolvePreferredLocale } from 'i18n/config';
+import { isLocale, LOCALE_COOKIE, LOCALE_HEADER, resolvePreferredLocale } from 'i18n/config';
 
 import type { NextRequest } from 'next/server';
 
@@ -15,7 +15,14 @@ export function proxy(request: NextRequest) {
   const [, firstSegment] = pathname.split('/');
 
   if (isLocale(firstSegment)) {
-    return NextResponse.next();
+    // Passed on to the render as a request header for one reader: app/global-not-found,
+    // which answers an address that matched no route and so has no params to say which
+    // language it was in. A page reads its language from its params, never from this.
+    const headers = new Headers(request.headers);
+
+    headers.set(LOCALE_HEADER, firstSegment);
+
+    return NextResponse.next({ request: { headers } });
   }
 
   const locale = resolvePreferredLocale(request.headers.get('accept-language'), request.cookies.get(LOCALE_COOKIE)?.value);

@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-import { SITE_PAGES } from './support/site';
+import { SWEPT_PATHS } from './support/site';
 
 // A visitor who asked the system for less motion. Nothing may move, and nothing may stay
 // hidden waiting for an animation that will never run.
 test.use({ reducedMotion: 'reduce' });
 
-for (const { path } of SITE_PAGES.filter(entry => entry.locale === 'es')) {
+for (const { path } of SWEPT_PATHS.filter(entry => entry.locale === 'es')) {
   test(`${path} honours prefers-reduced-motion`, async ({ page }) => {
     await page.goto(path);
 

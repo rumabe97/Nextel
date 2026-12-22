@@ -26,7 +26,7 @@
    Three steps down the page, each a beat behind the last. */
 .mark,
 .heading,
-.back {
+.actions {
   animation: not-found-in 0.65s var(--ease-entrance) both;
 }
 
@@ -34,9 +34,31 @@
   animation-delay: 90ms;
 }
 
-.back {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   margin-top: var(--space-07);
+  gap: var(--space-05) var(--space-07);
   animation-delay: 180ms;
+}
+
+/* A plain link beside the pill, at the pill's own size so the row reads as one line of
+   type. Its hit area is --hit-area tall under a finger and draws nothing; the row gap keeps
+   it clear of the pill. */
+.contact {
+  position: relative;
+  font-size: var(--font-size-03);
+}
+
+.contact::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--hit-area));
+  height: max(100%, var(--hit-area));
+  content: '';
+  transform: translate(-50%, -50%);
 }
 
 @keyframes not-found-in {
@@ -56,7 +78,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mark,
   .heading,
-  .back {
+  .actions {
     animation: none;
   }
 }

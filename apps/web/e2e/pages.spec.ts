@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-import { es } from '../src/i18n/dictionaries/es';
 import { getDictionary } from '../src/i18n/getDictionary';
 import { pathFor } from '../src/i18n/config';
-import { absoluteUrl } from '../src/lib/siteUrl';
-import { SITE_PAGES } from './support/site';
+import { absoluteUrl, BASE_URL } from '../src/lib/siteUrl';
+import { shareCardFor } from '../src/lib/shareCard';
+import { NOT_FOUND_PAGES, SITE_PAGES } from './support/site';
+
+import type { Locale } from '../src/i18n/config';
 
 // Every page, both languages: it answers, it is in the right language, and it has one h1.
 for (const { locale, page, path } of SITE_PAGES) {
@@ -25,6 +27,11 @@ for (const { locale, page, path } of SITE_PAGES) {
       'content',
       page === 'home' ? getDictionary(locale).home.ogDescription : getDictionary(locale)[page].description
     );
+    // Audit 0001, F-07: no page had a share image.
+    await expect(browser.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+    await expect(browser.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+    await expect(browser.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', shareCardFor(page, locale).alt);
+    await expect(browser.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   });
 }
 
@@ -61,16 +68,66 @@ test.describe('addresses that are not pages', () => {
     expect((await request.get('/es/no-existe', { maxRedirects: 0 })).status()).toBe(404);
   });
 
-  test('an unknown page shows the site’s own 404, in its language, with a way home', async ({ page }) => {
-    // KNOWN DEFECT (P2), docs/reference/audits/0001-site-quality-2026-12-21.md: with
-    // `dynamicParams = false` the request never reaches [locale]/not-found.tsx, so Next's bare
-    // default 404 answers — no lang, no header, no link home. Delete this line when fixed.
-    test.fail();
+  // Audit 0001, F-04: the answer was Next's bare page — no lang, no main, no way home.
+  for (const { locale, path } of NOT_FOUND_PAGES) {
+    test(`${path} is the site’s own 404, in its language, with a way home`, async ({ page }) => {
+      const copy = getDictionary(locale);
+      const response = await page.goto(path);
 
-    await page.goto('/es/no-existe');
+      expect(response?.status()).toBe(404);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page).toHaveTitle(`${copy.notFound.title} | Nextel Advisors`);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.getByRole('banner')).toBeVisible();
+      await expect(page.getByRole('contentinfo')).toBeVisible();
+      await expect(page.locator('main')).toHaveCount(1);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.notFound.heading);
 
-    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page.getByRole('link', { name: es.notFound.back })).toBeVisible();
+      const main = page.getByRole('main');
+
+      await expect(main.getByRole('link', { name: copy.notFound.back })).toHaveAttribute('href', pathFor('home', locale));
+      await expect(main.getByRole('link', { name: copy.notFound.contact })).toHaveAttribute('href', pathFor('contact', locale));
+      await expect(main.getByRole('link')).toHaveCount(2);
+    });
+  }
+
+  test('every kind of unknown address gets the same 404, already in the server’s HTML', async ({ request }) => {
+    const cases: [string, Locale][] = [
+      ['/es/no-existe', 'es'],
+      ['/en/no-such-page', 'en'],
+      ['/en/sobre-nosotros', 'en'],
+      ['/es/servicios/antiguo', 'es'],
+      ['/en/about-us/old', 'en'],
+      ['/es/foto.png', 'es'],
+      // Looks like a file, so the Proxy never sees it and no language is known: Spanish.
+      ['/wp-login.php', 'es']
+    ];
+
+    for (const [path, locale] of cases) {
+      const response = await request.get(path, { maxRedirects: 0 });
+      const html = await response.text();
+
+      expect(response.status(), path).toBe(404);
+      expect(html, path).toContain(`<html data-scroll-behavior="smooth" lang="${locale}"`);
+      expect(html, path).toContain(getDictionary(locale).notFound.heading);
+    }
+  });
+
+  test('an unknown address without a language is sent to one, then answered with the 404', async ({ request }) => {
+    const redirect = await request.get('/no-existe', { headers: { 'accept-language': '' }, maxRedirects: 0 });
+
+    expect(redirect.status()).toBe(307);
+    expect(new URL(redirect.headers().location ?? '', 'http://x').pathname).toBe('/es/no-existe');
+    expect((await request.get('/no-existe')).status()).toBe(404);
+  });
+
+  test('the 404 is not in the sitemap', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+
+    for (const { path } of NOT_FOUND_PAGES) {
+      expect(sitemap).not.toContain(path);
+    }
   });
 
   test('robots.txt and the sitemap are served as files, not redirected', async ({ request }) => {
@@ -134,3 +191,29 @@ for (const locale of ['es', 'en'] as const) {
     }
   });
 }
+
+// Audit 0001, F-07: each page's share image answers, as a PNG of the size its tags announce.
+// The tags carry the placeholder origin (lib/siteUrl.ts), so the image is asked for here.
+test('every page’s og:image answers 200 with a 1200 × 630 PNG', async ({ page: browser, request }) => {
+  const seen = new Set<string>();
+
+  for (const { path } of SITE_PAGES) {
+    await browser.goto(path);
+    const content = await browser.locator('meta[property="og:image"]').getAttribute('content');
+
+    expect(content, path).toMatch(new RegExp(`^${BASE_URL.replaceAll('.', '\\.')}/`));
+    const url = new URL(content ?? '');
+    const response = await request.get(`${url.pathname}${url.search}`);
+    const body = await response.body();
+
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()['content-type'], path).toBe('image/png');
+    // A PNG's IHDR: width and height, big-endian, at bytes 16 and 20.
+    expect(body.subarray(1, 4).toString('latin1'), path).toBe('PNG');
+    expect([body.readUInt32BE(16), body.readUInt32BE(20)], path).toEqual([1200, 630]);
+    seen.add(url.pathname);
+  }
+
+  // One image per page and language, not one shared by all.
+  expect(seen.size).toBe(SITE_PAGES.length);
+});

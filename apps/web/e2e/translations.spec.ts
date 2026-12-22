@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { en } from '../src/i18n/dictionaries/en';
 import { es } from '../src/i18n/dictionaries/es';
-import { SITE_PAGES } from './support/site';
+import { SWEPT_PATHS } from './support/site';
 
 import type { Page } from '@playwright/test';
 
@@ -41,7 +41,7 @@ async function everythingReadable(page: Page): Promise<string[]> {
 }
 
 test.describe('every page speaks its own language', () => {
-  for (const { locale, path } of SITE_PAGES) {
+  for (const { locale, path } of SWEPT_PATHS) {
     test(`${path} carries no word of the other language`, async ({ page }) => {
       await page.goto(path);
       const readable = await everythingReadable(page);

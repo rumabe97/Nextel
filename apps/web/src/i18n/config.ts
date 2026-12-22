@@ -13,6 +13,9 @@ export const DEFAULT_LOCALE: Locale = 'es';
 /** Remembers an explicit choice from the language switcher, so it outranks the browser. */
 export const LOCALE_COOKIE = 'NEXT_LOCALE';
 
+/** The language of the requested address, set by the Proxy for the site's 404 (see proxy.ts). */
+export const LOCALE_HEADER = 'x-nextel-locale';
+
 /** Every page that exists in both languages. */
 export const PAGE_KEYS = ['home', 'about', 'services', 'why', 'contact', 'privacy'] as const;
 
@@ -50,6 +53,21 @@ export function pathFor(page: PageKey, locale: Locale, hash?: string): string {
 /** Resolves a URL segment back to the page it names, or null when it names nothing. */
 export function pageForSlug(slug: string, locale: Locale): PageKey | null {
   return PAGE_KEYS.find(page => SLUGS[page][locale] === slug) ?? null;
+}
+
+/**
+ * The page an address below a language names, or null. A page is only reachable through its
+ * *own* language's slug: /en/sobre-nosotros is not a real URL and must not answer, or the two
+ * languages would each be indexed twice.
+ */
+export function resolveSlug(localeParam: string, slug: string): { locale: Locale; page: Exclude<PageKey, 'home'> } | null {
+  if (!isLocale(localeParam)) {
+    return null;
+  }
+
+  const page = pageForSlug(slug, localeParam);
+
+  return page && page !== 'home' ? { locale: localeParam, page } : null;
 }
 
 /** Every non-home slug for a language — feeds generateStaticParams and the sitemap. */

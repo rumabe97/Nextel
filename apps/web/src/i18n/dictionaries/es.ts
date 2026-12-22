@@ -125,6 +125,7 @@ export const es = {
 
   notFound: {
     back: 'Volver al inicio',
+    contact: 'Escríbenos',
     eyebrow: 'Error 404',
     heading: 'No encontramos esta página',
     lead: 'La página que buscas no existe o ha cambiado de dirección.',

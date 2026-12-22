@@ -112,6 +112,7 @@ export const en: Dictionary = {
 
   notFound: {
     back: 'Back to home',
+    contact: 'Write to us',
     eyebrow: 'Error 404',
     heading: 'We could not find this page',
     lead: 'The page you are looking for does not exist, or its address has changed.',

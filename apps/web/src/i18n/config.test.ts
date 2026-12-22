@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_LOCALE, equivalentPath, isLocale, LOCALES, PAGE_KEYS, pageForSlug, pathFor, resolvePreferredLocale, slugsFor } from './config';
+import {
+  DEFAULT_LOCALE,
+  equivalentPath,
+  isLocale,
+  LOCALES,
+  PAGE_KEYS,
+  pageForSlug,
+  pathFor,
+  resolvePreferredLocale,
+  resolveSlug,
+  slugsFor
+} from './config';
 
 describe('isLocale', () => {
   it('accepts exactly the site languages', () => {
@@ -46,6 +57,20 @@ describe('slugs', () => {
     expect(pageForSlug('sobre-nosotros', 'en')).toBeNull();
     expect(pageForSlug('about-us', 'es')).toBeNull();
     expect(pageForSlug('does-not-exist', 'es')).toBeNull();
+  });
+});
+
+describe('resolveSlug', () => {
+  it('names the page an address below a language points at', () => {
+    expect(resolveSlug('es', 'sobre-nosotros')).toEqual({ locale: 'es', page: 'about' });
+    expect(resolveSlug('en', 'privacy-policy')).toEqual({ locale: 'en', page: 'privacy' });
+  });
+
+  it('refuses an unknown language, a slug from the other language, an unknown slug and the empty home slug', () => {
+    expect(resolveSlug('de', 'sobre-nosotros')).toBeNull();
+    expect(resolveSlug('en', 'sobre-nosotros')).toBeNull();
+    expect(resolveSlug('es', 'no-existe')).toBeNull();
+    expect(resolveSlug('es', '')).toBeNull();
   });
 });
 

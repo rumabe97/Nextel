@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES, PAGE_KEYS, pathFor } from 'i18n/config';
 
-import { absoluteUrl, BASE_URL, languageAlternates, openGraphFor } from './siteUrl';
+import { absoluteUrl, BASE_URL, languageAlternates, openGraphFor, twitterFor } from './siteUrl';
 
 describe('siteUrl', () => {
   it('is one https origin with no path and no trailing slash, so every absolute URL derives from it cleanly', () => {
@@ -51,6 +51,17 @@ describe('openGraphFor', () => {
       alternateLocale: ['en_GB'],
       locale: 'es_ES',
       url: `${BASE_URL}/es`
+    });
+  });
+});
+
+// Audit 0001, F-07: the image is drawn across the top of the card, not beside the link.
+describe('twitterFor', () => {
+  it('asks X for the large image card and states the title and text Next stops deriving', () => {
+    expect(twitterFor({ description: 'Who we are.', title: 'About us | Nextel Advisors' })).toEqual({
+      card: 'summary_large_image',
+      description: 'Who we are.',
+      title: 'About us | Nextel Advisors'
     });
   });
 });
