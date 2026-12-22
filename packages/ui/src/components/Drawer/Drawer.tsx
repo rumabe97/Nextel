@@ -27,7 +27,12 @@ export function Drawer({ children, description, onOpenChange, open, title, trigg
     // used to navigate somewhere else entirely, where restoring the old page's offset is
     // never what anyone wants. With it on, vaul skips the restore whenever the URL changed
     // while the drawer was open.
-    <VaulDrawer.Root onOpenChange={onOpenChange} open={open} preventScrollRestoration={true}>
+    //
+    // autoFocus: vaul defaults it to FALSE, which cancels the dialog's own focus move — focus
+    // stayed on the trigger behind the overlay and the next Tab landed on the page underneath.
+    // With it on, focus moves to the first control inside on open and returns to the trigger
+    // on close, as a modal dialog must.
+    <VaulDrawer.Root autoFocus={true} onOpenChange={onOpenChange} open={open} preventScrollRestoration={true}>
       <VaulDrawer.Trigger asChild={true}>{trigger}</VaulDrawer.Trigger>
       <VaulDrawer.Portal>
         <VaulDrawer.Overlay className={styles.overlay} />

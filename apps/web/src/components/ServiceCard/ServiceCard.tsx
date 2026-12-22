@@ -3,10 +3,12 @@ import Image from 'next/image';
 import styles from './ServiceCard.module.css';
 
 import { Icon } from 'components/Icon';
+import { LangText } from 'components/LangText';
 
 import { blurred } from 'lib/blurData';
 
 import type { BlurredImage } from 'lib/blurData';
+import type { Locale } from 'i18n/config';
 
 export interface ServiceCardProps {
   href: string;
@@ -15,6 +17,8 @@ export interface ServiceCardProps {
   image: BlurredImage;
   /** Two-digit index shown ghosted at the top of the panel ("01", "02"). */
   index: string;
+  /** The page's language, so a title kept in another ("Site Management") is marked. */
+  locale: Locale;
   title: string;
 }
 
@@ -28,7 +32,7 @@ export interface ServiceCardProps {
 //
 // The disc straddles the panel's bottom edge — the panel ends at y178.17 and the disc runs
 // to y199.19, so exactly half of it hangs below onto the photograph.
-export function ServiceCard({ href, image, index, title }: ServiceCardProps) {
+export function ServiceCard({ href, image, index, locale, title }: ServiceCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
@@ -39,7 +43,9 @@ export function ServiceCard({ href, image, index, title }: ServiceCardProps) {
         <span aria-hidden={true} className={styles.index}>
           {index}
         </span>
-        <h3 className={styles.title}>{title}</h3>
+        <h3 className={styles.title}>
+          <LangText locale={locale} text={title} />
+        </h3>
         <span aria-hidden={true} className={styles.arrow}>
           <Icon className={styles.arrowIcon} name="arrowRight" />
         </span>
@@ -48,7 +54,9 @@ export function ServiceCard({ href, image, index, title }: ServiceCardProps) {
       {/* The whole card is the link target — a stretched anchor keeps one tab stop and one
           hit area while leaving the heading as real text in the a11y tree. */}
       <a className={styles.link} href={href}>
-        <span className={styles.linkLabel}>Ver {title}</span>
+        <span className={styles.linkLabel}>
+          Ver <LangText locale={locale} text={title} />
+        </span>
       </a>
     </article>
   );

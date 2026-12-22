@@ -83,6 +83,12 @@
      margin of the same amount. */
   --header-height: 88px;
 
+  /* The side gutter of a phone-width column. 24px is the design's; capped at 7.5vw so that
+     with the reader's text at 200% (every rem doubles) the gutters do not spend a third of a
+     320px screen on padding — accessibility.md § 1. 7.5vw is exactly 24px at 320px, so at
+     the normal text size nothing moves at any width. */
+  --gutter-inline: min(var(--space-06), 7.5vw);
+
   /* Section rhythm, measured from 02_Home: ~50px per side → ~100px between plain blocks,
      and a divided section doubles its top padding so the hairline gets 100px on each side
      (Figma: content→line 100px, line→content 102px). */
@@ -165,4 +171,18 @@
   /* Footer fill from Figma (fill_67f3608c) — Primary straight down into petrol. */
   --gradient-footer: linear-gradient(180deg, #2793c1 0%, #12455b 100%);
   --gradient-fade-dark: linear-gradient(180deg, rgba(19, 19, 19, 0) 0%, #131313 100%);
+}
+
+/* The smallest area a finger or pointer must be able to hit, read by every hit-area
+   pseudo-element (accessibility.md § 2, Targets): WCAG 2.5.8's 24px for a mouse, 44px under
+   a coarse pointer. Stated once so no second rule can silently undercut it. A hit area grows
+   what can be tapped and never what is drawn: it is an empty, transparent ::before. */
+:root {
+  --hit-area: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --hit-area: 44px;
+  }
 }

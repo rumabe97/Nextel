@@ -9,6 +9,7 @@ import { Drawer } from 'ui/components/Drawer';
 import { Link } from 'ui/components/Link';
 
 import { Icon } from 'components/Icon';
+import { LangText } from 'components/LangText';
 import { LanguageSwitcher } from 'components/LanguageSwitcher';
 
 import { isActivePath } from 'lib/navigation';
@@ -174,7 +175,7 @@ export function MobileNav({ contactEmail, dictionary, items, locale }: MobileNav
                         <Link className={styles.subLink} href={child.href}>
                           {/* Same 01/02 numbering the service cards use on the home page. */}
                           <span className={styles.subIndex}>{String(index + 1).padStart(2, '0')}</span>
-                          {child.label}
+                          <LangText locale={locale} text={child.label} />
                         </Link>
                       </li>
                     ))}

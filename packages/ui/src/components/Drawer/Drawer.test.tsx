@@ -63,4 +63,24 @@ describe('Drawer', () => {
     await userEvent.click(screen.getByTestId('trigger'));
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
+
+  // The way back to the trigger on close is proven in the browser (apps/web/e2e/keyboard.spec.ts):
+  // jsdom never fires the transition end vaul waits for before it unmounts the content.
+  it('moves focus into the drawer when it opens from the keyboard', async () => {
+    const user = userEvent.setup();
+    render(
+      <Drawer title="My drawer" trigger={<button data-testid="trigger">Open</button>}>
+        <a href="/first">First link</a>
+      </Drawer>
+    );
+
+    screen.getByTestId('trigger').focus();
+    await user.keyboard('{Enter}');
+
+    // jsdom cannot tell which children are tabbable, so the dialog focuses itself here; a
+    // browser lands on the first link (the end-to-end suite checks that). Either is inside.
+    const dialog = await screen.findByRole('dialog');
+    await vi.waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    expect(screen.getByTestId('trigger')).not.toHaveFocus();
+  });
 });

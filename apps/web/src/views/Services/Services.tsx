@@ -4,11 +4,13 @@ import Image from 'next/image';
 
 import styles from './Services.module.css';
 
-import { SERVICE_ANCHORS } from 'i18n/config';
+import { foreignLanguageOf } from 'i18n/foreignPhrases';
+import { pathFor, SERVICE_ANCHORS } from 'i18n/config';
 
 import { CheckList } from 'components/CheckList';
 import { ExpertiseCard } from 'components/ExpertiseCard';
 import { Glow } from 'components/Glow';
+import { LangText } from 'components/LangText';
 import { PageSection } from 'components/PageSection';
 import { Reveal } from 'components/Reveal';
 import { RichText } from 'components/RichText';
@@ -19,14 +21,16 @@ import { blurred } from 'lib/blurData';
 import type { CheckListItem } from 'components/CheckList';
 import type { CSSProperties } from 'react';
 import type { Dictionary } from 'i18n/dictionaries/es';
+import type { Locale } from 'i18n/config';
 
 export interface ServicesProps {
   dictionary: Dictionary;
+  locale: Locale;
 }
 
 // Copy source: deck slides 5–7, matching the `04_Nuestros Servicios` frame. The bold runs
 // inside each bullet come from `**markers**` in the dictionary so the copy stays plain text.
-export function Services({ dictionary }: ServicesProps) {
+export function Services({ dictionary, locale }: ServicesProps) {
   const { services } = dictionary;
 
   const newPlantItems: CheckListItem[] = services.newPlant.items.map((text, index) => ({
@@ -64,7 +68,7 @@ export function Services({ dictionary }: ServicesProps) {
 
         <Reveal>
           <SectionHeading align="center" as="h1" eyebrow={services.eyebrow}>
-            {services.heading}
+            <LangText locale={locale} text={services.heading} />
           </SectionHeading>
         </Reveal>
 
@@ -74,7 +78,7 @@ export function Services({ dictionary }: ServicesProps) {
             <div className={styles.pillar} key={pillar.title} style={{ '--pillar-index': index } as CSSProperties}>
               <h2 className={styles.pillarTitle}>{pillar.title}</h2>
               <p className={styles.pillarBody}>{pillar.body}</p>
-              <CheckList items={pillar.items.map(label => ({ id: label, label }))} />
+              <CheckList items={pillar.items.map(label => ({ id: label, label: <LangText locale={locale} text={label} /> }))} />
             </div>
           ))}
         </Reveal>
@@ -96,6 +100,7 @@ export function Services({ dictionary }: ServicesProps) {
         <div className={styles.cards}>
           <Reveal>
             <ExpertiseCard
+              contactHref={pathFor('contact', locale)}
               id={SERVICE_ANCHORS.newPlant}
               image="/images/service-photo-1.webp"
               items={newPlantItems}
@@ -106,10 +111,12 @@ export function Services({ dictionary }: ServicesProps) {
 
           <Reveal>
             <ExpertiseCard
+              contactHref={pathFor('contact', locale)}
               id={SERVICE_ANCHORS.siteManagement}
               image="/images/service-photo-2.webp"
               items={siteManagementItems}
               titleAccent={services.siteManagement.titleAccent}
+              titleLang={foreignLanguageOf(`${services.siteManagement.titleLead} ${services.siteManagement.titleAccent}`, locale)}
               titleLead={services.siteManagement.titleLead}
             />
           </Reveal>

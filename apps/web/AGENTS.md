@@ -5,15 +5,20 @@ Main web application. Rules here are more specific than root `AGENTS.md` — bot
 ---
 
 > **Status: scaffolded.** The Nextel Advisors marketing site is built out — seven routes, a
-> shared `Header`/`Footer`, and one server action (`src/app/contacto/_actions/submitContact.ts`)
+> shared `Header`/`Footer`, and one server action (`src/views/Contact/_actions/submitContact.ts`)
 > writing through `core/controllers/ContactSubmission`. Use the contact route as the worked
 > reference for the Forms and Server-actions sections below; it follows them literally.
 >
-> **No proxy.** `proxy.ts` was removed at kickoff — this site has no login surface, so a
-> Supabase session refresh on every request bought nothing. The Proxy section below is the
-> recipe for re-adding it if authentication arrives.
+> **The Proxy is the language router.** `src/proxy.ts` (Next 16's `proxy` file convention,
+> formerly `middleware`) redirects, with a 307, every path without a language segment to the
+> visitor's language: the `NEXT_LOCALE` cookie first, then `Accept-Language`, then Spanish
+> (`i18n/config.ts`, `resolvePreferredLocale`). Its matcher skips `_next/` and anything with a
+> dot, so files in `public/`, `robots.txt` and `sitemap.xml` are served, not redirected. Its
+> spec is `src/proxy.test.ts`; the end-to-end `pages.spec.ts` checks the redirects. There is no
+> session to refresh: the site has no login.
 >
-> **All user-facing copy is Spanish.** Code, comments and identifiers stay English.
+> **User-facing copy is in Spanish and English**, from `src/i18n/dictionaries/`; a key in one
+> dictionary is in the other. Code, comments and identifiers stay English.
 >
 > **Source of truth for the design** is the Figma file `dnaQwodte48movtUQnH9oX`, canvas
 > "Main site". Note that its `05_Por qué Nextel` frame was never designed — the
@@ -32,21 +37,12 @@ Main web application. Rules here are more specific than root `AGENTS.md` — bot
 
 ## Proxy (replaces Middleware in Next.js v16)
 
-Next.js v16 renamed `middleware.ts` → `proxy.ts`. The exported function is `proxy`, not `middleware`. Place the file at the app root (next to `package.json`), not inside `src/`.
-
-```ts
-// apps/web/proxy.ts
-import { updateSession } from 'auth/middleware';
-import type { NextRequest } from 'next/server';
-
-export async function proxy(request: NextRequest) {
-  return updateSession(request);
-}
-
-export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)']
-};
-```
+Next.js v16 renamed `middleware.ts` → `proxy.ts`; the exported function is `proxy`, not
+`middleware`. With the `src/` layout the file is `src/proxy.ts` — this app's is the language
+router described at the top of this file. A change to it keeps three things true: a path with
+a language segment passes through untouched, any other path gets a 307 to the same path under
+the visitor's language, and the matcher never catches a file (anything with a dot) or
+`_next/`. `src/proxy.test.ts` holds each of them.
 
 ## Directory layout
 

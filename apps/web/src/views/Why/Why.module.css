@@ -179,6 +179,8 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
+  /* Wraps between words at large text rather than run past the column. */
+  max-width: 100%;
   gap: var(--space-03);
   padding: var(--space-04) var(--space-07);
   border-radius: var(--radius-full);

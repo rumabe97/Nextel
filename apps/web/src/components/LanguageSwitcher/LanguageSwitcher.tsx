@@ -10,7 +10,8 @@ import { rememberLocale } from 'i18n/rememberLocale';
 import type { Locale } from 'i18n/config';
 
 export interface LanguageSwitcherProps {
-  /** Full language names, for the accessible label only — the control shows ES / EN. */
+  /** Full language names, for the accessible label — the control shows ES / EN, and the
+   *  name starts with that code so a voice command naming what is on screen reaches it. */
   languageNames: Record<Locale, string>;
   /** Label for the surrounding group, e.g. "Idioma". */
   legend: string;
@@ -46,11 +47,12 @@ export function LanguageSwitcher({ languageNames, legend, locale, variant = 'hea
         return (
           <Link
             aria-current={isCurrent ? 'true' : undefined}
-            aria-label={languageNames[code]}
+            aria-label={`${code.toUpperCase()}, ${languageNames[code]}`}
             className={isCurrent ? `${styles.option} ${styles.active}` : styles.option}
             href={equivalentPath(pathname, code)}
             hrefLang={code}
             key={code}
+            lang={code}
             onClick={() => rememberLocale(code)}
           >
             {code}

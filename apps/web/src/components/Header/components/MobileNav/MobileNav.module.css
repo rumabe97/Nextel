@@ -173,6 +173,7 @@
 }
 
 .subLink {
+  position: relative;
   display: flex;
   align-items: baseline;
   padding-block: var(--space-02);
@@ -180,6 +181,17 @@
   color: var(--foreground-02);
   font-size: var(--font-size-04);
   transition: color var(--duration-fast) var(--ease-default);
+}
+
+/* 40px rows on a 44px pitch: the hit area takes the 4px between them and no more. */
+.subLink::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: max(100%, min(var(--hit-area), 100% + var(--space-01)));
+  content: '';
+  transform: translateY(-50%);
 }
 
 .subLink:hover,
@@ -225,6 +237,21 @@
   font-family: var(--font-heading), var(--font-fallback);
   font-size: var(--font-size-05);
   font-weight: var(--font-weight-medium);
+  position: relative;
+  /* One unbreakable string: at 200% text it ran 230px past the drawer. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Grows upwards, over the label above it, and down only to the middle of the gap before the
+   language links — whose own hit area starts there (LanguageSwitcher.module.css). */
+.email::before {
+  position: absolute;
+  bottom: calc(var(--space-03) / -2);
+  left: 0;
+  width: max(100%, var(--hit-area));
+  height: max(100% + var(--space-03) / 2, var(--hit-area));
+  content: '';
 }
 
 .emailIcon {

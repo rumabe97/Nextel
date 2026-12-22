@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 import styles from './StatBlock.module.css';
 
@@ -46,6 +46,7 @@ function leadingNumber(value: string) {
 //     already on screen simply reads them.
 //   · Worded stats ("Equipo", "Largo plazo") fall through untouched, so this needs no
 //     configuration and no second component.
+//   · Assistive technology reads the final value, never a frame of the count.
 //   · Reduced motion skips it outright. The number is content, not decoration; it has to be
 //     correct the instant it is on screen, which is exactly what not animating gives.
 //
@@ -106,7 +107,19 @@ export function StatBlock({ className, stats }: StatBlockProps) {
 
         return (
           <div className={styles.item} key={stat.caption}>
-            <dt className={styles.value}>{display}</dt>
+            {/* A counting figure is drawn for the eye and read as its final value: a screen
+                reader reading ahead of the scroll would otherwise announce "0+" (audit 0001,
+                F-08). A worded stat never counts and needs neither. */}
+            <dt className={styles.value}>
+              {target === undefined ? (
+                display
+              ) : (
+                <Fragment>
+                  <span aria-hidden={true}>{display}</span>
+                  <span className="visually-hidden">{stat.value}</span>
+                </Fragment>
+              )}
+            </dt>
             <dd className={styles.caption}>{stat.caption}</dd>
           </div>
         );

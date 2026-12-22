@@ -51,7 +51,7 @@
   display: grid;
   align-items: center;
   gap: var(--space-09);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 64rem) {
@@ -126,7 +126,7 @@
   display: grid;
   align-items: center;
   gap: var(--space-09);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 64rem) {
@@ -171,7 +171,7 @@
   display: grid;
   gap: var(--space-07);
   margin-top: var(--space-05);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 40rem) {
@@ -243,7 +243,8 @@
   margin-top: var(--space-10);
   /* auto-fit rather than a fixed 3-up: the roster currently has one member, and a hardcoded
      three columns would leave two empty cells and push the card off-centre. */
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem));
+  /* min(100%, 14rem): 14rem is 448px at 200% text, wider than a phone (accessibility.md § 1). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 18rem));
   list-style: none;
 }
 
@@ -279,7 +280,7 @@
   display: grid;
   align-items: center;
   gap: var(--space-09);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 64rem) {

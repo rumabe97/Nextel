@@ -1,6 +1,10 @@
 .eyebrow {
   display: flex;
+  max-width: 100%;
   align-items: center;
+  /* The label is one flex item; its widest word, letter-spaced, decides how narrow the row
+     can get. At 200% text that is wider than a phone, so it may break inside a word. */
+  overflow-wrap: anywhere;
   gap: var(--space-03);
   font-size: var(--font-size-03);
   font-weight: var(--font-weight-light);

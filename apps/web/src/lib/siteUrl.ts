@@ -32,3 +32,28 @@ export function languageAlternates(page: PageKey): Record<string, string> {
 
   return languages;
 }
+
+const OPEN_GRAPH_LOCALES: Record<Locale, string> = { en: 'en_GB', es: 'es_ES' };
+
+export interface SharedCard {
+  description: string;
+  title: string;
+}
+
+/**
+ * The Open Graph card for one page. Next merges metadata shallowly, so a page that set none
+ * showed the home page's title and text wherever a link to it was shared (audit 0001, F-07);
+ * every page now sets its own, with its own URL. Twitter reads these when it has no tags of
+ * its own. No image yet: one needs artwork the design has not given.
+ */
+export function openGraphFor(page: PageKey, locale: Locale, card: SharedCard) {
+  return {
+    alternateLocale: LOCALES.filter(other => other !== locale).map(other => OPEN_GRAPH_LOCALES[other]),
+    description: card.description,
+    locale: OPEN_GRAPH_LOCALES[locale],
+    siteName: 'Nextel Advisors',
+    title: card.title,
+    type: 'website' as const,
+    url: absoluteUrl(page, locale)
+  };
+}
