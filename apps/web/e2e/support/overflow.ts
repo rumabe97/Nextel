@@ -36,7 +36,7 @@ export async function scrollThrough(page: Page) {
  * Every box that carries text or is a control, measured against the viewport and against every
  * ancestor that clips. `html` and `body` clip horizontal overflow, so the document's own scroll
  * width is always 0 and proves nothing (accessibility.md § 1): this looks at each element.
- * Decorative subtrees (`aria-hidden`) and visually hidden text (1 × 1) are not content.
+ * Decorative subtrees (`aria-hidden`) and visually hidden text (1 × 1, and anything inside it) are not content.
  */
 export function findOverflow(page: Page, root = 'body'): Promise<OverflowHit[]> {
   return page.evaluate(selector => {
@@ -52,6 +52,22 @@ export function findOverflow(page: Page, root = 'body'): Promise<OverflowHit[]> 
 
     for (const element of scope ? scope.querySelectorAll('*') : []) {
       if (element.closest('[aria-hidden="true"]')) {
+        continue;
+      }
+
+      // Inside visually hidden text (a 1 × 1 clipped box): read, never drawn.
+      let hidden = false;
+
+      for (let ancestor = element.parentElement; ancestor && ancestor !== document.body; ancestor = ancestor.parentElement) {
+        const outer = ancestor.getBoundingClientRect();
+
+        if (outer.width <= 1 && outer.height <= 1) {
+          hidden = true;
+          break;
+        }
+      }
+
+      if (hidden) {
         continue;
       }
 
