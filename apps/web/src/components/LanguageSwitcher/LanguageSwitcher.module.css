@@ -50,9 +50,10 @@
   transform: translate(-50%, -50%);
 }
 
-/* Same emphasis Figma gives the current nav item: Roboto Bold on Primary. */
+/* Same emphasis Figma gives the current nav item: Roboto Bold, in the brand colour that
+   holds over imagery (docs/decisions/0003). */
 .active {
-  color: var(--color-brand-09);
+  color: var(--color-brand-on-image);
   font-weight: var(--font-weight-bold);
 }
 
@@ -68,6 +69,12 @@
 
 .drawer .option {
   font-size: var(--font-size-03);
+}
+
+/* The drawer is a flat panel, where Primary reads 5.2:1, and its current page is Primary too:
+   the current language stays with it rather than taking the colour made for imagery. */
+.drawer .active {
+  color: var(--color-brand-09);
 }
 
 .drawer .option + .option {

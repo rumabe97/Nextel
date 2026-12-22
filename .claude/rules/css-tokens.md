@@ -64,6 +64,13 @@ A fill that carries white text — a button, a tab, a badge — uses `--color-br
 Primary, which carries white at only 3.48:1 (`docs/decisions/0002`). Primary stays for links,
 accents, rules and glows on the dark surface.
 
+Brand-coloured words that can sit over a photograph — the header's current and hovered item, the
+current language in the desktop header — use `--color-brand-on-image` (step 11, `#6DC2E3`), never Primary, which fell
+to 2.18:1 over the hero at some widths. The transparent header carries
+`--gradient-header-wash` (the page colour at `--header-wash-alpha`, fading out at its lower
+edge) so its words hold 4.5:1 over any page's image (`docs/decisions/0003`). Anything new drawn
+over imagery is measured across 1024–1920 px, not at one width: the crop changes with the width.
+
 Change branding there, never in `packages/ui`. The generic mechanism:
 
 ```css

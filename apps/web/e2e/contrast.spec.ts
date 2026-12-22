@@ -185,6 +185,50 @@ test.describe('contrast', () => {
     }
   });
 
+  // The header is transparent over each page's opening image, and the image is cropped
+  // differently at every width: Primary held at 1280 and fell to 2.18:1 at 1056. The widths are
+  // the edge of the desktop header, the worst found for each page, and the common screens.
+  // docs/decisions/0003.
+  for (const width of [1024, 1056, 1216, 1280, 1664, 1920]) {
+    test(`every word of the desktop header passes 4.5:1 over each page’s image at ${width}px`, async ({ page, isMobile }) => {
+      test.skip(isMobile, 'the desktop header only exists from 64rem; the drawer is a flat panel');
+      test.setTimeout(120_000);
+      await page.setViewportSize({ height: 900, width });
+      const failures: string[] = [];
+
+      for (const { path } of SITE_PAGES) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        // Every element in the header that holds words of its own, as it is painted at the top.
+        const count = await page.evaluate(() => {
+          let index = 0;
+
+          for (const element of document.querySelectorAll('header *')) {
+            const ownWords = Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+            const style = getComputedStyle(element);
+            const box = element.getBoundingClientRect();
+
+            if (!ownWords || style.visibility === 'hidden' || style.display === 'none' || box.width < 2 || box.top > 120) continue;
+            element.setAttribute('data-header-word', String(index++));
+          }
+
+          return index;
+        });
+
+        expect(count, `${path} has header words`).toBeGreaterThan(0);
+
+        for (let index = 0; index < count; index++) {
+          const word = page.locator(`[data-header-word="${index}"]`);
+          const contrast = await groundContrast(page, word);
+
+          if (contrast < 4.5) failures.push(`${path} "${await word.innerText()}" ${contrast.toFixed(2)}`);
+        }
+      }
+
+      expect(failures).toEqual([]);
+    });
+  }
+
   test('the footer’s words pass over its gradient', async ({ page }) => {
     await page.goto('/en');
     const footer = page.getByRole('contentinfo');

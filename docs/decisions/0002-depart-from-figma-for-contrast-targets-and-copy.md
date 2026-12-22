@@ -84,6 +84,7 @@ opacity, the footer list's pitch on touch and the English labels.
   3.85:1 (`/es`, "Inicio"; 4.40 in English) and the active language over the contact page's corner
   glow 3.6:1 — Primary text on a Primary glow. Options measured: the corner glow at 0.15 opacity
   instead of 0.57, the header's active colour over imagery at step 11 (`#6DC2E3`), or a scrim
-  under the header.
+  under the header. **Decided in [`0003`](./0003-lighter-header-active-colour-and-wash-over-imagery.md)**
+  (step 11 plus a faint wash), after a sweep across 1024–1920 px showed the colour alone could not pass.
 - The audit's re-measure (2026-12-22, this change) holds the numbers above; the end-to-end
   `contrast.spec.ts`, `targets.spec.ts` and `translations.spec.ts` keep them.
