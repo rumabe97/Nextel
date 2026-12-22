@@ -45,16 +45,18 @@ export const en: Dictionary = {
       { caption: 'Of sector specialists', value: 'A team' },
       { caption: 'Years of experience', value: '5+' }
     ],
-    team: { eyebrow: 'Members', heading: 'Our team' },
+    team: { email: 'Email {name}', eyebrow: 'Members', heading: 'Our team', instagram: '{name} on Instagram', linkedin: '{name} on LinkedIn' },
     title: 'About Us'
   },
 
   common: {
     brandHome: 'Nextel Advisors — home',
+    closeNotification: 'Close notification',
     contactAdvisor: 'Talk to an advisor',
     language: 'Language',
     mainNav: 'Main navigation',
     menuTitle: 'Menu',
+    notifications: 'Notifications',
     openMenu: 'Open menu',
     skipToContent: 'Skip to content',
     writeUs: 'Write to us'
@@ -91,7 +93,7 @@ export const en: Dictionary = {
       note: 'We bring solid experience managing projects across the telecommunications sector.',
       title: 'Agile, efficient, results-driven consultancy.'
     },
-    services: { eyebrow: 'Our services', heading: 'We get actively involved at every stage of the project' },
+    services: { cardLink: 'See {service}', eyebrow: 'Our services', heading: 'We get actively involved at every stage of the project' },
     statements: [
       'We act as the bridge between companies and clients, delivering agile, efficient and results-driven consultancy.',
       'We offer realistic solutions, aligned with what the market needs today.',
@@ -198,6 +200,7 @@ export const en: Dictionary = {
   serviceMenu: { all: 'See all services', newPlant: 'New site acquisition', siteManagement: 'Site Management' },
 
   services: {
+    contact: 'Contact us',
     description:
       'New site acquisition and Site Management: site identification, terms negotiation, cost efficiency, lease renewal renegotiation and dispute management.',
     eyebrow: 'Nextel Advisors',

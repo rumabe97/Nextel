@@ -17,6 +17,8 @@ export interface ServiceCardProps {
   image: BlurredImage;
   /** Two-digit index shown ghosted at the top of the panel ("01", "02"). */
   index: string;
+  /** The stretched link's name, with `{service}` where the title goes ("Ver {service}"). */
+  linkLabel: string;
   /** The page's language, so a title kept in another ("Site Management") is marked. */
   locale: Locale;
   title: string;
@@ -32,7 +34,9 @@ export interface ServiceCardProps {
 //
 // The disc straddles the panel's bottom edge — the panel ends at y178.17 and the disc runs
 // to y199.19, so exactly half of it hangs below onto the photograph.
-export function ServiceCard({ href, image, index, locale, title }: ServiceCardProps) {
+export function ServiceCard({ href, image, index, linkLabel, locale, title }: ServiceCardProps) {
+  const [before, after = ''] = linkLabel.split('{service}');
+
   return (
     <article className={styles.card}>
       <div className={styles.media}>
@@ -55,7 +59,9 @@ export function ServiceCard({ href, image, index, locale, title }: ServiceCardPr
           hit area while leaving the heading as real text in the a11y tree. */}
       <a className={styles.link} href={href}>
         <span className={styles.linkLabel}>
-          Ver <LangText locale={locale} text={title} />
+          {before}
+          <LangText locale={locale} text={title} />
+          {after}
         </span>
       </a>
     </article>

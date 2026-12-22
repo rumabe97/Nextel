@@ -1,6 +1,7 @@
 import styles from './TeamCard.module.css';
 
 import { Avatar } from 'ui/components/Avatar';
+import { fill } from 'i18n/getDictionary';
 import { Link } from 'ui/components/Link';
 
 import { Icon } from 'components/Icon';
@@ -17,7 +18,15 @@ export interface TeamMember {
   role?: string;
 }
 
+/** The icon links' names, each with `{name}` where the colleague's name goes. */
+export interface TeamCardLabels {
+  email: string;
+  instagram: string;
+  linkedin: string;
+}
+
 export interface TeamCardProps {
+  labels: TeamCardLabels;
   member: TeamMember;
 }
 
@@ -45,7 +54,9 @@ function initials(name: string) {
 // A monogram on the site's own surface colour is what Figma actually shows, plus the one thing
 // a blank disc cannot do: say who it belongs to. It is `aria-hidden` because the name is an
 // `<h3>` immediately below it, and hearing "AS, Alejandro Serrano" helps nobody.
-export function TeamCard({ member }: TeamCardProps) {
+export function TeamCard({ labels, member }: TeamCardProps) {
+  const named = { name: member.name };
+
   return (
     <article className={styles.card}>
       <Avatar
@@ -66,14 +77,14 @@ export function TeamCard({ member }: TeamCardProps) {
       <ul className={styles.social}>
         {member.linkedin ? (
           <li>
-            <Link aria-label={`${member.name} en LinkedIn`} className={styles.socialLink} href={member.linkedin} target="_blank">
+            <Link aria-label={fill(labels.linkedin, named)} className={styles.socialLink} href={member.linkedin} target="_blank">
               <Icon name="linkedin" />
             </Link>
           </li>
         ) : null}
         {member.instagram ? (
           <li>
-            <Link aria-label={`${member.name} en Instagram`} className={styles.socialLink} href={member.instagram} target="_blank">
+            <Link aria-label={fill(labels.instagram, named)} className={styles.socialLink} href={member.instagram} target="_blank">
               <Icon name="instagram" />
             </Link>
           </li>
@@ -83,7 +94,7 @@ export function TeamCard({ member }: TeamCardProps) {
             {/* `title` puts the address in the hover tooltip. The icon carries no visible
                 text, and a `mailto:` link does nothing at all in a browser with no mail
                 handler registered, so without this there is no way to read the address. */}
-            <a aria-label={`Escribir a ${member.name}`} className={styles.socialLink} href={`mailto:${member.email}`} title={member.email}>
+            <a aria-label={fill(labels.email, named)} className={styles.socialLink} href={`mailto:${member.email}`} title={member.email}>
               <Icon name="mail" />
             </a>
           </li>

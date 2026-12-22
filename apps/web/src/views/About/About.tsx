@@ -129,7 +129,7 @@ export function About({ dictionary }: AboutProps) {
         <Reveal as="ul" className={styles.team} stagger={true}>
           {TEAM.map(member => (
             <li key={member.name}>
-              <TeamCard member={member} />
+              <TeamCard labels={about.team} member={member} />
             </li>
           ))}
         </Reveal>
