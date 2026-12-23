@@ -55,8 +55,16 @@ sends mail.
 
 ## 5. Post-deploy smoke check
 
-Not set up. `.github/workflows/production.yml` stays off until `scripts/smoke.mjs` exists and the
-repository variables `SMOKE=on` and `WEB_URL` are set (no `API_URL`: there is no API).
+`scripts/smoke.mjs` asks production what a visitor, a crawler and a shared link would: the
+twelve pages in their language, the redirect from `/`, the site's own 404 for an address that
+is not a page, the sitemap, `robots.txt` and the home page's share image. It writes nothing and
+needs no secret; run it by hand with `node scripts/smoke.mjs`.
+
+`.github/workflows/production.yml` runs it after every production deployment and every hour,
+and opens one issue on a wrong answer — **once the owner sets the repository variable
+`SMOKE=on`** (Settings → Secrets and variables → Actions → Variables). `WEB_URL` is optional:
+without it the script asks the Vercel address, and it is the variable to set when the domain
+exists. No `API_URL`: there is no API.
 
 ## 6. Rollback
 
