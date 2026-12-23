@@ -15,6 +15,12 @@ export const MAIL_LOG = process.env.E2E_MAIL_LOG ?? join(tmpdir(), `nextel-e2e-m
 // `chromium` (.github/workflows/ci.yml).
 const channel = process.env.E2E_BROWSER_CHANNEL ?? 'chrome';
 
+// WebKit needs system libraries a developer's Linux machine usually lacks, and installing
+// them takes root. CI has them (`playwright install --with-deps`) and sets this; locally the
+// two WebKit projects exist only when asked for, so a plain run does not fail on a browser
+// that cannot start.
+const webkit = process.env.E2E_WEBKIT === '1';
+
 export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   fullyParallel: false,
@@ -22,7 +28,18 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel, viewport: { height: 800, width: 1280 } } },
     // A phone-sized Chrome: the header collapses into the drawer below 64rem.
-    { name: 'mobile', use: { ...devices['Pixel 7'], channel } }
+    { name: 'mobile', use: { ...devices['Pixel 7'], channel } },
+    // The other two engines, Playwright's own builds of them (`playwright install firefox
+    // webkit`): what a visitor on Firefox, on a Mac's Safari and on an iPhone is served.
+    // WebKit on Linux is the engine, not Apple's browser: it answers for layout, script and
+    // focus, not for the safe areas or the toolbar of a real phone.
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { height: 800, width: 1280 } } },
+    ...(webkit
+      ? [
+          { name: 'safari', use: { ...devices['Desktop Safari'], viewport: { height: 800, width: 1280 } } },
+          { name: 'iphone', use: { ...devices['iPhone 15'] } }
+        ]
+      : [])
   ],
   reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   retries: process.env.CI ? 1 : 0,

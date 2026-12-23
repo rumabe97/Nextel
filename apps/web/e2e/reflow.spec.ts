@@ -16,6 +16,9 @@ const WIDTHS = [320, 390];
 
 test.describe('200 % text', () => {
   test.skip(({ isMobile }) => isMobile, 'Widths are set by the spec; the desktop project runs it once.');
+  // The reader's text size is set through Chromium's own protocol (support/overflow.ts);
+  // Firefox and WebKit offer the suite no equivalent, so this is measured in one engine.
+  test.skip(({ browserName }) => browserName !== 'chromium', 'The text size can only be set in Chromium.');
   // Layout, not motion: a reveal still sliding in reads as a box past the edge for a moment.
   // Transforms never change layout, and motion.spec.ts proves this setting stops them all.
   test.use({ reducedMotion: 'reduce' });

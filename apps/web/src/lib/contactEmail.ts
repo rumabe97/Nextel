@@ -6,8 +6,12 @@
 // `undefined` and silently render the fallback — pass the value down as a prop instead, the
 // way Header does for MobileNav.
 
-/** Rendered only when CONTACT_EMAIL_TO is unset, so the markup never shows "undefined". */
-const FALLBACK_CONTACT_EMAIL = 'info@nextel.com';
+/**
+ * Rendered only when CONTACT_EMAIL_TO is unset, so the markup never shows "undefined". The
+ * company's own public inbox, as the site prints it: the fallback used to be an address on a
+ * domain that belongs to somebody else, which a missing setting would have shown visitors.
+ */
+const FALLBACK_CONTACT_EMAIL = 'Administracion@nexteladv.es';
 
 export function getContactEmail(): string {
   // Trimmed because this value is routinely pasted into a dashboard, where a trailing

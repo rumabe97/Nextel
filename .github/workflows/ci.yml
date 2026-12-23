@@ -172,10 +172,11 @@ jobs:
       # The web suite drives a browser. CI does not rely on whatever Chrome the runner image
       # happens to carry: it installs the Chromium that this Playwright release was tested
       # with, and its system libraries, and the suite is told to use it (ci.e2e sets
-      # E2E_BROWSER_CHANNEL=chromium).
-      - name: A browser for the web suite
+      # E2E_BROWSER_CHANNEL=chromium). Firefox and WebKit too: the same suite runs in the
+      # other two engines, and WebKit only here (ci.e2e sets E2E_WEBKIT=1).
+      - name: The browsers for the web suite
         if: steps.plan.outputs.command != '' && hashFiles('apps/web/playwright.config.ts') != ''
-        run: pnpm --filter web exec playwright install --with-deps chromium
+        run: pnpm --filter web exec playwright install --with-deps chromium firefox webkit
 
       - name: Build what the suites import built
         if: steps.plan.outputs.command != ''
