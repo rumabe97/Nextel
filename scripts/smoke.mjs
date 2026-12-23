@@ -14,7 +14,7 @@ const TIMEOUT_MS = 20_000;
 
 const PAGES = {
   en: ['', '/about-us', '/services', '/why-nextel', '/contact', '/privacy-policy'],
-  es: ['', '/sobre-nosotros', '/servicios', '/por-que-nextel', '/contacto', '/politica-de-privacidad']
+  es: ['', '/sobre-nosotros', '/servicios', '/por-que-nextel', '/contacto', '/politica-de-privacidad'] // english-ok: the Spanish pages' addresses
 };
 
 const failures = [];
