@@ -48,14 +48,18 @@ server reads. Addresses are on `example.com`.
 
 ```bash
 pnpm --filter web build            # the suite serves .next/ — build first, every time the app changes
-pnpm --filter web e2e              # both projects, one worker
+pnpm --filter web e2e              # Chrome at desktop and phone size, and Firefox; one worker
 pnpm --filter web e2e contact      # one spec
 pnpm --filter web e2e --project=mobile
 ```
 
-Locally it uses the machine's Google Chrome (`channel: 'chrome'`), so no browser is
-downloaded. Elsewhere, set `E2E_BROWSER_CHANNEL=chromium` after
-`pnpm --filter web exec playwright install chromium`. Port: `E2E_PORT`. Failure traces land in
+Locally the two Chrome projects use the machine's Google Chrome (`channel: 'chrome'`);
+elsewhere, set `E2E_BROWSER_CHANNEL=chromium` after
+`pnpm --filter web exec playwright install chromium`. The `firefox` project needs
+`pnpm --filter web exec playwright install firefox` once. The two WebKit projects, `safari`
+and `iphone`, exist only with `E2E_WEBKIT=1`: WebKit needs system libraries that take root
+to install on Linux, so by default it runs on CI alone. The 200 % text sweep runs in
+Chromium only — the reader's text size is set through its protocol. Port: `E2E_PORT`. Failure traces land in
 `e2e/.results/` (ignored by git); open one with `pnpm --filter web exec playwright show-trace <zip>`.
 
 **One run at a time**, and nothing else heavy beside it: the suite starts its own server and
@@ -65,10 +69,10 @@ mail stub loaded).
 ## How CI differs
 
 The `end-to-end` job runs `ci.e2e` from `workspace.config.json`: it installs Playwright's
-Chromium with its system libraries, builds the app, and runs the suite with
-`E2E_BROWSER_CHANNEL=chromium`. One retry on CI; none locally. The build there has no mail
-settings, so the address printed on pages is the fallback `info@nextel.com`; no spec depends
-on it.
+Chromium, Firefox and WebKit with their system libraries, builds the app, and runs the suite
+with `E2E_BROWSER_CHANNEL=chromium E2E_WEBKIT=1` — all five projects. One retry on CI; none
+locally. The build there has no mail settings, so the address printed on pages is the
+fallback, the company's own inbox; no spec depends on it.
 
 ## Open oddities
 

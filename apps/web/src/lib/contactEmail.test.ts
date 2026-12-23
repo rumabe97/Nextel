@@ -3,11 +3,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { getContactEmail } from './contactEmail';
 
 describe('getContactEmail', () => {
+  it('falls back to an address on the company’s own domain', () => {
+    expect(getContactEmail()).toMatch(/@nexteladv\.es$/);
+  });
+
   it('shows the fallback address when the inbox is not configured, never "undefined"', () => {
-    expect(getContactEmail()).toBe('info@nextel.com');
+    expect(getContactEmail()).toBe('Administracion@nexteladv.es');
 
     vi.stubEnv('CONTACT_EMAIL_TO', '   ');
-    expect(getContactEmail()).toBe('info@nextel.com');
+    expect(getContactEmail()).toBe('Administracion@nexteladv.es');
   });
 
   it('shows the configured inbox, trimmed of what a dashboard paste leaves behind', () => {
