@@ -26,9 +26,9 @@ export function Curtain({ children }: CurtainProps) {
     }
 
     // On a slow connection the stylesheet can finish before this script arrives. Fading out what
-    // is already hidden would bring it back over the page, in the way of the tap that did it.
+    // has already faded would bring it back over the page, in the way of the tap that did it.
     const handleSkip = () => {
-      const isOver = !ref.current || getComputedStyle(ref.current).visibility === 'hidden';
+      const isOver = !ref.current || getComputedStyle(ref.current).opacity === '0';
 
       setState(isOver ? 'gone' : 'leaving');
     };

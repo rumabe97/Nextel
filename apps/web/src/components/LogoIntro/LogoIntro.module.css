@@ -7,7 +7,9 @@
   z-index: var(--z-intro);
   overflow: hidden;
   background: var(--background-01);
-  animation: leave calc(12 * var(--frame)) var(--ease-default) calc(138 * var(--frame)) forwards;
+  animation:
+    leave calc(12 * var(--frame)) var(--ease-default) calc(138 * var(--frame)) forwards,
+    clear 0s calc(150 * var(--frame)) forwards;
   contain: strict;
   inset: 0;
 }
@@ -162,6 +164,14 @@
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+/* Once faded it is also reduced to nothing. Without script the markup stays, and WebKit keeps a
+   faded curtain in the way of the page: there the end of `leave` does not hide it. */
+@keyframes clear {
+  to {
+    scale: 0;
   }
 }
 
