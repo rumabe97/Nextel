@@ -86,7 +86,7 @@ export function renderContactEmail(input: CreateContactSubmission): ContactEmail
             <tr>
               <td style="padding: 24px 0 8px; text-align: center;">
                 <p style="margin: 0; font-family: ${FONT}; font-size: 12px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #2793c1;">Conectamos hoy, impulsamos el mañana</p>
-                <p style="margin: 8px 0 0; font-family: ${FONT}; font-size: 11px; color: #6f6f6f;">Enviado desde el formulario de contacto de nextel.com — puedes responder directamente a este correo.</p>
+                <p style="margin: 8px 0 0; font-family: ${FONT}; font-size: 11px; color: #6f6f6f;">Enviado desde el formulario de contacto de nexteladv.es — puedes responder directamente a este correo.</p>
               </td>
             </tr>
           </table>
