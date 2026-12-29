@@ -1,21 +1,7 @@
-import { expect, test } from '@playwright/test';
-
 import { equivalentPath } from '../src/i18n/config';
+import { switchTo } from './support/language';
 import { SITE_PAGES } from './support/site';
-
-import type { Page } from '@playwright/test';
-
-// The switcher sits in the header on a desktop and inside the drawer on a phone.
-async function switchTo(page: Page, language: 'English' | 'Español', isMobile: boolean) {
-  if (isMobile) {
-    await page.getByRole('button', { name: /menú|menu/i }).click();
-    await page.getByRole('dialog').getByRole('link', { name: language }).click();
-
-    return;
-  }
-
-  await page.getByRole('banner').getByRole('link', { name: language }).click();
-}
+import { expect, test } from './support/test';
 
 for (const { path } of SITE_PAGES.filter(entry => entry.locale === 'es')) {
   test(`switching language on ${path} keeps the page`, async ({ isMobile, page }) => {

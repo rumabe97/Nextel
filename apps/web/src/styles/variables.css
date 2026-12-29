@@ -108,6 +108,9 @@
      --z-base (1) and --z-dropdown (10); Drawer/Dialog (100/200) and Toaster (300) still win. */
   --z-header: 5;
 
+  /* The logo intro covers everything the page can open, the tooltip (400) included. */
+  --z-intro: 500;
+
   /* Fixed-header height: logo (48/69px) + vertical padding. Content offsets by this via
      main's padding-top; full-bleed heroes pull themselves back under it with a negative
      margin of the same amount. */

@@ -1,8 +1,7 @@
-import { expect, test } from '@playwright/test';
-
 import { en } from '../src/i18n/dictionaries/en';
 import { es } from '../src/i18n/dictionaries/es';
 import { SWEPT_PATHS } from './support/site';
+import { expect, test } from './support/test';
 
 import type { Page } from '@playwright/test';
 

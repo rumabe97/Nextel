@@ -11,6 +11,7 @@ import 'styles/variables.css';
 import { getDictionary } from 'i18n/getDictionary';
 import { isLocale, LOCALES } from 'i18n/config';
 
+import { LogoIntro } from 'components/LogoIntro';
 import { SiteDocument } from 'components/SiteDocument';
 
 import { BASE_URL } from 'lib/siteUrl';
@@ -61,7 +62,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   }
 
   return (
-    <SiteDocument dictionary={getDictionary(locale)} locale={locale}>
+    <SiteDocument dictionary={getDictionary(locale)} intro={<LogoIntro />} locale={locale}>
       {children}
     </SiteDocument>
   );
