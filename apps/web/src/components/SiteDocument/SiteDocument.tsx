@@ -13,6 +13,8 @@ import type { ReactNode } from 'react';
 export interface SiteDocumentProps {
   children: ReactNode;
   dictionary: Dictionary;
+  /** What plays over the page while it loads. The pages pass the logo intro; the 404 nothing. */
+  intro?: ReactNode;
   locale: Locale;
 }
 
@@ -20,8 +22,9 @@ export interface SiteDocumentProps {
 // Two files render it — the [locale] layout for every page, and app/global-not-found for an
 // address that matched no route, which Next renders without any layout — so the 404 is the
 // same site and not a copy that drifts from it. Each caller imports the global stylesheets
-// itself, in the order the layout always has.
-export function SiteDocument({ children, dictionary, locale }: SiteDocumentProps) {
+// itself, in the order the layout always has. The one difference is the logo intro, which the
+// 404 does not play (docs/decisions/0005).
+export function SiteDocument({ children, dictionary, intro, locale }: SiteDocumentProps) {
   return (
     // `lang` is what tells search engines and screen readers which language this document is
     // in — it is the single most important i18n attribute on the page.
@@ -33,6 +36,7 @@ export function SiteDocument({ children, dictionary, locale }: SiteDocumentProps
     // the element it sits on, never its subtree.
     <html data-scroll-behavior="smooth" lang={locale} suppressHydrationWarning={true}>
       <body className={`${body.variable} ${heading.variable}`} suppressHydrationWarning={true}>
+        {intro}
         {/* No <noscript> escape hatch for the scroll reveals, and none needed: they hide
             nothing in this HTML. The offset is applied on the client and only to elements
             already below the fold, so a visitor with scripting off is served the finished

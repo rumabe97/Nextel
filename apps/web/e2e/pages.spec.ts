@@ -1,10 +1,9 @@
-import { expect, test } from '@playwright/test';
-
 import { getDictionary } from '../src/i18n/getDictionary';
 import { pathFor } from '../src/i18n/config';
 import { absoluteUrl, BASE_URL } from '../src/lib/siteUrl';
 import { shareCardFor } from '../src/lib/shareCard';
 import { NOT_FOUND_PAGES, SITE_PAGES } from './support/site';
+import { expect, test } from './support/test';
 
 import type { Locale } from '../src/i18n/config';
 

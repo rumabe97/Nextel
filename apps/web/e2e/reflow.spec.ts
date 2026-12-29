@@ -1,8 +1,7 @@
-import { expect, test } from '@playwright/test';
-
 import { es } from '../src/i18n/dictionaries/es';
 import { findOverflow, scrollThrough, setTextSize } from './support/overflow';
 import { SWEPT_PATHS } from './support/site';
+import { expect, test } from './support/test';
 
 // The owner's first condition (accessibility.md § 1): nothing is cut off at 320 and 390 px
 // with the reader's text at 200 %. Audit 0001, F-01: every page clipped content there — grid

@@ -1,6 +1,5 @@
-import { expect, test } from '@playwright/test';
-
 import { SWEPT_PATHS } from './support/site';
+import { expect, test } from './support/test';
 
 // A visitor who asked the system for less motion. Nothing may move, and nothing may stay
 // hidden waiting for an animation that will never run.

@@ -1,6 +1,5 @@
-import { expect, test } from '@playwright/test';
-
 import { es } from '../src/i18n/dictionaries/es';
+import { expect, test } from './support/test';
 
 import type { Page } from '@playwright/test';
 
